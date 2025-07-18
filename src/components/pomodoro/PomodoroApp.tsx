@@ -340,10 +340,10 @@ export function PomodoroApp() {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={time}
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 10 }}
-                  transition={{ duration: 0.3 }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.7 }}
                   className="text-7xl md:text-8xl font-bold tracking-tighter text-foreground"
                 >
                   {formatTime(time)}
