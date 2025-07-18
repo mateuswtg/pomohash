@@ -11,18 +11,19 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { LogOut, User as UserIcon, HelpCircle, Menu } from 'lucide-react';
+import { LogOut, User as UserIcon, Menu } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Notifications } from './Notifications';
 import { ThemeCustomizer } from './ThemeCustomizer';
 import { useIsMobile } from '@/hooks/use-mobile';
+import { PomodoroInfo } from '../pomodoro/PomodoroInfo';
 
 interface HeaderProps {
-  onInfoClick?: () => void;
+  showInfo?: boolean;
   onMenuClick?: () => void;
 }
 
-export function Header({ onInfoClick, onMenuClick }: HeaderProps) {
+export function Header({ showInfo = false, onMenuClick }: HeaderProps) {
   const { user } = useAuth();
   const navigate = useNavigate();
   const isMobile = useIsMobile();
@@ -48,11 +49,7 @@ export function Header({ onInfoClick, onMenuClick }: HeaderProps) {
       )}
       <div className="flex items-center gap-1 sm:gap-2">
         <ThemeCustomizer />
-        {onInfoClick && (
-          <Button variant="ghost" size="icon" onClick={onInfoClick}>
-            <HelpCircle className="h-5 w-5" />
-          </Button>
-        )}
+        {showInfo && <PomodoroInfo />}
         {user ? (
           <>
             <Notifications />

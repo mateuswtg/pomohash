@@ -1,13 +1,11 @@
-import { useState } from 'react';
 import { PomodoroApp } from "@/components/pomodoro/PomodoroApp";
 import { GridBackground } from "@/components/layout/GridBackground";
 import { AppLayout } from '@/components/layout/AppLayout';
 import { useTaskLists } from '@/hooks/useTaskLists';
-import useLocalStorage from '@/hooks/useLocalStorage';
+import { SettingsProvider, useSettings } from '@/context/SettingsContext';
 import { PomodoroSettings } from '@/components/pomodoro/SettingsDialog';
-import { PomodoroInfoDialog } from '@/components/pomodoro/PomodoroInfoDialog';
 
-const Index = () => {
+const PomodoroPageContent = () => {
   const {
     lists,
     activeList,
@@ -23,21 +21,10 @@ const Index = () => {
     handleRenameList,
   } = useTaskLists();
 
-  const [settings, setSettings] = useLocalStorage<PomodoroSettings>('pomodoro-settings', {
-    pomodoro: 25,
-    shortBreak: 5,
-    longBreak: 15,
-    cycleMode: 'auto',
-    soundEnabled: true,
-  });
-  const [isInfoOpen, setIsInfoOpen] = useState(false);
+  const { settings, setSettings } = useSettings();
 
   const handleSaveSettings = (newSettings: PomodoroSettings) => {
     setSettings(newSettings);
-  };
-
-  const handleApplyRecommended = (recommended: Partial<PomodoroSettings>) => {
-    setSettings(prev => ({ ...prev, ...recommended }));
   };
 
   return (
@@ -48,7 +35,7 @@ const Index = () => {
         onSelectList={setActiveListId}
         onCreateList={handleCreateList}
         onDeleteList={handleDeleteList}
-        onInfoClick={() => setIsInfoOpen(true)}
+        showInfo
       >
         <PomodoroApp 
           key={activeListId} // Re-mount component when list changes
@@ -63,12 +50,15 @@ const Index = () => {
           onSaveSettings={handleSaveSettings}
         />
       </AppLayout>
-      <PomodoroInfoDialog 
-        isOpen={isInfoOpen}
-        onOpenChange={setIsInfoOpen}
-        onApplyRecommended={handleApplyRecommended}
-      />
     </GridBackground>
+  );
+}
+
+const Index = () => {
+  return (
+    <SettingsProvider>
+      <PomodoroPageContent />
+    </SettingsProvider>
   );
 };
 
