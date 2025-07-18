@@ -42,16 +42,18 @@ export function PomodoroApp() {
 
   const fetchLists = useCallback(async () => {
     if (!user) return;
-    const { data, error } = await supabase.from('task_lists').select('*, tasks(*)');
+    const { data, error } = await supabase.rpc('get_my_lists_and_tasks');
     
     if (error) {
       showError('Erro ao carregar listas de tarefas.');
+      console.error(error);
       setLists([]);
     } else {
-      if (data && data.length > 0) {
-        setLists(data as TaskList[]);
-        if (!data.some(list => list.id === activeListId)) {
-          setActiveListId(data[0].id);
+      const listsData = data as unknown as TaskList[];
+      if (listsData && listsData.length > 0) {
+        setLists(listsData);
+        if (!listsData.some(list => list.id === activeListId)) {
+          setActiveListId(listsData[0].id);
         }
       } else {
         const { data: newListData, error: createError } = await supabase
@@ -63,7 +65,7 @@ export function PomodoroApp() {
         if (createError) {
           showError('Erro ao criar lista padrão.');
           setLists([]);
-        } else {
+        } else if (newListData) {
           setLists([newListData as TaskList]);
           setActiveListId(newListData.id);
         }
@@ -95,7 +97,7 @@ export function PomodoroApp() {
       .channel('realtime-all')
       .on('postgres_changes', { event: '*', schema: 'public' }, 
         (payload) => {
-          if ((payload.table === 'task_lists' || payload.table === 'tasks')) {
+          if ((payload.table === 'task_lists' || payload.table === 'tasks' || payload.table === 'list_members')) {
             fetchLists();
           }
         }
@@ -166,7 +168,10 @@ export function PomodoroApp() {
     if (user) {
       const { data, error } = await supabase.from('task_lists').insert({ name: listName, owner_id: user.id }).select().single();
       if (error) showError('Erro ao criar lista.');
-      else if (data) setActiveListId(data.id);
+      else if (data) {
+        await fetchLists();
+        setActiveListId(data.id);
+      }
     } else {
       const newList: TaskList = { id: crypto.randomUUID(), name: listName, owner_id: 'local', tasks: [] };
       setLists([...lists, newList]);
