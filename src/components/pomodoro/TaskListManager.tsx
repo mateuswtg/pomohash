@@ -18,19 +18,31 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Plus, Share2 } from 'lucide-react';
+import { Plus, Share2, Trash2 } from 'lucide-react';
 import { TaskList } from './TodoList';
 import { ShareListDialog } from './ShareListDialog';
 import { useAuth } from '@/context/AuthContext';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 
 interface TaskListManagerProps {
   lists: TaskList[];
-  activeListId: string;
+  activeListId: string | null;
   onSelectList: (listId: string) => void;
   onCreateList: (listName: string) => void;
+  onDeleteList: (listId: string) => void;
 }
 
-export function TaskListManager({ lists, activeListId, onSelectList, onCreateList }: TaskListManagerProps) {
+export function TaskListManager({ lists, activeListId, onSelectList, onCreateList, onDeleteList }: TaskListManagerProps) {
   const { user } = useAuth();
   const [newListName, setNewListName] = useState('');
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
@@ -47,7 +59,7 @@ export function TaskListManager({ lists, activeListId, onSelectList, onCreateLis
 
   return (
     <div className="w-full flex items-center gap-2">
-      <Select value={activeListId} onValueChange={onSelectList}>
+      <Select value={activeListId ?? ''} onValueChange={onSelectList}>
         <SelectTrigger className="flex-1">
           <SelectValue placeholder="Selecione uma lista" />
         </SelectTrigger>
@@ -61,11 +73,32 @@ export function TaskListManager({ lists, activeListId, onSelectList, onCreateLis
       </Select>
 
       {activeList && activeList.owner_id === user?.id && (
-        <ShareListDialog list={activeList}>
-          <Button variant="outline" size="icon">
-            <Share2 className="h-4 w-4" />
-          </Button>
-        </ShareListDialog>
+        <>
+          <ShareListDialog list={activeList}>
+            <Button variant="outline" size="icon">
+              <Share2 className="h-4 w-4" />
+            </Button>
+          </ShareListDialog>
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button variant="destructive" size="icon">
+                <Trash2 className="h-4 w-4" />
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Tem certeza?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  Esta ação não pode ser desfeita. Isso excluirá permanentemente a lista "{activeList.name}" e todas as suas tarefas.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                <AlertDialogAction onClick={() => onDeleteList(activeList.id)}>Excluir</AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        </>
       )}
 
       <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>

@@ -184,6 +184,35 @@ export function PomodoroApp() {
     }
   };
 
+  const handleDeleteList = async (listId: string) => {
+    const originalLists = [...lists];
+    const originalActiveListId = activeListId;
+
+    const newLists = lists.filter(l => l.id !== listId);
+    setLists(newLists);
+
+    if (activeListId === listId) {
+      const newActiveListId = newLists.length > 0 ? newLists[0].id : null;
+      setActiveListId(newActiveListId);
+    }
+
+    if (user) {
+      const { error } = await supabase.from('task_lists').delete().eq('id', listId);
+      if (error) {
+        showError(`Erro ao excluir lista: ${error.message}`);
+        setLists(originalLists);
+        setActiveListId(originalActiveListId);
+      } else if (newLists.length === 0) {
+        fetchLists();
+      }
+    } else if (newLists.length === 0) {
+      const localListId = crypto.randomUUID();
+      const defaultLocalList: TaskList = { id: localListId, name: 'Minha Lista de Tarefas', owner_id: 'local', tasks: [] };
+      setLists([defaultLocalList]);
+      setActiveListId(localListId);
+    }
+  };
+
   const handleAddTask = async (taskText: string) => {
     if (!activeListId) return;
     if (user) {
@@ -348,6 +377,7 @@ export function PomodoroApp() {
               activeListId={activeListId}
               onSelectList={setActiveListId}
               onCreateList={handleCreateList}
+              onDeleteList={handleDeleteList}
             />
             {activeList ? (
               <TodoList 
