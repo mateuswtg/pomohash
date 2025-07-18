@@ -52,10 +52,10 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
           <div className="flex-1 overflow-y-auto pr-1 -mr-1">
             <nav className="grid items-start gap-1">
               {lists.map((list) => (
-                <div key={list.id} className="group flex items-center justify-between rounded-lg">
+                <div key={list.id} className="group flex items-center w-full rounded-lg">
                   <Button
                     variant={activeListId === list.id ? 'secondary' : 'ghost'}
-                    className="w-full justify-start"
+                    className="flex-1 justify-start overflow-hidden"
                     onClick={() => onSelectList(list.id)}
                   >
                     <span className="truncate">{list.name}</span>
@@ -63,7 +63,7 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="h-8 w-8 opacity-0 group-hover:opacity-100"
+                    className="h-8 w-8 flex-shrink-0 opacity-0 group-hover:opacity-100"
                     onClick={() => openDeleteModal(list)}
                   >
                     <Trash2 className="h-4 w-4 text-muted-foreground" />
