@@ -1,4 +1,5 @@
 import { Auth } from '@supabase/auth-ui-react';
+import { ThemeSupa } from '@supabase/auth-ui-shared';
 import { supabase } from '@/integrations/supabase/client';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
@@ -25,7 +26,7 @@ const Login = () => {
           <Auth
             supabaseClient={supabase}
             appearance={{
-              theme: 'dark',
+              theme: ThemeSupa,
               variables: {
                 default: {
                   colors: {
@@ -37,7 +38,7 @@ const Login = () => {
                     inputBorder: 'hsl(240, 3.7%, 25%)',
                   },
                   radii: {
-                    borderRadius: '8px',
+                    inputBorderRadius: '8px',
                     buttonBorderRadius: '8px',
                   }
                 },
