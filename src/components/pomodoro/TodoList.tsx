@@ -15,10 +15,11 @@ interface TodoListProps {
   onAddTask: (taskText: string) => void;
   onToggleTask: (taskId: string) => void;
   onDeleteTask: (taskId: string) => void;
+  onUpdateTask: (taskId: string, updates: Partial<Task>) => void;
   onRenameList: (newName: string) => void;
 }
 
-export function TodoList({ list, onAddTask, onToggleTask, onDeleteTask, onRenameList }: TodoListProps) {
+export function TodoList({ list, onAddTask, onToggleTask, onDeleteTask, onUpdateTask, onRenameList }: TodoListProps) {
   return (
     <div className="w-full">
         <Separator className="my-4" />
@@ -39,6 +40,7 @@ export function TodoList({ list, onAddTask, onToggleTask, onDeleteTask, onRename
                             task={task}
                             onToggleComplete={() => onToggleTask(task.id)}
                             onDeleteTask={() => onDeleteTask(task.id)}
+                            onUpdateTask={onUpdateTask}
                         />
                     ))
                 ) : (

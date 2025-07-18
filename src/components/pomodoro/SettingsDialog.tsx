@@ -18,6 +18,7 @@ export interface PomodoroSettings {
   shortBreak: number;
   longBreak: number;
   autoStart: boolean;
+  soundEnabled: boolean;
 }
 
 interface SettingsDialogProps {
@@ -77,6 +78,14 @@ export function SettingsDialog({ settings, onSave, children }: SettingsDialogPro
               id="autoStart"
               checked={currentSettings.autoStart}
               onCheckedChange={(checked) => setCurrentSettings({ ...currentSettings, autoStart: checked })}
+            />
+          </div>
+          <div className="flex items-center justify-between pt-4 border-t mt-2">
+            <Label htmlFor="soundEnabled" className="font-semibold">Ativar som de notificação?</Label>
+            <Switch
+              id="soundEnabled"
+              checked={currentSettings.soundEnabled}
+              onCheckedChange={(checked) => setCurrentSettings({ ...currentSettings, soundEnabled: checked })}
             />
           </div>
         </div>

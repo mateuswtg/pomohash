@@ -16,6 +16,8 @@ import { showError } from '@/utils/toast';
 
 type Mode = 'pomodoro' | 'shortBreak' | 'longBreak';
 
+const NOTIFICATION_SOUND_URL = 'https://cdn.freesound.org/previews/220/220170_4100837-lq.mp3';
+
 export function PomodoroApp() {
   const { user } = useAuth();
   const [settings, setSettings] = useLocalStorage<PomodoroSettings>('pomodoro-settings', {
@@ -23,6 +25,7 @@ export function PomodoroApp() {
     shortBreak: 5,
     longBreak: 15,
     autoStart: false,
+    soundEnabled: true,
   });
   
   const [lists, setLists] = useState<TaskList[]>([]);
@@ -60,7 +63,7 @@ export function PomodoroApp() {
         }
       } else {
         setLists(data as TaskList[]);
-        if (!data.some(list => list.id === activeListId)) {
+        if (!data.some(list => list.id === activeListId) && data.length > 0) {
           setActiveListId(data[0].id);
         }
       }
@@ -72,16 +75,16 @@ export function PomodoroApp() {
       fetchLists();
     } else {
       setLists([]);
+      setActiveListId('');
     }
-  }, [user, fetchLists]);
+  }, [user, fetchLists, setActiveListId]);
 
   useEffect(() => {
     if (!user) return;
     const channel = supabase
       .channel('realtime-all')
       .on('postgres_changes', { event: '*', schema: 'public' }, 
-        (payload) => {
-          console.log('Realtime event:', payload);
+        () => {
           fetchLists();
         }
       )
@@ -112,6 +115,10 @@ export function PomodoroApp() {
     if (isActive && time > 0) {
       interval = setInterval(() => setTime((prevTime) => prevTime - 1), 1000);
     } else if (time === 0 && isActive) {
+      if (settings.soundEnabled) {
+        const audio = new Audio(NOTIFICATION_SOUND_URL);
+        audio.play().catch(e => console.error("Error playing sound:", e));
+      }
       if (mode === 'pomodoro') {
         const newPomodoroCount = pomodoros + 1;
         setPomodoros(newPomodoroCount);
@@ -122,7 +129,7 @@ export function PomodoroApp() {
       }
     }
     return () => { if (interval) clearInterval(interval); };
-  }, [isActive, time, mode, pomodoros, settings.autoStart, switchMode]);
+  }, [isActive, time, mode, pomodoros, settings.autoStart, settings.soundEnabled, switchMode]);
 
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
@@ -145,12 +152,11 @@ export function PomodoroApp() {
 
   const handleCreateList = async (listName: string) => {
     if (!user) return;
-    const { data, error } = await supabase.from('task_lists').insert({ name: listName, owner_id: user.id }).select().single();
+    const { data, error } = await supabase.from('task_lists').insert({ name: listName, owner_id: user.id }).select('id').single();
     if (error) {
       showError('Erro ao criar lista.');
     } else if (data) {
       setActiveListId(data.id);
-      // Realtime will handle the update
     }
   };
 
@@ -159,12 +165,18 @@ export function PomodoroApp() {
     await supabase.from('tasks').insert({ list_id: activeListId, text: taskText });
   };
 
-  const handleToggleTask = async (taskId: string, completed: boolean) => {
-    await supabase.from('tasks').update({ completed: !completed }).eq('id', taskId);
+  const handleToggleTask = async (taskId: string) => {
+    const task = activeList?.tasks.find(t => t.id === taskId);
+    if (!task) return;
+    await supabase.from('tasks').update({ completed: !task.completed }).eq('id', taskId);
   };
 
   const handleDeleteTask = async (taskId: string) => {
     await supabase.from('tasks').delete().eq('id', taskId);
+  };
+
+  const handleUpdateTask = async (taskId: string, updates: Partial<Task>) => {
+    await supabase.from('tasks').update(updates).eq('id', taskId);
   };
 
   const handleRenameList = async (newName: string) => {
@@ -235,36 +247,26 @@ export function PomodoroApp() {
           </div>
           
           <div className="w-full space-y-4">
-            {user ? (
-              <>
-                <TaskListManager 
-                  lists={lists}
-                  activeListId={activeListId}
-                  onSelectList={setActiveListId}
-                  onCreateList={handleCreateList}
-                />
+            <TaskListManager 
+              lists={lists}
+              activeListId={activeListId}
+              onSelectList={setActiveListId}
+              onCreateList={handleCreateList}
+            />
 
-                {activeList ? (
-                  <TodoList 
-                    list={activeList}
-                    onAddTask={handleAddTask}
-                    onToggleTask={(taskId) => {
-                        const task = activeList.tasks.find(t => t.id === taskId);
-                        if (task) handleToggleTask(taskId, task.completed);
-                    }}
-                    onDeleteTask={handleDeleteTask}
-                    onRenameList={handleRenameList}
-                  />
-                ) : (
-                    <p className="text-center text-muted-foreground text-sm pt-4">
-                        Carregando listas...
-                    </p>
-                )}
-              </>
+            {activeList ? (
+              <TodoList 
+                list={activeList}
+                onAddTask={handleAddTask}
+                onToggleTask={handleToggleTask}
+                onDeleteTask={handleDeleteTask}
+                onUpdateTask={handleUpdateTask}
+                onRenameList={handleRenameList}
+              />
             ) : (
-              <p className="text-center text-muted-foreground text-sm pt-4">
-                Faça login para gerenciar suas tarefas.
-              </p>
+                <p className="text-center text-muted-foreground text-sm pt-4">
+                    Carregando listas...
+                </p>
             )}
           </div>
         </CardContent>
