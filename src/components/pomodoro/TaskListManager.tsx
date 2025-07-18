@@ -18,7 +18,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Plus, Share2, Trash2 } from 'lucide-react';
+import { Plus, Share2, Trash2, Users } from 'lucide-react';
 import { TaskList } from './TodoList';
 import { ShareListDialog } from './ShareListDialog';
 import { useAuth } from '@/context/AuthContext';
@@ -33,6 +33,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { ListMembersManager } from './ListMembersManager';
 
 interface TaskListManagerProps {
   lists: TaskList[];
@@ -46,6 +47,7 @@ export function TaskListManager({ lists, activeListId, onSelectList, onCreateLis
   const { user } = useAuth();
   const [newListName, setNewListName] = useState('');
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
+  const [isMembersDialogOpen, setIsMembersDialogOpen] = useState(false);
   
   const activeList = lists.find(l => l.id === activeListId);
 
@@ -72,32 +74,50 @@ export function TaskListManager({ lists, activeListId, onSelectList, onCreateLis
         </SelectContent>
       </Select>
 
-      {activeList && activeList.owner_id === user?.id && (
+      {activeList && user && (
         <>
-          <ShareListDialog list={activeList}>
-            <Button variant="outline" size="icon">
-              <Share2 className="h-4 w-4" />
-            </Button>
-          </ShareListDialog>
-          <AlertDialog>
-            <AlertDialogTrigger asChild>
-              <Button variant="destructive" size="icon">
-                <Trash2 className="h-4 w-4" />
+          <Dialog open={isMembersDialogOpen} onOpenChange={setIsMembersDialogOpen}>
+            <DialogTrigger asChild>
+              <Button variant="outline" size="icon">
+                <Users className="h-4 w-4" />
               </Button>
-            </AlertDialogTrigger>
-            <AlertDialogContent>
-              <AlertDialogHeader>
-                <AlertDialogTitle>Tem certeza?</AlertDialogTitle>
-                <AlertDialogDescription>
-                  Esta ação não pode ser desfeita. Isso excluirá permanentemente a lista "{activeList.name}" e todas as suas tarefas.
-                </AlertDialogDescription>
-              </AlertDialogHeader>
-              <AlertDialogFooter>
-                <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                <AlertDialogAction onClick={() => onDeleteList(activeList.id)}>Excluir</AlertDialogAction>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Membros da Lista</DialogTitle>
+              </DialogHeader>
+              <ListMembersManager list={activeList} onClose={() => setIsMembersDialogOpen(false)} />
+            </DialogContent>
+          </Dialog>
+
+          {activeList.owner_id === user.id && (
+            <>
+              <ShareListDialog list={activeList}>
+                <Button variant="outline" size="icon">
+                  <Share2 className="h-4 w-4" />
+                </Button>
+              </ShareListDialog>
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button variant="destructive" size="icon">
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>Tem certeza?</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      Esta ação não pode ser desfeita. Isso excluirá permanentemente a lista "{activeList.name}" e todas as suas tarefas.
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                    <AlertDialogAction onClick={() => onDeleteList(activeList.id)}>Excluir</AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+            </>
+          )}
         </>
       )}
 
