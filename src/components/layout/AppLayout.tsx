@@ -51,7 +51,7 @@ export function AppLayout({ children, lists, activeListId, onSelectList, onCreat
       <div className="border-r">
         {sidebarContent}
       </div>
-      <div>
+      <div className="relative">
         <Header onInfoClick={onInfoClick} />
         <main className="pt-20">{children}</main>
       </div>
