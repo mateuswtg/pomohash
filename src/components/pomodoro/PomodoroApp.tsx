@@ -126,9 +126,14 @@ export function PomodoroApp() {
 
   const switchMode = useCallback((newMode: Mode, autoStartNext = false) => {
     setMode(newMode);
-    setTime(getDuration(newMode));
     setIsActive(autoStartNext);
-  }, [getDuration]);
+  }, []);
+
+  useEffect(() => {
+    if (!isActive) {
+      setTime(getDuration(mode));
+    }
+  }, [settings, mode, isActive, getDuration]);
 
   useEffect(() => {
     let interval: NodeJS.Timeout | null = null;
@@ -165,9 +170,6 @@ export function PomodoroApp() {
 
   const handleSaveSettings = (newSettings: PomodoroSettings) => {
     setSettings(newSettings);
-    if (!isActive) {
-      setTime(getDuration(mode));
-    }
   };
 
   const handleCreateList = async (listName: string) => {

@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export interface PomodoroSettings {
   pomodoro: number;
@@ -29,6 +29,10 @@ interface SettingsDialogProps {
 
 export function SettingsDialog({ settings, onSave, children }: SettingsDialogProps) {
   const [currentSettings, setCurrentSettings] = useState(settings);
+
+  useEffect(() => {
+    setCurrentSettings(settings);
+  }, [settings]);
 
   const handleSave = () => {
     onSave(currentSettings);
