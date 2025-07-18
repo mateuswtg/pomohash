@@ -1,5 +1,4 @@
 import * as React from 'react';
-import { X } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -20,7 +19,16 @@ interface ModernModalProps {
 const ModernModal = ({ isOpen, onClose, children, className }: ModernModalProps) => {
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className={cn("max-w-md", className)}>
+      <DialogContent 
+        className={cn(
+          "max-w-md",
+          // Override default screen-centering to align modals with the main content area.
+          // This provides a better contextual experience for the user.
+          "top-[20vh] translate-y-0",
+          "data-[state=closed]:slide-out-to-top-[20vh] data-[state=open]:slide-in-from-top-[18vh]",
+          className
+        )}
+      >
         {children}
       </DialogContent>
     </Dialog>
