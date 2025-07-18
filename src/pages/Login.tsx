@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { showError, showSuccess } from '@/utils/toast';
 import { useState } from 'react';
+import { SocialSignIn } from '@/components/auth/SocialSignIn';
 
 const loginSchema = z.object({
   email: z.string().email('E-mail inválido.'),
@@ -60,7 +61,12 @@ const Login = () => {
               {errors.email && <p className="text-sm text-red-500">{errors.email.message}</p>}
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">Senha</Label>
+                <div className="flex items-center justify-between">
+                    <Label htmlFor="password">Senha</Label>
+                    <Link to="/forgot-password" className="text-sm text-primary hover:underline">
+                        Esqueceu a senha?
+                    </Link>
+                </div>
               <Input id="password" type="password" {...register('password')} />
               {errors.password && <p className="text-sm text-red-500">{errors.password.message}</p>}
             </div>
@@ -68,6 +74,7 @@ const Login = () => {
               {loading ? 'Entrando...' : 'Entrar'}
             </Button>
           </form>
+          <SocialSignIn />
         </CardContent>
       </Card>
     </div>

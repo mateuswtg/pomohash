@@ -2,9 +2,11 @@ import { useState } from 'react';
 import { AddTaskForm } from './AddTaskForm';
 import { TaskItem, Task } from './TaskItem';
 import { Separator } from "@/components/ui/separator";
+import { EditableText } from '@/components/ui/EditableText';
 
 export function TodoList() {
   const [tasks, setTasks] = useState<Task[]>([]);
+  const [listTitle, setListTitle] = useState('Minhas Tarefas');
 
   const handleAddTask = (taskText: string) => {
     const newTask: Task = {
@@ -31,7 +33,13 @@ export function TodoList() {
     <div className="w-full">
         <Separator className="my-4" />
         <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-center text-foreground">Minhas Tarefas</h3>
+            <EditableText 
+              tag="h3"
+              initialValue={listTitle}
+              onSave={setListTitle}
+              className="text-lg font-semibold text-center text-foreground"
+              inputClassName="text-center"
+            />
             <AddTaskForm onAddTask={handleAddTask} />
             <div className="space-y-2 pt-2 max-h-40 overflow-y-auto">
                 {tasks.length > 0 ? (

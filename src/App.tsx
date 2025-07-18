@@ -7,7 +7,10 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
 import SignUp from "./pages/SignUp";
+import ForgotPassword from "./pages/ForgotPassword";
+import UpdatePassword from "./pages/UpdatePassword";
 import { AuthProvider } from "./context/AuthContext";
+import { AuthHandler } from "@/components/auth/AuthHandler";
 
 const queryClient = new QueryClient();
 
@@ -17,6 +20,8 @@ const AppRoutes = () => {
       <Route path="/" element={<Index />} />
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<SignUp />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/update-password" element={<UpdatePassword />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
@@ -29,7 +34,9 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <AuthProvider>
-          <AppRoutes />
+          <AuthHandler>
+            <AppRoutes />
+          </AuthHandler>
         </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>

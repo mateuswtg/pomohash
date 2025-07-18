@@ -6,6 +6,7 @@ import { TodoList } from './TodoList';
 import { SettingsDialog, PomodoroSettings } from './SettingsDialog';
 import { Settings } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { EditableText } from '@/components/ui/EditableText';
 
 type Mode = 'pomodoro' | 'shortBreak' | 'longBreak';
 
@@ -21,6 +22,7 @@ export function PomodoroApp() {
   const [time, setTime] = useState(settings.pomodoro * 60);
   const [isActive, setIsActive] = useState(false);
   const [pomodoros, setPomodoros] = useState(0);
+  const [sessionTitle, setSessionTitle] = useState('Sessão');
 
   const getDuration = useCallback((currentMode: Mode) => {
     switch (currentMode) {
@@ -71,12 +73,6 @@ export function PomodoroApp() {
     if (!isActive) {
       setTime(getDuration(mode));
     }
-  };
-
-  const modeStyles = {
-    pomodoro: 'shadow-[0_0_30px_hsl(var(--primary))]',
-    shortBreak: 'shadow-[0_0_30px_hsl(var(--secondary))]',
-    longBreak: 'shadow-[0_0_30px_hsl(var(--accent))]',
   };
 
   return (
@@ -131,7 +127,15 @@ export function PomodoroApp() {
             </Button>
           </motion.div>
 
-          <p className="text-lg text-muted-foreground">Sessão #{pomodoros + 1}</p>
+          <div className="text-lg text-muted-foreground flex items-center gap-2">
+            <EditableText 
+              initialValue={sessionTitle}
+              onSave={setSessionTitle}
+              className="text-lg text-muted-foreground"
+              inputClassName="text-lg"
+            />
+            <span>#{pomodoros + 1}</span>
+          </div>
           
           <TodoList />
         </CardContent>
