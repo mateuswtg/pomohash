@@ -28,19 +28,8 @@ export function useTaskLists() {
           setActiveListId(listsData[0].id);
         }
       } else {
-        const { data: newListData, error: createError } = await supabase
-          .from('task_lists')
-          .insert({ name: 'Minha Primeira Lista', owner_id: user.id })
-          .select()
-          .single();
-        
-        if (createError) {
-          showError(`Erro ao criar lista padrão: ${createError.message}`);
-        } else if (newListData) {
-          const brandNewList: TaskList = { ...newListData, tasks: [] };
-          setLists([brandNewList]);
-          setActiveListId(brandNewList.id);
-        }
+        // If user has no lists, create one
+        await handleCreateList('Minha Primeira Lista', true);
       }
     }
   }, [user, activeListId, setLists, setActiveListId]);
@@ -66,75 +55,66 @@ export function useTaskLists() {
       fetchLists();
     };
 
-    const channels = [
-      supabase.channel('public:task_lists').on('postgres_changes', { event: '*', schema: 'public', table: 'task_lists' }, handleDatabaseChange),
-      supabase.channel('public:tasks').on('postgres_changes', { event: '*', schema: 'public', table: 'tasks' }, handleDatabaseChange),
-      supabase.channel('public:list_members').on('postgres_changes', { event: '*', schema: 'public', table: 'list_members' }, handleDatabaseChange)
-    ];
-
-    channels.forEach(channel => channel.subscribe());
+    const channel = supabase.channel('app-db-changes');
+    
+    channel
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'task_lists' }, handleDatabaseChange)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'tasks' }, handleDatabaseChange)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'list_members' }, handleDatabaseChange)
+      .on('broadcast', { event: 'refetch-lists' }, handleDatabaseChange)
+      .subscribe();
 
     return () => {
-      channels.forEach(channel => supabase.removeChannel(channel));
+      supabase.removeChannel(channel);
     };
   }, [user, fetchLists]);
 
-  const handleCreateList = async (listName: string) => {
+  const handleCreateList = async (listName: string, setActive = false) => {
     if (user) {
       const { data, error } = await supabase.from('task_lists').insert({ name: listName, owner_id: user.id }).select().single();
-      if (error) showError(error.message);
-      else if (data) {
+      if (error) {
+        showError(error.message);
+      } else if (data) {
         await fetchLists();
-        setActiveListId(data.id);
+        if (setActive) {
+          setActiveListId(data.id);
+        }
       }
     } else {
       const newList: TaskList = { id: crypto.randomUUID(), name: listName, owner_id: 'local', tasks: [] };
       setLists([...lists, newList]);
-      setActiveListId(newList.id);
+      if (setActive) {
+        setActiveListId(newList.id);
+      }
     }
   };
 
   const handleDeleteList = async (listId: string) => {
-    const originalLists = [...lists];
-    const originalActiveListId = activeListId;
-
-    const newLists = lists.filter(l => l.id !== listId);
-    setLists(newLists);
-
-    if (activeListId === listId) {
-      const newActiveListId = newLists.length > 0 ? newLists[0].id : null;
-      setActiveListId(newActiveListId);
-    }
-
     if (user) {
       const { error } = await supabase.from('task_lists').delete().eq('id', listId);
       if (error) {
         showError(`Erro ao excluir lista: ${error.message}`);
-        setLists(originalLists);
-        setActiveListId(originalActiveListId);
-      } else if (newLists.length === 0) {
-        fetchLists();
+      } else {
+        await fetchLists();
       }
-    } else if (newLists.length === 0) {
-      const localListId = crypto.randomUUID();
-      const defaultLocalList: TaskList = { id: localListId, name: 'Minha Lista de Tarefas', owner_id: 'local', tasks: [] };
-      setLists([defaultLocalList]);
-      setActiveListId(localListId);
+    } else {
+      const newLists = lists.filter(l => l.id !== listId);
+      setLists(newLists);
+      if (activeListId === listId) {
+        const newActiveListId = newLists.length > 0 ? newLists[0].id : null;
+        setActiveListId(newActiveListId);
+      }
     }
   };
 
   const handleAddTask = async (taskText: string) => {
     if (!activeListId) return;
     if (user) {
-      const { data, error } = await supabase.from('tasks').insert({ list_id: activeListId, text: taskText }).select().single();
+      const { error } = await supabase.from('tasks').insert({ list_id: activeListId, text: taskText });
       if (error) {
         showError(`Erro ao adicionar tarefa: ${error.message}`);
       } else {
-        const newTask = data as Task;
-        const updatedLists = lists.map(list =>
-          list.id === activeListId ? { ...list, tasks: [...(list.tasks || []), newTask] } : list
-        );
-        setLists(updatedLists);
+        await fetchLists();
       }
     } else {
       const newTask: Task = { id: crypto.randomUUID(), text: taskText, completed: false };
@@ -147,78 +127,78 @@ export function useTaskLists() {
 
   const handleToggleTask = async (taskId: string) => {
     if (!activeList) return;
-    const originalLists = [...lists];
     const task = activeList.tasks.find(t => t.id === taskId);
     if (!task) return;
-
-    const updatedLists = lists.map(list => 
-      list.id === activeListId 
-        ? { ...list, tasks: list.tasks.map(t => t.id === taskId ? { ...t, completed: !t.completed } : t) } 
-        : list
-    );
-    setLists(updatedLists);
 
     if (user) {
       const { error } = await supabase.from('tasks').update({ completed: !task.completed }).eq('id', taskId);
       if (error) {
         showError(`Erro ao atualizar tarefa: ${error.message}`);
-        setLists(originalLists);
+      } else {
+        await fetchLists();
       }
+    } else {
+      const updatedLists = lists.map(list => 
+        list.id === activeListId 
+          ? { ...list, tasks: list.tasks.map(t => t.id === taskId ? { ...t, completed: !t.completed } : t) } 
+          : list
+      );
+      setLists(updatedLists);
     }
   };
 
   const handleDeleteTask = async (taskId: string) => {
-    if (!activeList) return;
-    const originalLists = [...lists];
-    const updatedLists = lists.map(list => 
-      list.id === activeListId 
-        ? { ...list, tasks: list.tasks.filter(t => t.id !== taskId) } 
-        : list
-    );
-    setLists(updatedLists);
-
     if (user) {
       const { error } = await supabase.from('tasks').delete().eq('id', taskId);
       if (error) {
         showError(`Erro ao deletar tarefa: ${error.message}`);
-        setLists(originalLists);
+      } else {
+        await fetchLists();
       }
+    } else {
+      if (!activeListId) return;
+      const updatedLists = lists.map(list => 
+        list.id === activeListId 
+          ? { ...list, tasks: list.tasks.filter(t => t.id !== taskId) } 
+          : list
+      );
+      setLists(updatedLists);
     }
   };
 
   const handleUpdateTask = async (taskId: string, updates: Partial<Task>) => {
-    if (!activeList) return;
-    const originalLists = [...lists];
-    const updatedLists = lists.map(list => 
-      list.id === activeListId 
-        ? { ...list, tasks: list.tasks.map(t => t.id === taskId ? { ...t, ...updates } : t) } 
-        : list
-    );
-    setLists(updatedLists);
-
     if (user) {
       const { error } = await supabase.from('tasks').update(updates).eq('id', taskId);
       if (error) {
         showError(`Erro ao atualizar tarefa: ${error.message}`);
-        setLists(originalLists);
+      } else {
+        await fetchLists();
       }
+    } else {
+      if (!activeListId) return;
+      const updatedLists = lists.map(list => 
+        list.id === activeListId 
+          ? { ...list, tasks: list.tasks.map(t => t.id === taskId ? { ...t, ...updates } : t) } 
+          : list
+      );
+      setLists(updatedLists);
     }
   };
 
   const handleRenameList = async (newName: string) => {
     if (!activeListId) return;
-    const originalLists = [...lists];
-    const updatedLists = lists.map(list => 
-      list.id === activeListId ? { ...list, name: newName } : list
-    );
-    setLists(updatedLists);
-
     if (user) {
       const { error } = await supabase.from('task_lists').update({ name: newName }).eq('id', activeListId);
       if (error) {
         showError(`Erro ao renomear lista: ${error.message}`);
-        setLists(originalLists);
+      } else {
+        await fetchLists();
       }
+    } else {
+      const updatedLists = lists.map(list => 
+        list.id === activeListId ? { ...list, name: newName } : list
+      );
+      setLists(updatedLists);
     }
   };
 

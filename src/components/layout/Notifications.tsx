@@ -93,6 +93,13 @@ export function Notifications() {
     } else {
       showSuccess(`Convite ${accept ? 'aceito' : 'recusado'}!`);
       setInvitations(invs => invs.filter(i => i.id !== invitation.id));
+      if (accept) {
+        // Broadcast an event to tell other components to refetch lists
+        supabase.channel('app-db-changes').send({
+          type: 'broadcast',
+          event: 'refetch-lists',
+        });
+      }
     }
   };
 
