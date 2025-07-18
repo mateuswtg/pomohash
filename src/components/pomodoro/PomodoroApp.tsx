@@ -4,10 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TodoList } from './TodoList';
 import { SettingsDialog, PomodoroSettings } from './SettingsDialog';
-import { Settings, HelpCircle } from 'lucide-react';
+import { Settings } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { EditableText } from '@/components/ui/EditableText';
-import useLocalStorage from '@/hooks/useLocalStorage';
 import { TaskListManager } from './TaskListManager';
 import { useAuth } from '@/context/AuthContext';
 import { Link } from 'react-router-dom';
@@ -17,15 +16,22 @@ import { NextActionDialog } from './NextActionDialog';
 import { useTaskLists } from '@/hooks/useTaskLists';
 import { usePomodoroTimer } from '@/hooks/usePomodoroTimer';
 
-export function PomodoroApp() {
+interface PomodoroAppProps {
+  isInfoDialogOpen: boolean;
+  onInfoDialogOpenChange: (isOpen: boolean) => void;
+  onApplyRecommendedSettings: (recommended: Partial<PomodoroSettings>) => void;
+  settings: PomodoroSettings;
+  setSettings: (settings: PomodoroSettings) => void;
+}
+
+export function PomodoroApp({
+  isInfoDialogOpen,
+  onInfoDialogOpenChange,
+  onApplyRecommendedSettings,
+  settings,
+  setSettings,
+}: PomodoroAppProps) {
   const { user } = useAuth();
-  const [settings, setSettings] = useLocalStorage<PomodoroSettings>('pomodoro-settings', {
-    pomodoro: 25,
-    shortBreak: 5,
-    longBreak: 15,
-    cycleMode: 'auto',
-    soundEnabled: true,
-  });
   const [sessionTitle, setSessionTitle] = useState('Sessão');
 
   const {
@@ -57,7 +63,6 @@ export function PomodoroApp() {
     formatTime,
   } = usePomodoroTimer(settings, activeList);
 
-  // Settings migration from old `autoStart` boolean
   useEffect(() => {
     if (settings && typeof (settings as any).autoStart !== 'undefined') {
       const newSettings = { ...settings };
@@ -72,9 +77,6 @@ export function PomodoroApp() {
   }, [currentTime, currentMode, formatTime]);
 
   const handleSaveSettings = (newSettings: PomodoroSettings) => setSettings(newSettings);
-  const handleApplyRecommendedSettings = (recommended: Partial<PomodoroSettings>) => {
-    setSettings(prev => ({ ...prev, ...recommended }));
-  };
 
   const timeString = formatTime(currentTime);
 
@@ -83,11 +85,6 @@ export function PomodoroApp() {
       <Card className="bg-background/50 border-border/50 backdrop-blur-lg shadow-2xl">
         <CardContent className="flex flex-col items-center gap-6 p-6">
           <div className="w-full flex justify-end gap-2">
-            <PomodoroInfoDialog onApplyRecommended={handleApplyRecommendedSettings}>
-              <Button variant="ghost" size="icon">
-                <HelpCircle className="h-5 w-5 text-muted-foreground hover:text-foreground transition-colors" />
-              </Button>
-            </PomodoroInfoDialog>
             <SettingsDialog settings={settings} onSave={handleSaveSettings}>
               <Button variant="ghost" size="icon"><Settings className="h-5 w-5 text-muted-foreground hover:text-foreground transition-colors" /></Button>
             </SettingsDialog>
@@ -139,6 +136,11 @@ export function PomodoroApp() {
         onOpenChange={setIsNextActionDialogOpen}
         currentMode={currentMode}
         onSelectAction={handleSelectNextAction}
+      />
+      <PomodoroInfoDialog 
+        isOpen={isInfoDialogOpen}
+        onOpenChange={onInfoDialogOpenChange}
+        onApplyRecommended={onApplyRecommendedSettings}
       />
     </div>
   );

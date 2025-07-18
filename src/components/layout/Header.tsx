@@ -11,11 +11,16 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { LogOut, User as UserIcon } from 'lucide-react';
+import { LogOut, User as UserIcon, HelpCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Notifications } from './Notifications';
+import { ThemeCustomizer } from './ThemeCustomizer';
 
-export function Header() {
+interface HeaderProps {
+  onInfoClick: () => void;
+}
+
+export function Header({ onInfoClick }: HeaderProps) {
   const { user } = useAuth();
   const navigate = useNavigate();
 
@@ -34,7 +39,11 @@ export function Header() {
       <Link to="/" className="text-xl font-bold text-white">
         Pomodoro
       </Link>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1 sm:gap-2">
+        <ThemeCustomizer />
+        <Button variant="ghost" size="icon" onClick={onInfoClick}>
+          <HelpCircle className="h-5 w-5" />
+        </Button>
         {user ? (
           <>
             <Notifications />
