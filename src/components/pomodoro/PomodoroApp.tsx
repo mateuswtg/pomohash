@@ -52,10 +52,11 @@ export function PomodoroApp() {
       const listsData = data as unknown as TaskList[];
       if (listsData && listsData.length > 0) {
         setLists(listsData);
-        if (!listsData.some(list => list.id === activeListId)) {
+        if (!activeListId || !listsData.some(list => list.id === activeListId)) {
           setActiveListId(listsData[0].id);
         }
       } else {
+        // User has no lists, create the first one.
         const { data: newListData, error: createError } = await supabase
           .from('task_lists')
           .insert({ name: 'Minha Primeira Lista', owner_id: user.id })
@@ -66,8 +67,10 @@ export function PomodoroApp() {
           showError(`Erro ao criar lista padrão: ${createError.message}`);
           setLists([]);
         } else if (newListData) {
-          // After creating, fetch all lists again to get the full structure with tasks
-          fetchLists();
+          // Set the state with the newly created list, which has no tasks yet.
+          const brandNewList: TaskList = { ...newListData, tasks: [] };
+          setLists([brandNewList]);
+          setActiveListId(brandNewList.id);
         }
       }
     }
@@ -77,7 +80,8 @@ export function PomodoroApp() {
     if (user) {
       fetchLists();
     } else {
-      if (lists.length === 0) {
+      // Logic for logged-out user
+      if (lists.length === 0 || !activeListId) {
         const localListId = crypto.randomUUID();
         const defaultLocalList: TaskList = {
           id: localListId,
@@ -89,6 +93,7 @@ export function PomodoroApp() {
         setActiveListId(localListId);
       }
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
   useEffect(() => {
@@ -167,7 +172,7 @@ export function PomodoroApp() {
   const handleCreateList = async (listName: string) => {
     if (user) {
       const { data, error } = await supabase.from('task_lists').insert({ name: listName, owner_id: user.id }).select().single();
-      if (error) showError('Erro ao criar lista.');
+      if (error) showError(error.message);
       else if (data) {
         await fetchLists();
         setActiveListId(data.id);
