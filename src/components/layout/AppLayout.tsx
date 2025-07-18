@@ -12,9 +12,10 @@ interface AppLayoutProps {
   onSelectList: (listId: string) => void;
   onCreateList: (listName: string) => void;
   onDeleteList: (listId: string) => void;
+  onInfoClick?: () => void;
 }
 
-export function AppLayout({ children, lists, activeListId, onSelectList, onCreateList, onDeleteList }: AppLayoutProps) {
+export function AppLayout({ children, lists, activeListId, onSelectList, onCreateList, onDeleteList, onInfoClick }: AppLayoutProps) {
   const isMobile = useIsMobile();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
@@ -34,7 +35,7 @@ export function AppLayout({ children, lists, activeListId, onSelectList, onCreat
   if (isMobile) {
     return (
       <div className="min-h-screen w-full bg-background">
-        <Header onMenuClick={() => setIsSidebarOpen(true)} />
+        <Header onMenuClick={() => setIsSidebarOpen(true)} onInfoClick={onInfoClick} />
         <Sheet open={isSidebarOpen} onOpenChange={setIsSidebarOpen}>
           <SheetContent side="left" className="p-0 w-72 bg-transparent border-none">
             {sidebarContent}
@@ -51,7 +52,7 @@ export function AppLayout({ children, lists, activeListId, onSelectList, onCreat
         {sidebarContent}
       </div>
       <div>
-        <Header />
+        <Header onInfoClick={onInfoClick} />
         <main className="pt-20">{children}</main>
       </div>
     </div>
