@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import type { PomodoroSettings } from '@/components/pomodoro/SettingsDialog';
 import type { TaskList } from '@/components/pomodoro/TodoList';
@@ -24,16 +24,16 @@ export function usePomodoroTimer(
 ) {
   const { user } = useAuth();
   
-  // Local state
   const [mode, setMode] = useState<Mode>('pomodoro');
   const [time, setTime] = useState(settings.pomodoro * 60);
   const [isActive, setIsActive] = useState(false);
   const [pomodoros, setPomodoros] = useState(0);
   const [isNextActionDialogOpen, setIsNextActionDialogOpen] = useState(false);
 
-  // Shared state
   const [sharedTimerState, setSharedTimerState] = useState<SharedTimerState | null>(null);
   const [isSyncing, setIsSyncing] = useState(false);
+  
+  const syncIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
   const isOwner = user && activeList && user.id === activeList.owner_id;
   const canControlSharedTimer = !!(user && activeList && (isOwner || activeList.members_can_control_timer));
@@ -54,7 +54,6 @@ export function usePomodoroTimer(
     }
   }, [settings]);
 
-  // Real-time subscription for shared timer
   useEffect(() => {
     if (!user || !activeList || !activeList.shared_timer_enabled) {
       setSharedTimerState(null);
@@ -77,7 +76,6 @@ export function usePomodoroTimer(
     return () => { supabase.removeChannel(channel); };
   }, [user, activeList]);
 
-  // Sync local state from shared state
   useEffect(() => {
     if (isSharedMode) {
       setTime(sharedTimerState.time_remaining);
@@ -99,17 +97,14 @@ export function usePomodoroTimer(
       setIsActive(autoStartNext);
       setTime(getDuration(newMode));
     }
-  }, [isSharedMode, canControlSharedTimer, getDuration, activeList, settings.pomodoro, settings.shortBreak, settings.longBreak]);
+  }, [isSharedMode, canControlSharedTimer, getDuration, activeList]);
 
-  // Main timer countdown loop
   useEffect(() => {
     let interval: NodeJS.Timeout | null = null;
 
     if (currentIsActive && currentTime > 0) {
       interval = setInterval(() => {
-        if (isSharedMode) {
-          // In shared mode, time is synced via subscription, not local countdown
-        } else {
+        if (!isSharedMode) {
           setTime(prev => prev - 1);
         }
       }, 1000);
@@ -140,7 +135,7 @@ export function usePomodoroTimer(
           } else if (settings.cycleMode === 'confirm') {
             setIsActive(false);
             setIsNextActionDialogOpen(true);
-          } else { // 'single'
+          } else {
             setIsActive(false);
           }
         }
@@ -148,19 +143,32 @@ export function usePomodoroTimer(
       handleTimerEnd();
     }
     return () => { if (interval) clearInterval(interval); };
-  }, [currentTime, currentIsActive, settings, isSharedMode, canControlSharedTimer, currentMode, currentPomodoros, pomodoros, mode, getDuration, switchMode, activeList]);
+  }, [currentTime, currentIsActive, settings, isSharedMode, canControlSharedTimer, currentMode, currentPomodoros, getDuration, switchMode, activeList]);
 
-  // This effect is specifically for shared mode to decrement time visually
   useEffect(() => {
-    let interval: NodeJS.Timeout | null = null;
-    if (isSharedMode && currentIsActive && currentTime > 0) {
-      interval = setInterval(() => {
-        setSharedTimerState(prev => prev ? { ...prev, time_remaining: prev.time_remaining - 1 } : null);
-      }, 1000);
+    if (syncIntervalRef.current) {
+      clearInterval(syncIntervalRef.current);
+      syncIntervalRef.current = null;
     }
-    return () => { if (interval) clearInterval(interval); };
-  }, [isSharedMode, currentIsActive, currentTime]);
 
+    if (isSharedMode && currentIsActive && canControlSharedTimer) {
+      syncIntervalRef.current = setInterval(async () => {
+        const { error } = await supabase
+          .from('shared_timer_states')
+          .update({ time_remaining: Math.max(0, currentTime - 5) })
+          .eq('list_id', activeList!.id);
+        if (error) {
+          console.error('Timer sync failed:', error);
+        }
+      }, 5000);
+    }
+
+    return () => {
+      if (syncIntervalRef.current) {
+        clearInterval(syncIntervalRef.current);
+      }
+    };
+  }, [isSharedMode, currentIsActive, canControlSharedTimer, activeList, currentTime]);
 
   const toggleTimer = async () => {
     if (isSyncing) return;
