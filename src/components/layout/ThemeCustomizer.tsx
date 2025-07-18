@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
+import { Switch } from '@/components/ui/switch';
 import { themes } from '@/lib/themes';
 import { useTheme } from '@/context/ThemeProvider';
 import { hexToHSL, generateSecondaryColor } from '@/lib/utils';
@@ -10,7 +11,7 @@ import { ModernModal, ModalHeader, ModalTitle, ModalDescription, ModalBody } fro
 import { cn } from '@/lib/utils';
 
 export function ThemeCustomizer() {
-  const { theme: currentTheme, setTheme } = useTheme();
+  const { theme: currentTheme, setTheme, mode, setMode } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
   const [customPrimaryHex, setCustomPrimaryHex] = useState('#E53E3E');
 
@@ -34,11 +35,19 @@ export function ThemeCustomizer() {
       </Button>
       <ModernModal isOpen={isOpen} onClose={() => setIsOpen(false)}>
         <ModalHeader>
-          <ModalTitle>Personalizar Tema</ModalTitle>
-          <ModalDescription>Escolha um tema ou defina sua própria cor primária.</ModalDescription>
+          <ModalTitle>Personalizar Aparência</ModalTitle>
+          <ModalDescription>Escolha um tema, mude as cores e alterne entre modo claro e escuro.</ModalDescription>
         </ModalHeader>
         <ModalBody>
           <div className="space-y-6">
+            <div className="flex items-center justify-between rounded-lg border p-4">
+              <Label htmlFor="dark-mode" className="font-semibold">Modo Escuro</Label>
+              <Switch
+                id="dark-mode"
+                checked={mode === 'dark'}
+                onCheckedChange={(checked) => setMode(checked ? 'dark' : 'light')}
+              />
+            </div>
             <div>
               <h4 className="font-semibold text-sm text-muted-foreground mb-3">TEMAS PRÉ-DEFINIDOS</h4>
               <div className="grid grid-cols-3 sm:grid-cols-4 gap-4">

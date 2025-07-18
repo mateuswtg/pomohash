@@ -52,10 +52,10 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
           <div className="flex-1 overflow-y-auto pr-1 -mr-1">
             <nav className="grid items-start gap-1">
               {lists.map((list) => (
-                <div key={list.id} className="group flex items-center w-full rounded-lg">
+                <div key={list.id} className="group grid grid-cols-[1fr_auto] items-center w-full rounded-lg">
                   <Button
                     variant={activeListId === list.id ? 'secondary' : 'ghost'}
-                    className="flex-1 justify-start overflow-hidden"
+                    className="justify-start overflow-hidden text-left"
                     onClick={() => onSelectList(list.id)}
                   >
                     <span className="truncate">{list.name}</span>
@@ -78,7 +78,7 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
           </Button>
         </div>
         <div className="pt-4 border-t mt-4">
-          <Link to="/" className="text-xl font-bold text-white px-2">
+          <Link to="/" className="text-xl font-bold text-foreground px-2">
             Pomodoro
           </Link>
         </div>
