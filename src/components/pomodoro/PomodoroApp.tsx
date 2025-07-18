@@ -374,6 +374,8 @@ export function PomodoroApp() {
               onSelectList={setActiveListId}
               onCreateList={handleCreateList}
               onDeleteList={handleDeleteList}
+              pomodoroSettings={settings}
+              onListSettingsChange={fetchLists}
             />
             {activeList ? (
               <TodoList 

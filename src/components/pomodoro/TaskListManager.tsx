@@ -18,7 +18,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Plus, Share2, Trash2, Users } from 'lucide-react';
+import { Plus, Share2, Trash2, Users, Settings } from 'lucide-react';
 import { TaskList } from './TodoList';
 import { ShareListDialog } from './ShareListDialog';
 import { useAuth } from '@/context/AuthContext';
@@ -34,6 +34,8 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { ListMembersManager } from './ListMembersManager';
+import { ListSettingsDialog } from './ListSettingsDialog';
+import { PomodoroSettings } from './SettingsDialog';
 
 interface TaskListManagerProps {
   lists: TaskList[];
@@ -41,9 +43,11 @@ interface TaskListManagerProps {
   onSelectList: (listId: string) => void;
   onCreateList: (listName: string) => void;
   onDeleteList: (listId: string) => void;
+  pomodoroSettings: PomodoroSettings;
+  onListSettingsChange: () => void;
 }
 
-export function TaskListManager({ lists, activeListId, onSelectList, onCreateList, onDeleteList }: TaskListManagerProps) {
+export function TaskListManager({ lists, activeListId, onSelectList, onCreateList, onDeleteList, pomodoroSettings, onListSettingsChange }: TaskListManagerProps) {
   const { user } = useAuth();
   const [newListName, setNewListName] = useState('');
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
@@ -92,6 +96,11 @@ export function TaskListManager({ lists, activeListId, onSelectList, onCreateLis
 
           {activeList.owner_id === user.id && (
             <>
+              <ListSettingsDialog list={activeList} pomodoroSettings={pomodoroSettings} onSettingsChange={onListSettingsChange}>
+                <Button variant="outline" size="icon">
+                  <Settings className="h-4 w-4" />
+                </Button>
+              </ListSettingsDialog>
               <ShareListDialog list={activeList}>
                 <Button variant="outline" size="icon">
                   <Share2 className="h-4 w-4" />

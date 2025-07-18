@@ -8,6 +8,8 @@ export interface TaskList {
   name: string;
   owner_id: string;
   tasks: Task[];
+  shared_timer_enabled?: boolean;
+  members_can_control_timer?: boolean;
 }
 
 interface TodoListProps {
