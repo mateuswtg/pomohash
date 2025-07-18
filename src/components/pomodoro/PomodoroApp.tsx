@@ -339,7 +339,7 @@ export function PomodoroApp() {
               animate={{ opacity: 0.1, scale: 1 }}
               className={`absolute w-full h-full rounded-full bg-primary ${mode === 'shortBreak' ? 'bg-secondary' : ''} ${mode === 'longBreak' ? 'bg-accent' : ''}`}
             />
-            <div className="absolute w-full h-full flex items-center justify-center text-7xl md:text-8xl font-bold tracking-tighter text-foreground">
+            <div className="absolute w-full h-full flex items-center justify-center text-7xl md:text-8xl font-bold tracking-tighter text-foreground tabular-nums">
               {timeString.split('').map((char, index) => 
                 char === ':' ? <span key={index}>:</span> : <AnimatedDigit key={index} digit={char} />
               )}
