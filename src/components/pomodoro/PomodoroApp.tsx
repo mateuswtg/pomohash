@@ -29,8 +29,8 @@ export function PomodoroApp() {
     soundEnabled: true,
   });
   
-  const [lists, setLists] = useState<TaskList[]>([]);
-  const [activeListId, setActiveListId] = useLocalStorage<string>('pomodoro-active-list', '');
+  const [lists, setLists] = useLocalStorage<TaskList[]>('pomodoro-lists', []);
+  const [activeListId, setActiveListId] = useLocalStorage<string | null>('pomodoro-active-list', null);
 
   const [mode, setMode] = useState<Mode>('pomodoro');
   const [time, setTime] = useState(settings.pomodoro * 60);
@@ -45,40 +45,35 @@ export function PomodoroApp() {
     const { data, error } = await supabase.from('task_lists').select('*, tasks(*)');
     
     if (error) {
-      showError('Erro ao carregar listas de tarefas.');
-      setLists([]);
-    } else {
-      if (data.length === 0) {
-        const { data: newListData, error: createError } = await supabase
-          .from('task_lists')
-          .insert({ name: 'Minha Primeira Lista', owner_id: user.id })
-          .select('*, tasks(*)')
-          .single();
-        
-        if (createError) {
-          showError('Erro ao criar lista padrão.');
-          setLists([]);
-        } else {
-          setLists([newListData as TaskList]);
-          setActiveListId(newListData.id);
-        }
-      } else {
-        setLists(data as TaskList[]);
-        if (!data.some(list => list.id === activeListId) && data.length > 0) {
-          setActiveListId(data[0].id);
-        }
+      showError('Erro ao sincronizar listas de tarefas.');
+    } else if (data) {
+      setLists(data as TaskList[]);
+      if (data.length > 0 && !data.some(list => list.id === activeListId)) {
+        setActiveListId(data[0].id);
+      } else if (data.length === 0) {
+        setActiveListId(null);
       }
     }
-  }, [user, activeListId, setActiveListId]);
+  }, [user, setLists, activeListId, setActiveListId]);
 
   useEffect(() => {
     if (user) {
       fetchLists();
     } else {
-      setLists([]);
-      setActiveListId('');
+      // Se não há usuário e não há listas locais, cria uma padrão.
+      if (lists.length === 0) {
+        const localListId = crypto.randomUUID();
+        const defaultLocalList: TaskList = {
+          id: localListId,
+          name: 'Minha Lista de Tarefas',
+          owner_id: 'local', // Indica que é uma lista local
+          tasks: [],
+        };
+        setLists([defaultLocalList]);
+        setActiveListId(localListId);
+      }
     }
-  }, [user, fetchLists, setActiveListId]);
+  }, [user, fetchLists]);
 
   useEffect(() => {
     if (!user) return;
@@ -152,37 +147,81 @@ export function PomodoroApp() {
   };
 
   const handleCreateList = async (listName: string) => {
-    if (!user) return;
-    const { data, error } = await supabase.from('task_lists').insert({ name: listName, owner_id: user.id }).select('id').single();
-    if (error) {
-      showError('Erro ao criar lista.');
-    } else if (data) {
-      setActiveListId(data.id);
+    if (user) {
+      const { data, error } = await supabase.from('task_lists').insert({ name: listName, owner_id: user.id }).select().single();
+      if (error) showError('Erro ao criar lista.');
+      else if (data) setActiveListId(data.id);
+    } else {
+      const newList: TaskList = { id: crypto.randomUUID(), name: listName, owner_id: 'local', tasks: [] };
+      setLists([...lists, newList]);
+      setActiveListId(newList.id);
     }
   };
 
   const handleAddTask = async (taskText: string) => {
     if (!activeListId) return;
-    await supabase.from('tasks').insert({ list_id: activeListId, text: taskText });
+    if (user) {
+      await supabase.from('tasks').insert({ list_id: activeListId, text: taskText });
+    } else {
+      const newTask: Task = { id: crypto.randomUUID(), text: taskText, completed: false };
+      const updatedLists = lists.map(list => 
+        list.id === activeListId ? { ...list, tasks: [...list.tasks, newTask] } : list
+      );
+      setLists(updatedLists);
+    }
   };
 
   const handleToggleTask = async (taskId: string) => {
     const task = activeList?.tasks.find(t => t.id === taskId);
     if (!task) return;
-    await supabase.from('tasks').update({ completed: !task.completed }).eq('id', taskId);
+    if (user) {
+      await supabase.from('tasks').update({ completed: !task.completed }).eq('id', taskId);
+    } else {
+      const updatedLists = lists.map(list => 
+        list.id === activeListId 
+          ? { ...list, tasks: list.tasks.map(t => t.id === taskId ? { ...t, completed: !t.completed } : t) } 
+          : list
+      );
+      setLists(updatedLists);
+    }
   };
 
   const handleDeleteTask = async (taskId: string) => {
-    await supabase.from('tasks').delete().eq('id', taskId);
+    if (user) {
+      await supabase.from('tasks').delete().eq('id', taskId);
+    } else {
+      const updatedLists = lists.map(list => 
+        list.id === activeListId 
+          ? { ...list, tasks: list.tasks.filter(t => t.id !== taskId) } 
+          : list
+      );
+      setLists(updatedLists);
+    }
   };
 
   const handleUpdateTask = async (taskId: string, updates: Partial<Task>) => {
-    await supabase.from('tasks').update(updates).eq('id', taskId);
+    if (user) {
+      await supabase.from('tasks').update(updates).eq('id', taskId);
+    } else {
+      const updatedLists = lists.map(list => 
+        list.id === activeListId 
+          ? { ...list, tasks: list.tasks.map(t => t.id === taskId ? { ...t, ...updates } : t) } 
+          : list
+      );
+      setLists(updatedLists);
+    }
   };
 
   const handleRenameList = async (newName: string) => {
     if (!activeListId) return;
-    await supabase.from('task_lists').update({ name: newName }).eq('id', activeListId);
+    if (user) {
+      await supabase.from('task_lists').update({ name: newName }).eq('id', activeListId);
+    } else {
+      const updatedLists = lists.map(list => 
+        list.id === activeListId ? { ...list, name: newName } : list
+      );
+      setLists(updatedLists);
+    }
   };
 
   return (
@@ -248,41 +287,29 @@ export function PomodoroApp() {
           </div>
           
           <div className="w-full space-y-4">
-            {user ? (
-              <>
-                <TaskListManager 
-                  lists={lists}
-                  activeListId={activeListId}
-                  onSelectList={setActiveListId}
-                  onCreateList={handleCreateList}
-                />
-                {activeList ? (
-                  <TodoList 
-                    list={activeList}
-                    onAddTask={handleAddTask}
-                    onToggleTask={handleToggleTask}
-                    onDeleteTask={handleDeleteTask}
-                    onUpdateTask={handleUpdateTask}
-                    onRenameList={handleRenameList}
-                  />
-                ) : (
-                  <p className="text-center text-muted-foreground text-sm pt-4">
-                      Carregando listas...
-                  </p>
-                )}
-              </>
+            <TaskListManager 
+              lists={lists}
+              activeListId={activeListId}
+              onSelectList={setActiveListId}
+              onCreateList={handleCreateList}
+            />
+            {activeList ? (
+              <TodoList 
+                list={activeList}
+                onAddTask={handleAddTask}
+                onToggleTask={handleToggleTask}
+                onDeleteTask={handleDeleteTask}
+                onUpdateTask={handleUpdateTask}
+                onRenameList={handleRenameList}
+              />
             ) : (
-              <div className="text-center text-muted-foreground text-sm pt-6 border-t mt-4">
-                <h3 className="font-semibold text-base text-foreground mb-2">Salve e Sincronize suas Tarefas</h3>
-                <p className="mb-4">Crie uma conta ou faça login para gerenciar suas listas de tarefas em qualquer dispositivo.</p>
-                <div className="flex gap-2 justify-center">
-                  <Link to="/login">
-                    <Button>Fazer Login</Button>
-                  </Link>
-                  <Link to="/signup">
-                    <Button variant="outline">Criar Conta</Button>
-                  </Link>
-                </div>
+              <p className="text-center text-muted-foreground text-sm pt-4">
+                  {user ? 'Sincronizando...' : 'Crie uma lista ou selecione uma existente.'}
+              </p>
+            )}
+            {!user && (
+               <div className="text-center text-muted-foreground text-sm pt-6 border-t mt-4">
+                <p className="mb-2">Gostando do app? <Link to="/login" className="underline text-primary">Faça login</Link> ou <Link to="/signup" className="underline text-primary">crie uma conta</Link> para salvar suas tarefas e acessá-las de qualquer lugar.</p>
               </div>
             )}
           </div>
