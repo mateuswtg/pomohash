@@ -61,17 +61,22 @@ export function useTaskLists() {
 
   useEffect(() => {
     if (!user) return;
-    const channel = supabase
-      .channel('realtime-all')
-      .on('postgres_changes', { event: '*', schema: 'public' }, 
-        (payload) => {
-          if (['task_lists', 'tasks', 'list_members'].includes(payload.table)) {
-            fetchLists();
-          }
-        }
-      )
-      .subscribe();
-    return () => { supabase.removeChannel(channel); };
+
+    const handleDatabaseChange = () => {
+      fetchLists();
+    };
+
+    const channels = [
+      supabase.channel('public:task_lists').on('postgres_changes', { event: '*', schema: 'public', table: 'task_lists' }, handleDatabaseChange),
+      supabase.channel('public:tasks').on('postgres_changes', { event: '*', schema: 'public', table: 'tasks' }, handleDatabaseChange),
+      supabase.channel('public:list_members').on('postgres_changes', { event: '*', schema: 'public', table: 'list_members' }, handleDatabaseChange)
+    ];
+
+    channels.forEach(channel => channel.subscribe());
+
+    return () => {
+      channels.forEach(channel => supabase.removeChannel(channel));
+    };
   }, [user, fetchLists]);
 
   const handleCreateList = async (listName: string) => {

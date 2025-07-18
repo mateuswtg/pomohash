@@ -42,21 +42,30 @@ export function Notifications() {
 
   useEffect(() => {
     if (!user) return;
-    const channel = supabase
-      .channel('list-invitations-channel')
-      .on('postgres_changes', {
-        event: 'INSERT',
-        schema: 'public',
-        table: 'list_invitations',
-        filter: `invitee_id=eq.${user.id}`
-      }, () => {
-        fetchInvitations();
+
+    const handleInviteChange = (payload: any) => {
+      fetchInvitations();
+      if (payload.eventType === 'INSERT') {
         showSuccess("Você recebeu um novo convite!");
-      })
+      }
+    };
+
+    const invitationsChannel = supabase
+      .channel('public:list_invitations')
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'list_invitations',
+          filter: `invitee_id=eq.${user.id}`,
+        },
+        handleInviteChange
+      )
       .subscribe();
 
     return () => {
-      supabase.removeChannel(channel);
+      supabase.removeChannel(invitationsChannel);
     };
   }, [user, fetchInvitations]);
 
