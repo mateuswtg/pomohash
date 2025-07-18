@@ -45,43 +45,59 @@ export function PomodoroApp() {
     const { data, error } = await supabase.from('task_lists').select('*, tasks(*)');
     
     if (error) {
-      showError('Erro ao sincronizar listas de tarefas.');
-    } else if (data) {
-      setLists(data as TaskList[]);
-      if (data.length > 0 && !data.some(list => list.id === activeListId)) {
-        setActiveListId(data[0].id);
-      } else if (data.length === 0) {
-        setActiveListId(null);
+      showError('Erro ao carregar listas de tarefas.');
+      setLists([]);
+    } else {
+      if (data && data.length > 0) {
+        setLists(data as TaskList[]);
+        if (!data.some(list => list.id === activeListId)) {
+          setActiveListId(data[0].id);
+        }
+      } else {
+        const { data: newListData, error: createError } = await supabase
+          .from('task_lists')
+          .insert({ name: 'Minha Primeira Lista', owner_id: user.id })
+          .select('*, tasks(*)')
+          .single();
+        
+        if (createError) {
+          showError('Erro ao criar lista padrão.');
+          setLists([]);
+        } else {
+          setLists([newListData as TaskList]);
+          setActiveListId(newListData.id);
+        }
       }
     }
-  }, [user, setLists, activeListId, setActiveListId]);
+  }, [user, activeListId, setLists, setActiveListId]);
 
   useEffect(() => {
     if (user) {
       fetchLists();
     } else {
-      // Se não há usuário e não há listas locais, cria uma padrão.
       if (lists.length === 0) {
         const localListId = crypto.randomUUID();
         const defaultLocalList: TaskList = {
           id: localListId,
           name: 'Minha Lista de Tarefas',
-          owner_id: 'local', // Indica que é uma lista local
+          owner_id: 'local',
           tasks: [],
         };
         setLists([defaultLocalList]);
         setActiveListId(localListId);
       }
     }
-  }, [user, fetchLists]);
+  }, [user]);
 
   useEffect(() => {
     if (!user) return;
     const channel = supabase
       .channel('realtime-all')
       .on('postgres_changes', { event: '*', schema: 'public' }, 
-        () => {
-          fetchLists();
+        (payload) => {
+          if ((payload.table === 'task_lists' || payload.table === 'tasks')) {
+            fetchLists();
+          }
         }
       )
       .subscribe();
@@ -161,7 +177,16 @@ export function PomodoroApp() {
   const handleAddTask = async (taskText: string) => {
     if (!activeListId) return;
     if (user) {
-      await supabase.from('tasks').insert({ list_id: activeListId, text: taskText });
+      const { data, error } = await supabase.from('tasks').insert({ list_id: activeListId, text: taskText }).select().single();
+      if (error) {
+        showError('Erro ao adicionar tarefa.');
+      } else {
+        const newTask = data as Task;
+        const updatedLists = lists.map(list =>
+          list.id === activeListId ? { ...list, tasks: [...(list.tasks || []), newTask] } : list
+        );
+        setLists(updatedLists);
+      }
     } else {
       const newTask: Task = { id: crypto.randomUUID(), text: taskText, completed: false };
       const updatedLists = lists.map(list => 
@@ -172,55 +197,76 @@ export function PomodoroApp() {
   };
 
   const handleToggleTask = async (taskId: string) => {
+    const originalLists = [...lists];
     const task = activeList?.tasks.find(t => t.id === taskId);
     if (!task) return;
+
+    const updatedLists = lists.map(list => 
+      list.id === activeListId 
+        ? { ...list, tasks: list.tasks.map(t => t.id === taskId ? { ...t, completed: !t.completed } : t) } 
+        : list
+    );
+    setLists(updatedLists);
+
     if (user) {
-      await supabase.from('tasks').update({ completed: !task.completed }).eq('id', taskId);
-    } else {
-      const updatedLists = lists.map(list => 
-        list.id === activeListId 
-          ? { ...list, tasks: list.tasks.map(t => t.id === taskId ? { ...t, completed: !t.completed } : t) } 
-          : list
-      );
-      setLists(updatedLists);
+      const { error } = await supabase.from('tasks').update({ completed: !task.completed }).eq('id', taskId);
+      if (error) {
+        showError('Erro ao atualizar tarefa.');
+        setLists(originalLists);
+      }
     }
   };
 
   const handleDeleteTask = async (taskId: string) => {
+    const originalLists = [...lists];
+    const updatedLists = lists.map(list => 
+      list.id === activeListId 
+        ? { ...list, tasks: list.tasks.filter(t => t.id !== taskId) } 
+        : list
+    );
+    setLists(updatedLists);
+
     if (user) {
-      await supabase.from('tasks').delete().eq('id', taskId);
-    } else {
-      const updatedLists = lists.map(list => 
-        list.id === activeListId 
-          ? { ...list, tasks: list.tasks.filter(t => t.id !== taskId) } 
-          : list
-      );
-      setLists(updatedLists);
+      const { error } = await supabase.from('tasks').delete().eq('id', taskId);
+      if (error) {
+        showError('Erro ao deletar tarefa.');
+        setLists(originalLists);
+      }
     }
   };
 
   const handleUpdateTask = async (taskId: string, updates: Partial<Task>) => {
+    const originalLists = [...lists];
+    const updatedLists = lists.map(list => 
+      list.id === activeListId 
+        ? { ...list, tasks: list.tasks.map(t => t.id === taskId ? { ...t, ...updates } : t) } 
+        : list
+    );
+    setLists(updatedLists);
+
     if (user) {
-      await supabase.from('tasks').update(updates).eq('id', taskId);
-    } else {
-      const updatedLists = lists.map(list => 
-        list.id === activeListId 
-          ? { ...list, tasks: list.tasks.map(t => t.id === taskId ? { ...t, ...updates } : t) } 
-          : list
-      );
-      setLists(updatedLists);
+      const { error } = await supabase.from('tasks').update(updates).eq('id', taskId);
+      if (error) {
+        showError('Erro ao atualizar tarefa.');
+        setLists(originalLists);
+      }
     }
   };
 
   const handleRenameList = async (newName: string) => {
     if (!activeListId) return;
+    const originalLists = [...lists];
+    const updatedLists = lists.map(list => 
+      list.id === activeListId ? { ...list, name: newName } : list
+    );
+    setLists(updatedLists);
+
     if (user) {
-      await supabase.from('task_lists').update({ name: newName }).eq('id', activeListId);
-    } else {
-      const updatedLists = lists.map(list => 
-        list.id === activeListId ? { ...list, name: newName } : list
-      );
-      setLists(updatedLists);
+      const { error } = await supabase.from('task_lists').update({ name: newName }).eq('id', activeListId);
+      if (error) {
+        showError('Erro ao renomear lista.');
+        setLists(originalLists);
+      }
     }
   };
 
@@ -304,7 +350,7 @@ export function PomodoroApp() {
               />
             ) : (
               <p className="text-center text-muted-foreground text-sm pt-4">
-                  {user ? 'Sincronizando...' : 'Crie uma lista ou selecione uma existente.'}
+                  {user ? 'Carregando listas...' : 'Crie uma lista ou selecione uma existente.'}
               </p>
             )}
             {!user && (
