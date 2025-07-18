@@ -16,6 +16,7 @@ import { showError } from '@/utils/toast';
 import { Link } from 'react-router-dom';
 import { AnimatedDigit } from './AnimatedDigit';
 import { PomodoroInfoDialog } from './PomodoroInfoDialog';
+import { NextActionDialog } from './NextActionDialog';
 
 type Mode = 'pomodoro' | 'shortBreak' | 'longBreak';
 
@@ -36,7 +37,7 @@ export function PomodoroApp() {
     pomodoro: 25,
     shortBreak: 5,
     longBreak: 15,
-    autoStart: false,
+    cycleMode: 'auto',
     soundEnabled: true,
   });
   
@@ -49,6 +50,7 @@ export function PomodoroApp() {
   const [isActive, setIsActive] = useState(false);
   const [pomodoros, setPomodoros] = useState(0);
   const [sessionTitle, setSessionTitle] = useState('Sessão');
+  const [isNextActionDialogOpen, setIsNextActionDialogOpen] = useState(false);
 
   // Shared state for the timer
   const [sharedTimerState, setSharedTimerState] = useState<SharedTimerState | null>(null);
@@ -57,6 +59,16 @@ export function PomodoroApp() {
   const activeList = lists.find(l => l.id === activeListId);
   const isOwner = user && activeList && user.id === activeList.owner_id;
   const canControlSharedTimer = !!(user && activeList && (isOwner || activeList.members_can_control_timer));
+
+  // Settings migration from old `autoStart` boolean
+  useEffect(() => {
+    if (settings && typeof (settings as any).autoStart !== 'undefined') {
+      const newSettings = { ...settings };
+      newSettings.cycleMode = (settings as any).autoStart ? 'auto' : 'single';
+      delete (newSettings as any).autoStart;
+      setSettings(newSettings);
+    }
+  }, [settings, setSettings]);
 
   const fetchLists = useCallback(async () => {
     if (!user) return;
@@ -194,21 +206,29 @@ export function PomodoroApp() {
       }
 
       const handleTimerEnd = async () => {
+        const newPomodoroCount = currentMode === 'pomodoro' ? currentPomodoros + 1 : currentPomodoros;
+        const nextBreakMode = newPomodoroCount % 4 === 0 ? 'longBreak' : 'shortBreak';
+        const nextMode = currentMode === 'pomodoro' ? nextBreakMode : 'pomodoro';
+
         if (isSharedMode) {
           if (!canControlSharedTimer) return;
-          const newPomodoroCount = currentMode === 'pomodoro' ? currentPomodoros + 1 : currentPomodoros;
-          const nextMode = currentMode === 'pomodoro' ? (newPomodoroCount % 4 === 0 ? 'longBreak' : 'shortBreak') : 'pomodoro';
           await supabase.from('shared_timer_states').update({
-            mode: nextMode,
-            is_active: settings.autoStart,
-            time_remaining: getDuration(nextMode),
+            is_active: settings.cycleMode === 'auto',
+            mode: settings.cycleMode === 'auto' ? nextMode : currentMode,
+            time_remaining: getDuration(settings.cycleMode === 'auto' ? nextMode : currentMode),
             pomodoros_completed: newPomodoroCount,
           }).eq('list_id', activeList.id);
+          if (settings.cycleMode === 'confirm') setIsNextActionDialogOpen(true);
         } else {
-          const newPomodoroCount = mode === 'pomodoro' ? pomodoros + 1 : pomodoros;
           setPomodoros(newPomodoroCount);
-          const nextMode = newPomodoroCount % 4 === 0 ? 'longBreak' : 'shortBreak';
-          switchMode(nextMode, settings.autoStart);
+          if (settings.cycleMode === 'auto') {
+            switchMode(nextMode, true);
+          } else if (settings.cycleMode === 'confirm') {
+            setIsActive(false);
+            setIsNextActionDialogOpen(true);
+          } else { // 'single'
+            setIsActive(false);
+          }
         }
       };
       handleTimerEnd();
@@ -230,6 +250,11 @@ export function PomodoroApp() {
     } else {
       setIsActive(!isActive);
     }
+  };
+
+  const handleSelectNextAction = (selectedMode: Mode) => {
+    switchMode(selectedMode, true);
+    setIsNextActionDialogOpen(false);
   };
 
   const formatTime = (seconds: number) => {
@@ -309,6 +334,12 @@ export function PomodoroApp() {
           </div>
         </CardContent>
       </Card>
+      <NextActionDialog 
+        isOpen={isNextActionDialogOpen}
+        onOpenChange={setIsNextActionDialogOpen}
+        currentMode={currentMode}
+        onSelectAction={handleSelectNextAction}
+      />
     </div>
   );
 }
