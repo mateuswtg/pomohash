@@ -6,7 +6,7 @@ import { TodoList, type TaskList } from './TodoList';
 import type { Task } from './TaskItem';
 import { SettingsDialog, PomodoroSettings } from './SettingsDialog';
 import { Settings } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { EditableText } from '@/components/ui/EditableText';
 import useLocalStorage from '@/hooks/useLocalStorage';
 import { TaskListManager } from './TaskListManager';
@@ -14,6 +14,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/context/AuthContext';
 import { showError } from '@/utils/toast';
 import { Link } from 'react-router-dom';
+import { AnimatedDigit } from './AnimatedDigit';
 
 type Mode = 'pomodoro' | 'shortBreak' | 'longBreak';
 
@@ -309,6 +310,8 @@ export function PomodoroApp() {
     }
   };
 
+  const timeString = formatTime(time);
+
   return (
     <div className="w-full max-w-md mx-auto p-4 z-0">
       <Card className="bg-background/50 border-border/50 backdrop-blur-lg shadow-2xl">
@@ -336,19 +339,10 @@ export function PomodoroApp() {
               animate={{ opacity: 0.1, scale: 1 }}
               className={`absolute w-full h-full rounded-full bg-primary ${mode === 'shortBreak' ? 'bg-secondary' : ''} ${mode === 'longBreak' ? 'bg-accent' : ''}`}
             />
-            <div className="absolute w-full h-full flex items-center justify-center">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={time}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.7 }}
-                  className="text-7xl md:text-8xl font-bold tracking-tighter text-foreground"
-                >
-                  {formatTime(time)}
-                </motion.div>
-              </AnimatePresence>
+            <div className="absolute w-full h-full flex items-center justify-center text-7xl md:text-8xl font-bold tracking-tighter text-foreground">
+              {timeString.split('').map((char, index) => 
+                char === ':' ? <span key={index}>:</span> : <AnimatedDigit key={index} digit={char} />
+              )}
             </div>
           </div>
 
