@@ -26,29 +26,19 @@ export function usePomodoroTimer(
 ) {
   const { user } = useAuth();
   
-  const [mode, setMode] = useState<Mode>('pomodoro');
   const [time, setTime] = useState(settings.pomodoro * 60);
+  const [mode, setMode] = useState<Mode>('pomodoro');
   const [isActive, setIsActive] = useState(false);
   const [pomodoros, setPomodoros] = useState(0);
-  const [isNextActionDialogOpen, setIsNextActionDialogOpen] = useState(false);
-
-  const [sharedTimerState, setSharedTimerState] = useState<SharedTimerState | null>(null);
-  const [isSyncing, setIsSyncing] = useState(false);
   
+  const [isNextActionDialogOpen, setIsNextActionDialogOpen] = useState(false);
+  const [isSyncing, setIsSyncing] = useState(false);
   const syncIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
   const isOwner = user && activeList && user.id === activeList.owner_id;
-  
   const isEffectivelyShared = activeList?.shared_timer_enabled && (isOwner || syncPreference === 'synced');
-  const isSharedMode = !!(isEffectivelyShared && sharedTimerState);
-
   const canControlSharedTimer = !!(user && activeList && (isOwner || activeList.members_can_control_timer));
-  const controlsDisabled = isSharedMode && !canControlSharedTimer;
-
-  const currentTime = isSharedMode ? sharedTimerState.time_remaining : time;
-  const currentMode = isSharedMode ? sharedTimerState.mode : mode;
-  const currentIsActive = isSharedMode ? sharedTimerState.is_active : isActive;
-  const currentPomodoros = isSharedMode ? sharedTimerState.pomodoros_completed : pomodoros;
+  const controlsDisabled = isEffectivelyShared && !canControlSharedTimer;
 
   const getDuration = useCallback((m: Mode) => {
     switch (m) {
@@ -59,142 +49,135 @@ export function usePomodoroTimer(
     }
   }, [settings]);
 
+  // Effect to subscribe to and sync FROM the database
   useEffect(() => {
-    if (!user || !activeList || !activeList.shared_timer_enabled) {
-      setSharedTimerState(null);
+    if (!isEffectivelyShared || !activeList) {
+      setIsActive(false);
+      setMode('pomodoro');
+      setTime(getDuration('pomodoro'));
+      setPomodoros(0);
       return;
     }
 
-    const fetchInitialState = async () => {
-      const { data } = await supabase.from('shared_timer_states').select('*').eq('list_id', activeList.id).single();
-      if (data) setSharedTimerState(data);
-    };
-    fetchInitialState();
+    const channel = supabase.channel(`shared-timer-${activeList.id}`);
 
-    const channel = supabase
-      .channel(`shared-timer-${activeList.id}`)
-      .on<SharedTimerState>('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'shared_timer_states', filter: `list_id=eq.${activeList.id}` },
-        (payload) => setSharedTimerState(payload.new as SharedTimerState)
-      )
-      .subscribe();
+    const handleIncomingUpdate = (payload: { new: SharedTimerState }) => {
+      const serverState = payload.new;
+      setMode(serverState.mode);
+      setIsActive(serverState.is_active);
+      setPomodoros(serverState.pomodoros_completed);
+
+      if (!serverState.is_active || Math.abs(time - serverState.time_remaining) > 5) {
+        setTime(serverState.time_remaining);
+      }
+    };
+
+    const fetchAndSubscribe = async () => {
+      const { data } = await supabase.from('shared_timer_states').select('*').eq('list_id', activeList.id).single();
+      if (data) handleIncomingUpdate({ new: data });
+
+      channel
+        .on<SharedTimerState>('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'shared_timer_states', filter: `list_id=eq.${activeList.id}` }, handleIncomingUpdate)
+        .subscribe();
+    };
+
+    fetchAndSubscribe();
 
     return () => { supabase.removeChannel(channel); };
-  }, [user, activeList]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isEffectivelyShared, activeList, getDuration]);
 
-  useEffect(() => {
-    if (isSharedMode) {
-      setTime(sharedTimerState.time_remaining);
-      setMode(sharedTimerState.mode);
-      setIsActive(sharedTimerState.is_active);
-      setPomodoros(sharedTimerState.pomodoros_completed);
-    } else {
-      // When switching from shared to local, reset to a clean state
-      setMode('pomodoro');
-      setTime(getDuration('pomodoro'));
-      setIsActive(false);
-    }
-  }, [isSharedMode, sharedTimerState, getDuration]);
-
-  const switchMode = useCallback(async (newMode: Mode, autoStartNext = false) => {
-    if (isSharedMode) {
-      if (!canControlSharedTimer) return;
-      setIsSyncing(true);
-      const { error } = await supabase.from('shared_timer_states').update({ mode: newMode, is_active: autoStartNext, time_remaining: getDuration(newMode) }).eq('list_id', activeList!.id);
-      if (error) showError(`Erro ao mudar modo: ${error.message}`);
-      setIsSyncing(false);
-    } else {
-      setMode(newMode);
-      setIsActive(autoStartNext);
-      setTime(getDuration(newMode));
-    }
-  }, [isSharedMode, canControlSharedTimer, getDuration, activeList]);
-
+  // The main local countdown effect
   useEffect(() => {
     let interval: NodeJS.Timeout | null = null;
+    if (isActive && time > 0) {
+      interval = setInterval(() => setTime(t => t - 1), 1000);
+    } else if (isActive && time <= 0) {
+      if (settings.soundEnabled) new Audio(NOTIFICATION_SOUND_URL).play().catch(e => console.error("Error playing sound:", e));
+      
+      const newPomodoroCount = mode === 'pomodoro' ? pomodoros + 1 : pomodoros;
+      const nextBreakMode = newPomodoroCount > 0 && newPomodoroCount % 4 === 0 ? 'longBreak' : 'shortBreak';
+      const nextMode = mode === 'pomodoro' ? nextBreakMode : 'pomodoro';
 
-    if (currentIsActive && currentTime > 0) {
-      interval = setInterval(() => {
-        if (!isSharedMode) {
-          setTime(prev => prev - 1);
-        }
-      }, 1000);
-    } else if (currentTime <= 0 && currentIsActive) {
-      if (settings.soundEnabled) {
-        new Audio(NOTIFICATION_SOUND_URL).play().catch(e => console.error("Error playing sound:", e));
-      }
-
-      const handleTimerEnd = async () => {
-        const newPomodoroCount = currentMode === 'pomodoro' ? currentPomodoros + 1 : currentPomodoros;
-        const nextBreakMode = newPomodoroCount % 4 === 0 ? 'longBreak' : 'shortBreak';
-        const nextMode = currentMode === 'pomodoro' ? nextBreakMode : 'pomodoro';
-
-        if (isSharedMode) {
-          if (!canControlSharedTimer) return;
-          const { error } = await supabase.from('shared_timer_states').update({
-            is_active: settings.cycleMode === 'auto',
-            mode: settings.cycleMode === 'auto' ? nextMode : currentMode,
-            time_remaining: getDuration(settings.cycleMode === 'auto' ? nextMode : currentMode),
+      if (isEffectivelyShared) {
+        if (canControlSharedTimer) {
+          const autoStart = settings.cycleMode === 'auto';
+          supabase.from('shared_timer_states').update({
+            is_active: autoStart,
+            mode: autoStart ? nextMode : mode,
+            time_remaining: getDuration(autoStart ? nextMode : mode),
             pomodoros_completed: newPomodoroCount,
-          }).eq('list_id', activeList!.id);
-          if (error) showError(`Erro ao atualizar timer: ${error.message}`);
-          if (settings.cycleMode === 'confirm') setIsNextActionDialogOpen(true);
-        } else {
-          setPomodoros(newPomodoroCount);
-          if (settings.cycleMode === 'auto') {
-            switchMode(nextMode, true);
-          } else if (settings.cycleMode === 'confirm') {
-            setIsActive(false);
-            setIsNextActionDialogOpen(true);
-          } else {
-            setIsActive(false);
-          }
+          }).eq('list_id', activeList!.id).then(({ error }) => {
+            if (error) showError(`Erro ao atualizar timer: ${error.message}`);
+            if (settings.cycleMode === 'confirm') setIsNextActionDialogOpen(true);
+          });
         }
-      };
-      handleTimerEnd();
+      } else {
+        setPomodoros(newPomodoroCount);
+        if (settings.cycleMode === 'auto') {
+          setMode(nextMode);
+          setTime(getDuration(nextMode));
+          setIsActive(true);
+        } else {
+          setIsActive(false);
+          if (settings.cycleMode === 'confirm') setIsNextActionDialogOpen(true);
+        }
+      }
     }
     return () => { if (interval) clearInterval(interval); };
-  }, [currentTime, currentIsActive, settings, isSharedMode, canControlSharedTimer, currentMode, currentPomodoros, getDuration, switchMode, activeList]);
+  }, [isActive, time, mode, pomodoros, settings, isEffectivelyShared, canControlSharedTimer, activeList, getDuration]);
 
+  // Effect for the CONTROLLER to sync local state TO the database
   useEffect(() => {
-    if (syncIntervalRef.current) {
-      clearInterval(syncIntervalRef.current);
-      syncIntervalRef.current = null;
-    }
-
-    if (isSharedMode && currentIsActive && canControlSharedTimer) {
-      syncIntervalRef.current = setInterval(async () => {
-        const { error } = await supabase
-          .from('shared_timer_states')
-          .update({ time_remaining: Math.max(0, currentTime - 5) })
-          .eq('list_id', activeList!.id);
-        if (error) {
-          console.error('Timer sync failed:', error);
-        }
+    if (syncIntervalRef.current) clearInterval(syncIntervalRef.current);
+    if (isEffectivelyShared && isActive && canControlSharedTimer) {
+      syncIntervalRef.current = setInterval(() => {
+        supabase.from('shared_timer_states').update({ time_remaining: time }).eq('list_id', activeList!.id).then(({ error }) => {
+          if (error) console.error('Timer sync failed:', error);
+        });
       }, 5000);
     }
+    return () => { if (syncIntervalRef.current) clearInterval(syncIntervalRef.current); };
+  }, [isEffectivelyShared, isActive, canControlSharedTimer, activeList, time]);
 
-    return () => {
-      if (syncIntervalRef.current) {
-        clearInterval(syncIntervalRef.current);
-      }
-    };
-  }, [isSharedMode, currentIsActive, canControlSharedTimer, activeList, currentTime]);
+  const updateSharedState = async (updates: Partial<SharedTimerState>) => {
+    if (!isEffectivelyShared || !canControlSharedTimer || !activeList) return;
+    setIsSyncing(true);
+    const { error } = await supabase.from('shared_timer_states').update(updates).eq('list_id', activeList.id);
+    setIsSyncing(false);
+    if (error) showError(`Erro ao atualizar timer: ${error.message}`);
+  };
 
-  const toggleTimer = async () => {
+  const toggleTimer = () => {
     if (isSyncing) return;
-    if (isSharedMode) {
+    if (isEffectivelyShared) {
       if (!canControlSharedTimer) return showError("Você não tem permissão para controlar este timer.");
-      setIsSyncing(true);
-      const { error } = await supabase.from('shared_timer_states').update({ is_active: !currentIsActive }).eq('list_id', activeList!.id);
-      if (error) showError(`Erro ao ${!currentIsActive ? 'iniciar' : 'pausar'} timer: ${error.message}`);
-      setIsSyncing(false);
+      updateSharedState({ is_active: !isActive, time_remaining: time });
     } else {
       setIsActive(!isActive);
     }
   };
 
+  const switchMode = (newMode: Mode) => {
+    if (isEffectivelyShared) {
+      if (!canControlSharedTimer) return;
+      updateSharedState({ mode: newMode, time_remaining: getDuration(newMode), is_active: false });
+    } else {
+      setMode(newMode);
+      setTime(getDuration(newMode));
+      setIsActive(false);
+    }
+  };
+
   const handleSelectNextAction = (selectedMode: Mode) => {
-    switchMode(selectedMode, true);
+    if (isEffectivelyShared) {
+      if (!canControlSharedTimer) return;
+      updateSharedState({ mode: selectedMode, time_remaining: getDuration(selectedMode), is_active: true });
+    } else {
+      setMode(selectedMode);
+      setTime(getDuration(selectedMode));
+      setIsActive(true);
+    }
     setIsNextActionDialogOpen(false);
   };
 
@@ -205,10 +188,10 @@ export function usePomodoroTimer(
   };
 
   return {
-    currentTime,
-    currentMode,
-    currentIsActive,
-    currentPomodoros,
+    currentTime: time,
+    currentMode: mode,
+    currentIsActive: isActive,
+    currentPomodoros: pomodoros,
     controlsDisabled,
     isNextActionDialogOpen,
     setIsNextActionDialogOpen,
