@@ -91,22 +91,29 @@ export function usePomodoroTimer(
     if (isSharedMode) {
       if (!canControlSharedTimer) return;
       setIsSyncing(true);
-      await supabase.from('shared_timer_states').update({ mode: newMode, is_active: autoStartNext, time_remaining: getDuration(newMode) }).eq('list_id', activeList!.id);
+      const { error } = await supabase.from('shared_timer_states').update({ mode: newMode, is_active: autoStartNext, time_remaining: getDuration(newMode) }).eq('list_id', activeList!.id);
+      if (error) showError(`Erro ao mudar modo: ${error.message}`);
       setIsSyncing(false);
     } else {
       setMode(newMode);
       setIsActive(autoStartNext);
       setTime(getDuration(newMode));
     }
-  }, [isSharedMode, canControlSharedTimer, getDuration, activeList]);
+  }, [isSharedMode, canControlSharedTimer, getDuration, activeList, settings.pomodoro, settings.shortBreak, settings.longBreak]);
 
   // Main timer countdown loop
   useEffect(() => {
     let interval: NodeJS.Timeout | null = null;
 
-    if (currentIsActive && time > 0) {
-      interval = setInterval(() => setTime(prev => prev - 1), 1000);
-    } else if (time <= 0 && currentIsActive) {
+    if (currentIsActive && currentTime > 0) {
+      interval = setInterval(() => {
+        if (isSharedMode) {
+          // In shared mode, time is synced via subscription, not local countdown
+        } else {
+          setTime(prev => prev - 1);
+        }
+      }, 1000);
+    } else if (currentTime <= 0 && currentIsActive) {
       if (settings.soundEnabled) {
         new Audio(NOTIFICATION_SOUND_URL).play().catch(e => console.error("Error playing sound:", e));
       }
@@ -118,12 +125,13 @@ export function usePomodoroTimer(
 
         if (isSharedMode) {
           if (!canControlSharedTimer) return;
-          await supabase.from('shared_timer_states').update({
+          const { error } = await supabase.from('shared_timer_states').update({
             is_active: settings.cycleMode === 'auto',
             mode: settings.cycleMode === 'auto' ? nextMode : currentMode,
             time_remaining: getDuration(settings.cycleMode === 'auto' ? nextMode : currentMode),
             pomodoros_completed: newPomodoroCount,
           }).eq('list_id', activeList!.id);
+          if (error) showError(`Erro ao atualizar timer: ${error.message}`);
           if (settings.cycleMode === 'confirm') setIsNextActionDialogOpen(true);
         } else {
           setPomodoros(newPomodoroCount);
@@ -140,14 +148,27 @@ export function usePomodoroTimer(
       handleTimerEnd();
     }
     return () => { if (interval) clearInterval(interval); };
-  }, [time, currentIsActive, settings, isSharedMode, canControlSharedTimer, currentMode, currentPomodoros, pomodoros, mode, getDuration, switchMode, activeList]);
+  }, [currentTime, currentIsActive, settings, isSharedMode, canControlSharedTimer, currentMode, currentPomodoros, pomodoros, mode, getDuration, switchMode, activeList]);
+
+  // This effect is specifically for shared mode to decrement time visually
+  useEffect(() => {
+    let interval: NodeJS.Timeout | null = null;
+    if (isSharedMode && currentIsActive && currentTime > 0) {
+      interval = setInterval(() => {
+        setSharedTimerState(prev => prev ? { ...prev, time_remaining: prev.time_remaining - 1 } : null);
+      }, 1000);
+    }
+    return () => { if (interval) clearInterval(interval); };
+  }, [isSharedMode, currentIsActive, currentTime]);
+
 
   const toggleTimer = async () => {
     if (isSyncing) return;
     if (isSharedMode) {
       if (!canControlSharedTimer) return showError("Você não tem permissão para controlar este timer.");
       setIsSyncing(true);
-      await supabase.from('shared_timer_states').update({ is_active: !currentIsActive }).eq('list_id', activeList!.id);
+      const { error } = await supabase.from('shared_timer_states').update({ is_active: !currentIsActive }).eq('list_id', activeList!.id);
+      if (error) showError(`Erro ao ${!currentIsActive ? 'iniciar' : 'pausar'} timer: ${error.message}`);
       setIsSyncing(false);
     } else {
       setIsActive(!isActive);
