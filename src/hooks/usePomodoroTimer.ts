@@ -6,6 +6,7 @@ import { showError } from '@/utils/toast';
 import { useAuth } from '@/context/AuthContext';
 
 type Mode = 'pomodoro' | 'shortBreak' | 'longBreak';
+type SyncPreference = 'synced' | 'local';
 
 interface SharedTimerState {
   list_id: string;
@@ -20,7 +21,8 @@ const NOTIFICATION_SOUND_URL = 'https://cdn.freesound.org/previews/220/220170_41
 
 export function usePomodoroTimer(
   settings: PomodoroSettings,
-  activeList: TaskList | null
+  activeList: TaskList | null,
+  syncPreference: SyncPreference
 ) {
   const { user } = useAuth();
   
@@ -36,14 +38,17 @@ export function usePomodoroTimer(
   const syncIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
   const isOwner = user && activeList && user.id === activeList.owner_id;
+  
+  const isEffectivelyShared = activeList?.shared_timer_enabled && (isOwner || syncPreference === 'synced');
+  const isSharedMode = !!(isEffectivelyShared && sharedTimerState);
+
   const canControlSharedTimer = !!(user && activeList && (isOwner || activeList.members_can_control_timer));
-  const isSharedMode = !!(activeList?.shared_timer_enabled && sharedTimerState);
+  const controlsDisabled = isSharedMode && !canControlSharedTimer;
 
   const currentTime = isSharedMode ? sharedTimerState.time_remaining : time;
   const currentMode = isSharedMode ? sharedTimerState.mode : mode;
   const currentIsActive = isSharedMode ? sharedTimerState.is_active : isActive;
   const currentPomodoros = isSharedMode ? sharedTimerState.pomodoros_completed : pomodoros;
-  const controlsDisabled = isSharedMode && !canControlSharedTimer;
 
   const getDuration = useCallback((m: Mode) => {
     switch (m) {
@@ -82,8 +87,13 @@ export function usePomodoroTimer(
       setMode(sharedTimerState.mode);
       setIsActive(sharedTimerState.is_active);
       setPomodoros(sharedTimerState.pomodoros_completed);
+    } else {
+      // When switching from shared to local, reset to a clean state
+      setMode('pomodoro');
+      setTime(getDuration('pomodoro'));
+      setIsActive(false);
     }
-  }, [sharedTimerState, isSharedMode]);
+  }, [isSharedMode, sharedTimerState, getDuration]);
 
   const switchMode = useCallback(async (newMode: Mode, autoStartNext = false) => {
     if (isSharedMode) {

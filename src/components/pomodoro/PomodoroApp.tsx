@@ -14,6 +14,10 @@ import { usePomodoroTimer } from '@/hooks/usePomodoroTimer';
 import { ListMembersManager } from './ListMembersManager';
 import { ModernModal, ModalHeader, ModalTitle } from '../ui/ModernModal';
 import { ActiveListHeader } from './ActiveListHeader';
+import useLocalStorage from '@/hooks/useLocalStorage';
+import { SyncToggle } from './SyncToggle';
+
+type SyncPreference = 'synced' | 'local';
 
 interface PomodoroAppProps {
   activeList: TaskList | null;
@@ -40,6 +44,10 @@ export function PomodoroApp({
 }: PomodoroAppProps) {
   const { user } = useAuth();
   const [isMembersOpen, setIsMembersOpen] = useState(false);
+  const [syncPrefs, setSyncPrefs] = useLocalStorage<Record<string, SyncPreference>>('list-sync-preferences', {});
+
+  const isOwner = user && activeList && user.id === activeList.owner_id;
+  const currentSyncPref = activeList ? syncPrefs[activeList.id] ?? 'synced' : 'synced';
 
   const {
     currentTime,
@@ -53,11 +61,19 @@ export function PomodoroApp({
     toggleTimer,
     handleSelectNextAction,
     formatTime,
-  } = usePomodoroTimer(settings, activeList);
+  } = usePomodoroTimer(settings, activeList, currentSyncPref);
 
   useEffect(() => {
     document.title = `${formatTime(currentTime)} - ${currentMode === 'pomodoro' ? 'Foco' : 'Pausa'}`;
   }, [currentTime, currentMode, formatTime]);
+
+  const handleSyncToggle = (isSynced: boolean) => {
+    if (!activeList) return;
+    setSyncPrefs(prev => ({
+      ...prev,
+      [activeList.id]: isSynced ? 'synced' : 'local',
+    }));
+  };
 
   const timeString = formatTime(currentTime);
 
@@ -86,6 +102,12 @@ export function PomodoroApp({
               <TabsTrigger value="longBreak">Pausa Longa</TabsTrigger>
             </TabsList>
           </Tabs>
+
+          {user && !isOwner && activeList.shared_timer_enabled && (
+            <div className="w-full">
+              <SyncToggle isSynced={currentSyncPref === 'synced'} onToggle={handleSyncToggle} />
+            </div>
+          )}
           
           <div className="relative w-64 h-64 md:w-72 md:h-72 flex items-center justify-center">
             <motion.div key={currentMode} initial={{ opacity: 0 }} animate={{ opacity: 0.1, scale: 1 }} className={`absolute w-full h-full rounded-full bg-primary ${currentMode === 'shortBreak' ? 'bg-secondary' : ''} ${currentMode === 'longBreak' ? 'bg-accent' : ''}`} />
