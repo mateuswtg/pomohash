@@ -5,7 +5,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TodoList, type TaskList } from './TodoList';
 import type { Task } from './TaskItem';
 import { SettingsDialog, PomodoroSettings } from './SettingsDialog';
-import { Settings } from 'lucide-react';
+import { Settings, HelpCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { EditableText } from '@/components/ui/EditableText';
 import useLocalStorage from '@/hooks/useLocalStorage';
@@ -15,6 +15,7 @@ import { useAuth } from '@/context/AuthContext';
 import { showError } from '@/utils/toast';
 import { Link } from 'react-router-dom';
 import { AnimatedDigit } from './AnimatedDigit';
+import { PomodoroInfoDialog } from './PomodoroInfoDialog';
 
 type Mode = 'pomodoro' | 'shortBreak' | 'longBreak';
 
@@ -238,6 +239,9 @@ export function PomodoroApp() {
   };
 
   const handleSaveSettings = (newSettings: PomodoroSettings) => setSettings(newSettings);
+  const handleApplyRecommendedSettings = (recommended: Partial<PomodoroSettings>) => {
+    setSettings(prev => ({ ...prev, ...recommended }));
+  };
   const handleCreateList = async (listName: string) => { /* ... existing code ... */ };
   const handleDeleteList = async (listId: string) => { /* ... existing code ... */ };
   const handleAddTask = async (taskText: string) => { /* ... existing code ... */ };
@@ -253,7 +257,12 @@ export function PomodoroApp() {
     <div className="relative z-20 w-full max-w-md mx-auto p-4">
       <Card className="bg-background/50 border-border/50 backdrop-blur-lg shadow-2xl">
         <CardContent className="flex flex-col items-center gap-6 p-6">
-          <div className="w-full flex justify-end">
+          <div className="w-full flex justify-end gap-2">
+            <PomodoroInfoDialog onApplyRecommended={handleApplyRecommendedSettings}>
+              <Button variant="ghost" size="icon">
+                <HelpCircle className="h-5 w-5 text-muted-foreground hover:text-foreground transition-colors" />
+              </Button>
+            </PomodoroInfoDialog>
             <SettingsDialog settings={settings} onSave={handleSaveSettings}>
               <Button variant="ghost" size="icon"><Settings className="h-5 w-5 text-muted-foreground hover:text-foreground transition-colors" /></Button>
             </SettingsDialog>
