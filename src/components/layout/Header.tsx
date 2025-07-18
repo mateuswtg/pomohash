@@ -38,17 +38,14 @@ export function Header({ onInfoClick, onMenuClick }: HeaderProps) {
   }
 
   return (
-    <header className="absolute top-0 left-0 right-0 p-4 sm:p-6 flex justify-between items-center z-10">
-      <div className="flex items-center gap-2">
-        {isMobile && onMenuClick && (
-          <Button variant="ghost" size="icon" onClick={onMenuClick}>
-            <Menu className="h-5 w-5" />
-          </Button>
-        )}
-        <Link to="/" className="text-xl font-bold text-white">
-          Pomodoro
-        </Link>
-      </div>
+    <header className="absolute top-0 left-0 right-0 p-4 sm:p-6 flex justify-between items-center z-20">
+      {isMobile ? (
+        <Button variant="ghost" size="icon" onClick={onMenuClick}>
+          <Menu className="h-5 w-5" />
+        </Button>
+      ) : (
+        <div /> 
+      )}
       <div className="flex items-center gap-1 sm:gap-2">
         <ThemeCustomizer />
         {onInfoClick && (

@@ -4,9 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TodoList, TaskList } from './TodoList';
 import { SettingsDialog, PomodoroSettings } from './SettingsDialog';
-import { Settings, HelpCircle, Share2, Users } from 'lucide-react';
+import { Settings, HelpCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { EditableText } from '@/components/ui/EditableText';
 import useLocalStorage from '@/hooks/useLocalStorage';
 import { useAuth } from '@/context/AuthContext';
 import { Link } from 'react-router-dom';
@@ -14,10 +13,9 @@ import { AnimatedDigit } from './AnimatedDigit';
 import { PomodoroInfoDialog } from './PomodoroInfoDialog';
 import { NextActionDialog } from './NextActionDialog';
 import { usePomodoroTimer } from '@/hooks/usePomodoroTimer';
-import { ShareListDialog } from './ShareListDialog';
-import { ListSettingsDialog } from './ListSettingsDialog';
 import { ListMembersManager } from './ListMembersManager';
 import { ModernModal, ModalHeader, ModalTitle } from '../ui/ModernModal';
+import { ActiveListHeader } from './ActiveListHeader';
 
 interface PomodoroAppProps {
   activeList: TaskList | null;
@@ -46,7 +44,6 @@ export function PomodoroApp({
     cycleMode: 'auto',
     soundEnabled: true,
   });
-  const [sessionTitle, setSessionTitle] = useState('Sessão');
   const [isInfoOpen, setIsInfoOpen] = useState(false);
   const [isMembersOpen, setIsMembersOpen] = useState(false);
 
@@ -84,31 +81,10 @@ export function PomodoroApp({
   }
 
   return (
-    <div className="relative z-20 w-full max-w-md mx-auto p-4">
+    <div className="w-full max-w-md mx-auto p-4">
       <Card className="bg-background/50 border-border/50 backdrop-blur-lg shadow-2xl">
         <CardContent className="flex flex-col items-center gap-6 p-6">
           <div className="w-full flex justify-end items-center gap-2">
-             {user && (
-              <>
-                <Button variant="ghost" size="icon" onClick={() => setIsMembersOpen(true)}>
-                  <Users className="h-5 w-5 text-muted-foreground" />
-                </Button>
-                {activeList.owner_id === user.id && (
-                  <>
-                    <ListSettingsDialog list={activeList} pomodoroSettings={settings} onSettingsChange={onListSettingsChange}>
-                      <Button variant="ghost" size="icon">
-                        <Settings className="h-5 w-5 text-muted-foreground" />
-                      </Button>
-                    </ListSettingsDialog>
-                    <ShareListDialog list={activeList}>
-                      <Button variant="ghost" size="icon">
-                        <Share2 className="h-5 w-5 text-muted-foreground" />
-                      </Button>
-                    </ShareListDialog>
-                  </>
-                )}
-              </>
-            )}
             <Button variant="ghost" size="icon" onClick={() => setIsInfoOpen(true)}>
               <HelpCircle className="h-5 w-5 text-muted-foreground" />
             </Button>
@@ -138,13 +114,19 @@ export function PomodoroApp({
             </Button>
           </motion.div>
 
-          <div className="text-lg text-muted-foreground flex items-center gap-2">
-            <EditableText initialValue={sessionTitle} onSave={setSessionTitle} className="text-lg text-muted-foreground" inputClassName="text-lg" />
-            <span>#{currentPomodoros + 1}</span>
+          <div className="text-center text-lg text-muted-foreground">
+            Sessão #{currentPomodoros + 1}
           </div>
           
           <div className="w-full space-y-4">
-            <TodoList list={activeList} onAddTask={onAddTask} onToggleTask={onToggleTask} onDeleteTask={onDeleteTask} onUpdateTask={onUpdateTask} onRenameList={onRenameList} />
+            <ActiveListHeader 
+              activeList={activeList}
+              pomodoroSettings={settings}
+              onRenameList={onRenameList}
+              onListSettingsChange={onListSettingsChange}
+              onOpenMembers={() => setIsMembersOpen(true)}
+            />
+            <TodoList list={activeList} onAddTask={onAddTask} onToggleTask={onToggleTask} onDeleteTask={onDeleteTask} onUpdateTask={onUpdateTask} />
             {!user && (
                <div className="text-center text-muted-foreground text-sm pt-6 border-t mt-4">
                 <p className="mb-2">Gostando do app? <Link to="/login" className="underline text-primary">Faça login</Link> ou <Link to="/signup" className="underline text-primary">crie uma conta</Link> para salvar suas tarefas e acessá-las de qualquer lugar.</p>

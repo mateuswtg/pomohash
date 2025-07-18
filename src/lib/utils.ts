@@ -36,3 +36,16 @@ export function hexToHSL(hex: string): string | null {
 
   return `${h} ${s}% ${l}%`;
 }
+
+export function generateSecondaryColor(primaryHslString: string): string {
+  const parts = primaryHslString.match(/(\d+)\s+(\d+)%\s+(\d+)%/);
+  if (!parts) return primaryHslString;
+
+  let [, h, s, l] = parts.map(Number);
+
+  const secondaryHue = (h + 45) % 360;
+  const secondarySaturation = Math.max(0, s - 15);
+  const secondaryLightness = Math.min(100, l + 10);
+
+  return `${secondaryHue} ${secondarySaturation}% ${secondaryLightness}%`;
+}

@@ -2,23 +2,23 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
-import { themes, Theme } from '@/lib/themes';
+import { themes } from '@/lib/themes';
 import { useTheme } from '@/context/ThemeProvider';
-import { hexToHSL } from '@/lib/utils';
-import { Check, Palette } from 'lucide-react';
-import { ModernModal, ModalHeader, ModalTitle, ModalDescription, ModalBody, ModalFooter } from '@/components/ui/ModernModal';
+import { hexToHSL, generateSecondaryColor } from '@/lib/utils';
+import { Palette } from 'lucide-react';
+import { ModernModal, ModalHeader, ModalTitle, ModalDescription, ModalBody } from '@/components/ui/ModernModal';
 import { cn } from '@/lib/utils';
 
 export function ThemeCustomizer() {
   const { theme: currentTheme, setTheme } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
-  const [customPrimary, setCustomPrimary] = useState('#E53E3E'); // Default to a red similar to the original
-  const [customSecondary, setCustomSecondary] = useState('#805AD5'); // Default to a purple similar to the original
+  const [customPrimaryHex, setCustomPrimaryHex] = useState('#E53E3E');
 
-  const handleApplyCustom = () => {
-    const primaryHsl = hexToHSL(customPrimary);
-    const secondaryHsl = hexToHSL(customSecondary);
-    if (primaryHsl && secondaryHsl) {
+  const handleColorChange = (hex: string) => {
+    setCustomPrimaryHex(hex);
+    const primaryHsl = hexToHSL(hex);
+    if (primaryHsl) {
+      const secondaryHsl = generateSecondaryColor(primaryHsl);
       setTheme({
         name: 'Custom',
         primary: primaryHsl,
@@ -35,7 +35,7 @@ export function ThemeCustomizer() {
       <ModernModal isOpen={isOpen} onClose={() => setIsOpen(false)}>
         <ModalHeader>
           <ModalTitle>Personalizar Tema</ModalTitle>
-          <ModalDescription>Escolha um tema ou defina suas próprias cores.</ModalDescription>
+          <ModalDescription>Escolha um tema ou defina sua própria cor primária.</ModalDescription>
         </ModalHeader>
         <ModalBody>
           <div className="space-y-6">
@@ -56,26 +56,14 @@ export function ThemeCustomizer() {
               </div>
             </div>
             <div className="border-t pt-6">
-              <h4 className="font-semibold text-sm text-muted-foreground mb-3">CORES PERSONALIZADAS</h4>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="primary-color">Cor Primária</Label>
-                  <Input id="primary-color" type="color" value={customPrimary} onChange={(e) => setCustomPrimary(e.target.value)} className="h-12 p-1" />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="secondary-color">Cor Secundária</Label>
-                  <Input id="secondary-color" type="color" value={customSecondary} onChange={(e) => setCustomSecondary(e.target.value)} className="h-12 p-1" />
-                </div>
+              <h4 className="font-semibold text-sm text-muted-foreground mb-3">COR PERSONALIZADA</h4>
+              <div className="space-y-2">
+                <Label htmlFor="primary-color">Cor Primária</Label>
+                <Input id="primary-color" type="color" value={customPrimaryHex} onChange={(e) => handleColorChange(e.target.value)} className="h-12 p-1 w-full" />
               </div>
             </div>
           </div>
         </ModalBody>
-        <ModalFooter>
-          <Button onClick={handleApplyCustom}>
-            <Check className="mr-2 h-4 w-4" />
-            Aplicar Cores Personalizadas
-          </Button>
-        </ModalFooter>
       </ModernModal>
     </>
   );
