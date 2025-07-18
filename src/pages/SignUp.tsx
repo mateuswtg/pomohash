@@ -10,7 +10,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { showError, showSuccess } from '@/utils/toast';
 import { useState } from 'react';
-import { SocialSignIn } from '@/components/auth/SocialSignIn';
 
 const signUpSchema = z.object({
   fullName: z.string().min(3, 'Nome completo deve ter no mínimo 3 caracteres.'),
@@ -116,7 +115,6 @@ const SignUp = () => {
               {loading ? 'Criando conta...' : 'Criar Conta'}
             </Button>
           </form>
-          <SocialSignIn />
         </CardContent>
       </Card>
     </div>

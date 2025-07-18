@@ -9,7 +9,6 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { showError, showSuccess } from '@/utils/toast';
 import { useState } from 'react';
-import { SocialSignIn } from '@/components/auth/SocialSignIn';
 
 const loginSchema = z.object({
   email: z.string().email('E-mail inválido.'),
@@ -74,7 +73,6 @@ const Login = () => {
               {loading ? 'Entrando...' : 'Entrar'}
             </Button>
           </form>
-          <SocialSignIn />
         </CardContent>
       </Card>
     </div>

@@ -1,54 +1,43 @@
-import { useState } from 'react';
 import { AddTaskForm } from './AddTaskForm';
 import { TaskItem, Task } from './TaskItem';
 import { Separator } from "@/components/ui/separator";
 import { EditableText } from '@/components/ui/EditableText';
 
-export function TodoList() {
-  const [tasks, setTasks] = useState<Task[]>([]);
-  const [listTitle, setListTitle] = useState('Minhas Tarefas');
+export interface TaskList {
+  id: string;
+  name: string;
+  tasks: Task[];
+}
 
-  const handleAddTask = (taskText: string) => {
-    const newTask: Task = {
-      id: crypto.randomUUID(),
-      text: taskText,
-      completed: false,
-    };
-    setTasks((prevTasks) => [...prevTasks, newTask]);
-  };
+interface TodoListProps {
+  list: TaskList;
+  onAddTask: (taskText: string) => void;
+  onToggleTask: (taskId: string) => void;
+  onDeleteTask: (taskId: string) => void;
+  onRenameList: (newName: string) => void;
+}
 
-  const handleToggleComplete = (id: string) => {
-    setTasks((prevTasks) =>
-      prevTasks.map((task) =>
-        task.id === id ? { ...task, completed: !task.completed } : task
-      )
-    );
-  };
-
-  const handleDeleteTask = (id: string) => {
-    setTasks((prevTasks) => prevTasks.filter((task) => task.id !== id));
-  };
-
+export function TodoList({ list, onAddTask, onToggleTask, onDeleteTask, onRenameList }: TodoListProps) {
   return (
     <div className="w-full">
         <Separator className="my-4" />
         <div className="space-y-4">
             <EditableText 
               tag="h3"
-              initialValue={listTitle}
-              onSave={setListTitle}
+              initialValue={list.name}
+              onSave={onRenameList}
               className="text-lg font-semibold text-center text-foreground"
               inputClassName="text-center"
             />
-            <AddTaskForm onAddTask={handleAddTask} />
+            <AddTaskForm onAddTask={onAddTask} />
             <div className="space-y-2 pt-2 max-h-40 overflow-y-auto">
-                {tasks.length > 0 ? (
-                    tasks.map((task) => (
+                {list.tasks.length > 0 ? (
+                    list.tasks.map((task) => (
                         <TaskItem
                             key={task.id}
                             task={task}
-                            onToggleComplete={handleToggleComplete}
-                            onDeleteTask={handleDeleteTask}
+                            onToggleComplete={() => onToggleTask(task.id)}
+                            onDeleteTask={() => onDeleteTask(task.id)}
                         />
                     ))
                 ) : (

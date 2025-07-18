@@ -2,27 +2,44 @@ import { useState, useEffect, useCallback } from 'react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { TodoList } from './TodoList';
+import { TodoList, TaskList } from './TodoList';
 import { SettingsDialog, PomodoroSettings } from './SettingsDialog';
 import { Settings } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { EditableText } from '@/components/ui/EditableText';
+import useLocalStorage from '@/hooks/useLocalStorage';
+import { TaskListManager } from './TaskListManager';
 
 type Mode = 'pomodoro' | 'shortBreak' | 'longBreak';
 
+const DEFAULT_LISTS: TaskList[] = [
+  { id: crypto.randomUUID(), name: 'Minhas Tarefas', tasks: [] }
+];
+
 export function PomodoroApp() {
-  const [settings, setSettings] = useState<PomodoroSettings>({
+  const [settings, setSettings] = useLocalStorage<PomodoroSettings>('pomodoro-settings', {
     pomodoro: 25,
     shortBreak: 5,
     longBreak: 15,
     autoStart: false,
   });
+  
+  const [lists, setLists] = useLocalStorage<TaskList[]>('pomodoro-lists', DEFAULT_LISTS);
+  const [activeListId, setActiveListId] = useLocalStorage<string>('pomodoro-active-list', lists[0]?.id || '');
 
   const [mode, setMode] = useState<Mode>('pomodoro');
   const [time, setTime] = useState(settings.pomodoro * 60);
   const [isActive, setIsActive] = useState(false);
   const [pomodoros, setPomodoros] = useState(0);
   const [sessionTitle, setSessionTitle] = useState('Sessão');
+
+  const activeList = lists.find(l => l.id === activeListId) || lists[0];
+
+  useEffect(() => {
+    if (!lists.find(l => l.id === activeListId) && lists.length > 0) {
+      setActiveListId(lists[0].id);
+    }
+  }, [lists, activeListId, setActiveListId]);
 
   const getDuration = useCallback((currentMode: Mode) => {
     switch (currentMode) {
@@ -73,6 +90,35 @@ export function PomodoroApp() {
     if (!isActive) {
       setTime(getDuration(mode));
     }
+  };
+
+  const handleCreateList = (listName: string) => {
+    const newList: TaskList = { id: crypto.randomUUID(), name: listName, tasks: [] };
+    setLists([...lists, newList]);
+    setActiveListId(newList.id);
+  };
+
+  const updateActiveListTasks = (updatedTasks: TaskList['tasks']) => {
+    setLists(lists.map(l => l.id === activeListId ? { ...l, tasks: updatedTasks } : l));
+  };
+
+  const handleAddTask = (taskText: string) => {
+    const newTask = { id: crypto.randomUUID(), text: taskText, completed: false };
+    updateActiveListTasks([...activeList.tasks, newTask]);
+  };
+
+  const handleToggleTask = (taskId: string) => {
+    const updatedTasks = activeList.tasks.map(t => t.id === taskId ? { ...t, completed: !t.completed } : t);
+    updateActiveListTasks(updatedTasks);
+  };
+
+  const handleDeleteTask = (taskId: string) => {
+    const updatedTasks = activeList.tasks.filter(t => t.id !== taskId);
+    updateActiveListTasks(updatedTasks);
+  };
+
+  const handleRenameList = (newName: string) => {
+    setLists(lists.map(l => l.id === activeListId ? { ...l, name: newName } : l));
   };
 
   return (
@@ -137,7 +183,24 @@ export function PomodoroApp() {
             <span>#{pomodoros + 1}</span>
           </div>
           
-          <TodoList />
+          <div className="w-full space-y-4">
+            <TaskListManager 
+              lists={lists}
+              activeListId={activeListId}
+              onSelectList={setActiveListId}
+              onCreateList={handleCreateList}
+            />
+
+            {activeList && (
+              <TodoList 
+                list={activeList}
+                onAddTask={handleAddTask}
+                onToggleTask={handleToggleTask}
+                onDeleteTask={handleDeleteTask}
+                onRenameList={handleRenameList}
+              />
+            )}
+          </div>
         </CardContent>
       </Card>
     </div>
