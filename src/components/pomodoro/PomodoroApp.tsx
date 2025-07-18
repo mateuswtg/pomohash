@@ -13,6 +13,7 @@ import { TaskListManager } from './TaskListManager';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/context/AuthContext';
 import { showError } from '@/utils/toast';
+import { Link } from 'react-router-dom';
 
 type Mode = 'pomodoro' | 'shortBreak' | 'longBreak';
 
@@ -247,26 +248,42 @@ export function PomodoroApp() {
           </div>
           
           <div className="w-full space-y-4">
-            <TaskListManager 
-              lists={lists}
-              activeListId={activeListId}
-              onSelectList={setActiveListId}
-              onCreateList={handleCreateList}
-            />
-
-            {activeList ? (
-              <TodoList 
-                list={activeList}
-                onAddTask={handleAddTask}
-                onToggleTask={handleToggleTask}
-                onDeleteTask={handleDeleteTask}
-                onUpdateTask={handleUpdateTask}
-                onRenameList={handleRenameList}
-              />
+            {user ? (
+              <>
+                <TaskListManager 
+                  lists={lists}
+                  activeListId={activeListId}
+                  onSelectList={setActiveListId}
+                  onCreateList={handleCreateList}
+                />
+                {activeList ? (
+                  <TodoList 
+                    list={activeList}
+                    onAddTask={handleAddTask}
+                    onToggleTask={handleToggleTask}
+                    onDeleteTask={handleDeleteTask}
+                    onUpdateTask={handleUpdateTask}
+                    onRenameList={handleRenameList}
+                  />
+                ) : (
+                  <p className="text-center text-muted-foreground text-sm pt-4">
+                      Carregando listas...
+                  </p>
+                )}
+              </>
             ) : (
-                <p className="text-center text-muted-foreground text-sm pt-4">
-                    Carregando listas...
-                </p>
+              <div className="text-center text-muted-foreground text-sm pt-6 border-t mt-4">
+                <h3 className="font-semibold text-base text-foreground mb-2">Salve e Sincronize suas Tarefas</h3>
+                <p className="mb-4">Crie uma conta ou faça login para gerenciar suas listas de tarefas em qualquer dispositivo.</p>
+                <div className="flex gap-2 justify-center">
+                  <Link to="/login">
+                    <Button>Fazer Login</Button>
+                  </Link>
+                  <Link to="/signup">
+                    <Button variant="outline">Criar Conta</Button>
+                  </Link>
+                </div>
+              </div>
             )}
           </div>
         </CardContent>
