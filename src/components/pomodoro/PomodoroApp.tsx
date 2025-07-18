@@ -39,35 +39,58 @@ export function PomodoroApp() {
   const fetchLists = useCallback(async () => {
     if (!user) return;
     const { data, error } = await supabase.from('task_lists').select('*, tasks(*)');
+    
     if (error) {
       showError('Erro ao carregar listas de tarefas.');
+      setLists([]);
     } else {
-      setLists(data as TaskList[]);
-      if (!activeListId && data.length > 0) {
-        setActiveListId(data[0].id);
+      if (data.length === 0) {
+        const { data: newListData, error: createError } = await supabase
+          .from('task_lists')
+          .insert({ name: 'Minha Primeira Lista', owner_id: user.id })
+          .select('*, tasks(*)')
+          .single();
+        
+        if (createError) {
+          showError('Erro ao criar lista padrão.');
+          setLists([]);
+        } else {
+          setLists([newListData as TaskList]);
+          setActiveListId(newListData.id);
+        }
+      } else {
+        setLists(data as TaskList[]);
+        if (!data.some(list => list.id === activeListId)) {
+          setActiveListId(data[0].id);
+        }
       }
     }
   }, [user, activeListId, setActiveListId]);
 
   useEffect(() => {
-    fetchLists();
-  }, [fetchLists]);
+    if (user) {
+      fetchLists();
+    } else {
+      setLists([]);
+    }
+  }, [user, fetchLists]);
 
   useEffect(() => {
+    if (!user) return;
     const channel = supabase
-      .channel('public:tasks')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'tasks' }, () => {
-        fetchLists();
-      })
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'task_lists' }, () => {
-        fetchLists();
-      })
+      .channel('realtime-all')
+      .on('postgres_changes', { event: '*', schema: 'public' }, 
+        (payload) => {
+          console.log('Realtime event:', payload);
+          fetchLists();
+        }
+      )
       .subscribe();
 
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [fetchLists]);
+  }, [user, fetchLists]);
 
   const getDuration = useCallback((currentMode: Mode) => {
     switch (currentMode) {
@@ -126,8 +149,8 @@ export function PomodoroApp() {
     if (error) {
       showError('Erro ao criar lista.');
     } else if (data) {
-      setLists([...lists, { ...data, tasks: [] }]);
       setActiveListId(data.id);
+      // Realtime will handle the update
     }
   };
 
@@ -212,28 +235,36 @@ export function PomodoroApp() {
           </div>
           
           <div className="w-full space-y-4">
-            <TaskListManager 
-              lists={lists}
-              activeListId={activeListId}
-              onSelectList={setActiveListId}
-              onCreateList={handleCreateList}
-            />
+            {user ? (
+              <>
+                <TaskListManager 
+                  lists={lists}
+                  activeListId={activeListId}
+                  onSelectList={setActiveListId}
+                  onCreateList={handleCreateList}
+                />
 
-            {activeList ? (
-              <TodoList 
-                list={activeList}
-                onAddTask={handleAddTask}
-                onToggleTask={(taskId) => {
-                    const task = activeList.tasks.find(t => t.id === taskId);
-                    if (task) handleToggleTask(taskId, task.completed);
-                }}
-                onDeleteTask={handleDeleteTask}
-                onRenameList={handleRenameList}
-              />
+                {activeList ? (
+                  <TodoList 
+                    list={activeList}
+                    onAddTask={handleAddTask}
+                    onToggleTask={(taskId) => {
+                        const task = activeList.tasks.find(t => t.id === taskId);
+                        if (task) handleToggleTask(taskId, task.completed);
+                    }}
+                    onDeleteTask={handleDeleteTask}
+                    onRenameList={handleRenameList}
+                  />
+                ) : (
+                    <p className="text-center text-muted-foreground text-sm pt-4">
+                        Carregando listas...
+                    </p>
+                )}
+              </>
             ) : (
-                <p className="text-center text-muted-foreground text-sm pt-4">
-                    Crie uma lista para começar!
-                </p>
+              <p className="text-center text-muted-foreground text-sm pt-4">
+                Faça login para gerenciar suas tarefas.
+              </p>
             )}
           </div>
         </CardContent>
