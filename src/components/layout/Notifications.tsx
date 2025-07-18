@@ -17,8 +17,8 @@ import { showError, showSuccess } from '@/utils/toast';
 interface Invitation {
   id: string;
   list_id: string;
-  list: { name: string };
-  inviter: { username: string };
+  list_name: string;
+  inviter_username: string;
 }
 
 export function Notifications() {
@@ -27,16 +27,12 @@ export function Notifications() {
 
   const fetchInvitations = useCallback(async () => {
     if (!user) return;
-    const { data, error } = await supabase
-      .from('list_invitations')
-      .select('id, list_id, list:task_lists(name), inviter:profiles!list_invitations_inviter_id_fkey(username)')
-      .eq('invitee_id', user.id)
-      .eq('status', 'pending');
+    const { data, error } = await supabase.rpc('get_my_invitations');
     
     if (error) {
       showError("Erro ao buscar convites.");
     } else {
-      setInvitations(data as any);
+      setInvitations(data || []);
     }
   }, [user]);
 
@@ -65,13 +61,15 @@ export function Notifications() {
   }, [user, fetchInvitations]);
 
   const handleResponse = async (invitation: Invitation, accept: boolean) => {
+    if (!user) return;
+
     if (accept) {
       const { error: memberError } = await supabase
         .from('list_members')
-        .insert({ list_id: invitation.list_id, user_id: user!.id });
+        .insert({ list_id: invitation.list_id, user_id: user.id });
 
       if (memberError) {
-        showError("Erro ao aceitar convite.");
+        showError("Erro ao aceitar convite. Verifique suas permissões.");
         return;
       }
     }
@@ -108,7 +106,7 @@ export function Notifications() {
           invitations.map(inv => (
             <DropdownMenuItem key={inv.id} onSelect={(e) => e.preventDefault()} className="flex flex-col items-start gap-2 p-2">
               <p className="text-sm whitespace-normal">
-                <span className="font-semibold">{inv.inviter?.username || 'Alguém'}</span> convidou você para a lista <span className="font-semibold">"{inv.list?.name}"</span>.
+                <span className="font-semibold">{inv.inviter_username || 'Alguém'}</span> convidou você para a lista <span className="font-semibold">"{inv.list_name}"</span>.
               </p>
               <div className="flex gap-2 self-end">
                 <Button size="sm" variant="outline" onClick={() => handleResponse(inv, false)}>Recusar</Button>
