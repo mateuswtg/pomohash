@@ -47,7 +47,7 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
   return (
     <>
       <aside className={cn("h-full flex flex-col bg-background/80 backdrop-blur-xl p-4", className)}>
-        <div className="flex-1 flex flex-col gap-4 overflow-hidden">
+        <div className="flex-1 flex flex-col gap-4 overflow-y-hidden">
           <div className="flex justify-between items-center px-2">
             <h2 className="text-lg font-semibold">Minhas Listas</h2>
             <Button variant="ghost" size="icon" onClick={() => setIsCreateOpen(true)}>
