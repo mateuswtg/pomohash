@@ -32,7 +32,6 @@ export function usePomodoroTimer(
   const [pomodoros, setPomodoros] = useState(0);
   
   const [isNextActionDialogOpen, setIsNextActionDialogOpen] = useState(false);
-  const [isSyncing, setIsSyncing] = useState(false);
   const syncIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
   const isOwner = user && activeList && user.id === activeList.owner_id;
@@ -142,16 +141,24 @@ export function usePomodoroTimer(
 
   const updateSharedState = async (updates: Partial<SharedTimerState>) => {
     if (!isEffectivelyShared || !canControlSharedTimer || !activeList) return;
-    setIsSyncing(true);
     const { error } = await supabase.from('shared_timer_states').update(updates).eq('list_id', activeList.id);
-    setIsSyncing(false);
-    if (error) showError(`Erro ao atualizar timer: ${error.message}`);
+    if (error) {
+      showError(`Erro ao sincronizar timer: ${error.message}`);
+      // Re-fetch to revert optimistic update
+      const { data } = await supabase.from('shared_timer_states').select('*').eq('list_id', activeList.id).single();
+      if (data) {
+        setMode(data.mode);
+        setIsActive(data.is_active);
+        setTime(data.time_remaining);
+      }
+    }
   };
 
   const toggleTimer = () => {
-    if (isSyncing) return;
     if (isEffectivelyShared) {
       if (!canControlSharedTimer) return showError("Você não tem permissão para controlar este timer.");
+      // Optimistic update
+      setIsActive(!isActive);
       updateSharedState({ is_active: !isActive, time_remaining: time });
     } else {
       setIsActive(!isActive);
@@ -161,22 +168,30 @@ export function usePomodoroTimer(
   const switchMode = (newMode: Mode) => {
     if (isEffectivelyShared) {
       if (!canControlSharedTimer) return;
-      updateSharedState({ mode: newMode, time_remaining: getDuration(newMode), is_active: false });
-    } else {
+      // Optimistic update
+      setIsActive(false);
       setMode(newMode);
       setTime(getDuration(newMode));
+      updateSharedState({ mode: newMode, time_remaining: getDuration(newMode), is_active: false });
+    } else {
       setIsActive(false);
+      setMode(newMode);
+      setTime(getDuration(newMode));
     }
   };
 
   const handleSelectNextAction = (selectedMode: Mode) => {
     if (isEffectivelyShared) {
       if (!canControlSharedTimer) return;
-      updateSharedState({ mode: selectedMode, time_remaining: getDuration(selectedMode), is_active: true });
-    } else {
+      // Optimistic update
+      setIsActive(true);
       setMode(selectedMode);
       setTime(getDuration(selectedMode));
+      updateSharedState({ mode: selectedMode, time_remaining: getDuration(selectedMode), is_active: true });
+    } else {
       setIsActive(true);
+      setMode(selectedMode);
+      setTime(getDuration(selectedMode));
     }
     setIsNextActionDialogOpen(false);
   };
