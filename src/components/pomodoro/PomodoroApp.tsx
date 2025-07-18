@@ -45,7 +45,7 @@ export function PomodoroApp() {
     const { data, error } = await supabase.rpc('get_my_lists_and_tasks');
     
     if (error) {
-      showError('Erro ao carregar listas de tarefas.');
+      showError(`Erro ao carregar listas: ${error.message}`);
       console.error(error);
       setLists([]);
     } else {
@@ -63,7 +63,7 @@ export function PomodoroApp() {
           .single();
         
         if (createError) {
-          showError('Erro ao criar lista padrão.');
+          showError(`Erro ao criar lista padrão: ${createError.message}`);
           setLists([]);
         } else if (newListData) {
           setLists([newListData as TaskList]);
@@ -184,7 +184,7 @@ export function PomodoroApp() {
     if (user) {
       const { data, error } = await supabase.from('tasks').insert({ list_id: activeListId, text: taskText }).select().single();
       if (error) {
-        showError('Erro ao adicionar tarefa.');
+        showError(`Erro ao adicionar tarefa: ${error.message}`);
       } else {
         const newTask = data as Task;
         const updatedLists = lists.map(list =>
@@ -216,7 +216,7 @@ export function PomodoroApp() {
     if (user) {
       const { error } = await supabase.from('tasks').update({ completed: !task.completed }).eq('id', taskId);
       if (error) {
-        showError('Erro ao atualizar tarefa.');
+        showError(`Erro ao atualizar tarefa: ${error.message}`);
         setLists(originalLists);
       }
     }
@@ -234,7 +234,7 @@ export function PomodoroApp() {
     if (user) {
       const { error } = await supabase.from('tasks').delete().eq('id', taskId);
       if (error) {
-        showError('Erro ao deletar tarefa.');
+        showError(`Erro ao deletar tarefa: ${error.message}`);
         setLists(originalLists);
       }
     }
@@ -252,7 +252,7 @@ export function PomodoroApp() {
     if (user) {
       const { error } = await supabase.from('tasks').update(updates).eq('id', taskId);
       if (error) {
-        showError('Erro ao atualizar tarefa.');
+        showError(`Erro ao atualizar tarefa: ${error.message}`);
         setLists(originalLists);
       }
     }
@@ -269,7 +269,7 @@ export function PomodoroApp() {
     if (user) {
       const { error } = await supabase.from('task_lists').update({ name: newName }).eq('id', activeListId);
       if (error) {
-        showError('Erro ao renomear lista.');
+        showError(`Erro ao renomear lista: ${error.message}`);
         setLists(originalLists);
       }
     }
