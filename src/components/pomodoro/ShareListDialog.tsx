@@ -1,12 +1,4 @@
 import { useState } from 'react';
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogTrigger,
-} from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from '@/components/ui/input';
 import { supabase } from '@/integrations/supabase/client';
@@ -14,6 +6,7 @@ import { showError, showSuccess } from '@/utils/toast';
 import { UserPlus } from 'lucide-react';
 import { TaskList } from './TodoList';
 import { useAuth } from '@/context/AuthContext';
+import { ModernModal, ModalHeader, ModalTitle, ModalDescription, ModalBody } from '@/components/ui/ModernModal';
 
 interface ShareListDialogProps {
   list: TaskList;
@@ -71,16 +64,16 @@ export function ShareListDialog({ list, children }: ShareListDialogProps) {
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Convidar para "{list.name}"</DialogTitle>
-          <DialogDescription>
+    <>
+      <div onClick={() => setIsOpen(true)}>{children}</div>
+      <ModernModal isOpen={isOpen} onClose={() => setIsOpen(false)}>
+        <ModalHeader>
+          <ModalTitle>Convidar para "{list.name}"</ModalTitle>
+          <ModalDescription>
             Envie um convite para outro usuário colaborar nesta lista.
-          </DialogDescription>
-        </DialogHeader>
-        <div className="space-y-4 py-4">
+          </ModalDescription>
+        </ModalHeader>
+        <ModalBody>
           <div className="flex items-center space-x-2">
             <Input
               value={inviteUsername}
@@ -92,8 +85,8 @@ export function ShareListDialog({ list, children }: ShareListDialogProps) {
               {loading ? 'Enviando...' : 'Convidar'}
             </Button>
           </div>
-        </div>
-      </DialogContent>
-    </Dialog>
+        </ModalBody>
+      </ModernModal>
+    </>
   );
 }

@@ -1,14 +1,6 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter,
-  DialogClose,
-} from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -19,6 +11,7 @@ import { CalendarIcon } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { Task } from './TaskItem';
+import { ModernModal, ModalHeader, ModalTitle, ModalBody, ModalFooter } from '@/components/ui/ModernModal';
 
 const taskDetailsSchema = z.object({
   text: z.string().min(1, 'O texto da tarefa não pode estar vazio.'),
@@ -56,13 +49,13 @@ export function TaskDetailsDialog({ task, isOpen, onOpenChange, onSave }: TaskDe
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent>
-        <form onSubmit={handleSubmit(onSubmit)}>
-          <DialogHeader>
-            <DialogTitle>Detalhes da Tarefa</DialogTitle>
-          </DialogHeader>
-          <div className="grid gap-4 py-4">
+    <ModernModal isOpen={isOpen} onClose={() => onOpenChange(false)}>
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <ModalHeader>
+          <ModalTitle>Detalhes da Tarefa</ModalTitle>
+        </ModalHeader>
+        <ModalBody>
+          <div className="grid gap-4">
             <div className="grid gap-2">
               <Label htmlFor="text">Tarefa</Label>
               <Input id="text" {...register('text')} />
@@ -98,14 +91,12 @@ export function TaskDetailsDialog({ task, isOpen, onOpenChange, onSave }: TaskDe
               </Popover>
             </div>
           </div>
-          <DialogFooter>
-            <DialogClose asChild>
-              <Button type="button" variant="secondary">Cancelar</Button>
-            </DialogClose>
-            <Button type="submit">Salvar</Button>
-          </DialogFooter>
-        </form>
-      </DialogContent>
-    </Dialog>
+        </ModalBody>
+        <ModalFooter>
+          <Button type="button" variant="secondary" onClick={() => onOpenChange(false)}>Cancelar</Button>
+          <Button type="submit">Salvar</Button>
+        </ModalFooter>
+      </form>
+    </ModernModal>
   );
 }
