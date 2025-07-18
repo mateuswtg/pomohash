@@ -3,36 +3,41 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TodoList } from './TodoList';
-
-const POMODORO_DURATION = 25 * 60;
-const SHORT_BREAK_DURATION = 5 * 60;
-const LONG_BREAK_DURATION = 15 * 60;
+import { SettingsDialog, PomodoroSettings } from './SettingsDialog';
+import { Settings } from 'lucide-react';
 
 type Mode = 'pomodoro' | 'shortBreak' | 'longBreak';
 
 export function PomodoroApp() {
+  const [settings, setSettings] = useState<PomodoroSettings>({
+    pomodoro: 25,
+    shortBreak: 5,
+    longBreak: 15,
+    autoStart: false,
+  });
+
   const [mode, setMode] = useState<Mode>('pomodoro');
-  const [time, setTime] = useState(POMODORO_DURATION);
+  const [time, setTime] = useState(settings.pomodoro * 60);
   const [isActive, setIsActive] = useState(false);
   const [pomodoros, setPomodoros] = useState(0);
 
   const getDuration = useCallback((currentMode: Mode) => {
     switch (currentMode) {
       case 'pomodoro':
-        return POMODORO_DURATION;
+        return settings.pomodoro * 60;
       case 'shortBreak':
-        return SHORT_BREAK_DURATION;
+        return settings.shortBreak * 60;
       case 'longBreak':
-        return LONG_BREAK_DURATION;
+        return settings.longBreak * 60;
       default:
-        return POMODORO_DURATION;
+        return settings.pomodoro * 60;
     }
-  }, []);
+  }, [settings]);
 
-  const switchMode = useCallback((newMode: Mode) => {
+  const switchMode = useCallback((newMode: Mode, autoStartNext = false) => {
     setMode(newMode);
-    setIsActive(false);
     setTime(getDuration(newMode));
+    setIsActive(autoStartNext);
   }, [getDuration]);
 
   useEffect(() => {
@@ -43,17 +48,13 @@ export function PomodoroApp() {
         setTime((prevTime) => prevTime - 1);
       }, 1000);
     } else if (time === 0 && isActive) {
-      setIsActive(false);
-      
       if (mode === 'pomodoro') {
         const newPomodoroCount = pomodoros + 1;
         setPomodoros(newPomodoroCount);
         const nextMode = newPomodoroCount % 4 === 0 ? 'longBreak' : 'shortBreak';
-        setMode(nextMode);
-        setTime(getDuration(nextMode));
+        switchMode(nextMode, settings.autoStart);
       } else {
-        setMode('pomodoro');
-        setTime(getDuration('pomodoro'));
+        switchMode('pomodoro', settings.autoStart);
       }
     }
 
@@ -62,7 +63,7 @@ export function PomodoroApp() {
         clearInterval(interval);
       }
     };
-  }, [isActive, time, mode, pomodoros, getDuration]);
+  }, [isActive, time, mode, pomodoros, settings.autoStart, switchMode]);
 
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
@@ -76,6 +77,19 @@ export function PomodoroApp() {
 
   const toggleTimer = () => {
     setIsActive(!isActive);
+  };
+
+  const handleSaveSettings = (newSettings: PomodoroSettings) => {
+    setSettings(newSettings);
+    if (!isActive) {
+      if (mode === 'pomodoro') {
+        setTime(newSettings.pomodoro * 60);
+      } else if (mode === 'shortBreak') {
+        setTime(newSettings.shortBreak * 60);
+      } else if (mode === 'longBreak') {
+        setTime(newSettings.longBreak * 60);
+      }
+    }
   };
 
   const modeClasses = {
@@ -97,8 +111,16 @@ export function PomodoroApp() {
     <div className={`min-h-screen w-full flex flex-col items-center justify-center transition-colors duration-500 ${modeClasses[mode].background}`}>
       <div className="w-full max-w-md mx-auto p-4">
         <Card className="border-none shadow-2xl bg-card/80 backdrop-blur-sm">
-          <CardHeader>
-            <CardTitle className="text-center text-3xl font-bold text-primary">Pomodoro</CardTitle>
+          <CardHeader className="flex flex-row items-center p-6">
+            <div className="flex-1"></div>
+            <CardTitle className="text-3xl font-bold text-primary">Pomodoro</CardTitle>
+            <div className="flex-1 flex justify-end">
+              <SettingsDialog settings={settings} onSave={handleSaveSettings}>
+                  <Button variant="ghost" size="icon">
+                      <Settings className="h-5 w-5" />
+                  </Button>
+              </SettingsDialog>
+            </div>
           </CardHeader>
           <CardContent className="flex flex-col items-center gap-8 pt-2">
             <Tabs value={mode} onValueChange={(value) => switchMode(value as Mode)} className="w-full">
