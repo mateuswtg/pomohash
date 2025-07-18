@@ -17,7 +17,7 @@ import { showError, showSuccess } from '@/utils/toast';
 interface Invitation {
   id: string;
   list_id: string;
-  list_name: string;
+  list_name: string | null;
   inviter_username: string;
 }
 
@@ -122,11 +122,11 @@ export function Notifications() {
           invitations.map(inv => (
             <DropdownMenuItem key={inv.id} onSelect={(e) => e.preventDefault()} className="flex flex-col items-start gap-2 p-2">
               <p className="text-sm whitespace-normal">
-                <span className="font-semibold">{inv.inviter_username || 'Alguém'}</span> convidou você para a lista <span className="font-semibold">"{inv.list_name}"</span>.
+                <span className="font-semibold">{inv.inviter_username || 'Alguém'}</span> convidou você para a lista <span className="font-semibold">"{inv.list_name || 'excluída'}"</span>.
               </p>
               <div className="flex gap-2 self-end">
                 <Button size="sm" variant="outline" onClick={() => handleResponse(inv, false)}>Recusar</Button>
-                <Button size="sm" onClick={() => handleResponse(inv, true)}>Aceitar</Button>
+                <Button size="sm" onClick={() => handleResponse(inv, true)} disabled={!inv.list_name}>Aceitar</Button>
               </div>
             </DropdownMenuItem>
           ))

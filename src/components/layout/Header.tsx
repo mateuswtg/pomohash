@@ -1,4 +1,5 @@
 import { useAuth } from '@/context/AuthContext';
+import { useProfile } from '@/context/ProfileContext';
 import { supabase } from '@/integrations/supabase/client';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -25,6 +26,7 @@ interface HeaderProps {
 
 export function Header({ showInfo = false, onMenuClick }: HeaderProps) {
   const { user } = useAuth();
+  const { profile } = useProfile();
   const navigate = useNavigate();
   const isMobile = useIsMobile();
 
@@ -33,9 +35,17 @@ export function Header({ showInfo = false, onMenuClick }: HeaderProps) {
     navigate('/login');
   };
 
-  const getInitials = (email: string | undefined) => {
-    if (!email) return 'U';
-    return email[0].toUpperCase();
+  const getInitials = () => {
+    if (profile?.full_name) {
+      const names = profile.full_name.split(' ');
+      const firstInitial = names[0]?.[0] || '';
+      const lastInitial = names.length > 1 ? names[names.length - 1]?.[0] : '';
+      return `${firstInitial}${lastInitial}`.toUpperCase();
+    }
+    if (user?.email) {
+      return user.email[0].toUpperCase();
+    }
+    return 'U';
   }
 
   return (
@@ -58,14 +68,14 @@ export function Header({ showInfo = false, onMenuClick }: HeaderProps) {
                  <motion.button whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
                   <Avatar className="h-10 w-10 cursor-pointer">
                     <AvatarImage src={user.user_metadata?.avatar_url} alt={user.email} />
-                    <AvatarFallback>{getInitials(user.email)}</AvatarFallback>
+                    <AvatarFallback>{getInitials()}</AvatarFallback>
                   </Avatar>
                 </motion.button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="w-56" align="end" forceMount>
                 <DropdownMenuLabel className="font-normal">
                   <div className="flex flex-col space-y-1">
-                    <p className="text-sm font-medium leading-none">Logado como</p>
+                    <p className="text-sm font-medium leading-none">{profile?.full_name || 'Usuário'}</p>
                     <p className="text-xs leading-none text-muted-foreground truncate">
                       {user.email}
                     </p>

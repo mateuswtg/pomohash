@@ -13,6 +13,23 @@ export function useTaskLists() {
 
   const activeList = lists.find(l => l.id === activeListId) || null;
 
+  const handleCreateList = async (listName: string, setActive = false) => {
+    if (user) {
+      const { data, error } = await supabase.from('task_lists').insert({ name: listName, owner_id: user.id }).select().single();
+      if (error) {
+        showError(error.message);
+      } else if (data && setActive) {
+        setActiveListId(data.id);
+      }
+    } else {
+      const newList: TaskList = { id: crypto.randomUUID(), name: listName, owner_id: 'local', tasks: [] };
+      setLists([...lists, newList]);
+      if (setActive) {
+        setActiveListId(newList.id);
+      }
+    }
+  };
+
   const fetchLists = useCallback(async () => {
     if (!user) return;
     const { data, error } = await supabase.rpc('get_my_lists_and_tasks');
@@ -21,9 +38,15 @@ export function useTaskLists() {
       showError(`Erro ao carregar listas: ${error.message}`);
       setLists([]);
     } else {
-      const listsData = data as unknown as TaskList[];
-      setLists(listsData || []);
+      const listsData = (data as unknown as TaskList[]) || [];
+      if (listsData.length === 0) {
+        // If a logged-in user has no lists, create one for them.
+        await handleCreateList('Minha Primeira Lista', true);
+      } else {
+        setLists(listsData);
+      }
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user, setLists]);
 
   useEffect(() => {
@@ -60,23 +83,6 @@ export function useTaskLists() {
       supabase.removeChannel(channel);
     };
   }, [user, fetchLists]);
-
-  const handleCreateList = async (listName: string, setActive = false) => {
-    if (user) {
-      const { data, error } = await supabase.from('task_lists').insert({ name: listName, owner_id: user.id }).select().single();
-      if (error) {
-        showError(error.message);
-      } else if (data && setActive) {
-        setActiveListId(data.id);
-      }
-    } else {
-      const newList: TaskList = { id: crypto.randomUUID(), name: listName, owner_id: 'local', tasks: [] };
-      setLists([...lists, newList]);
-      if (setActive) {
-        setActiveListId(newList.id);
-      }
-    }
-  };
 
   const handleDeleteList = async (listId: string) => {
     if (user) {

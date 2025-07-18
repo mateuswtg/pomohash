@@ -14,6 +14,7 @@ import { AuthProvider } from "./context/AuthContext";
 import { AuthHandler } from "@/components/auth/AuthHandler";
 import { ProtectedRoute } from "./components/auth/ProtectedRoute";
 import { ThemeProvider } from "./context/ThemeProvider";
+import { ProfileProvider } from "./context/ProfileContext";
 
 const queryClient = new QueryClient();
 
@@ -45,9 +46,11 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <AuthProvider>
-            <AuthHandler>
-              <AppRoutes />
-            </AuthHandler>
+            <ProfileProvider>
+              <AuthHandler>
+                <AppRoutes />
+              </AuthHandler>
+            </ProfileProvider>
           </AuthProvider>
         </BrowserRouter>
       </TooltipProvider>
