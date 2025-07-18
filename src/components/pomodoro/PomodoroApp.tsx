@@ -315,7 +315,7 @@ export function PomodoroApp() {
   const timeString = formatTime(time);
 
   return (
-    <div className="w-full max-w-md mx-auto p-4 z-0">
+    <div className="w-full max-w-md mx-auto p-4">
       <Card className="bg-background/50 border-border/50 backdrop-blur-lg shadow-2xl">
         <CardContent className="flex flex-col items-center gap-6 p-6">
           <div className="w-full flex justify-end">
