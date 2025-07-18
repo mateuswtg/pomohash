@@ -11,7 +11,7 @@ import { showError, showSuccess } from '@/utils/toast';
 import { useState } from 'react';
 
 const loginSchema = z.object({
-  email: z.string().email('E-mail inválido.'),
+  identifier: z.string().min(1, 'E-mail ou usuário é obrigatório.'),
   password: z.string().min(1, 'Senha é obrigatória.'),
 });
 
@@ -26,14 +26,30 @@ const Login = () => {
 
   const onSubmit = async (values: LoginFormValues) => {
     setLoading(true);
+    let emailToLogin = values.identifier;
+
+    const isEmail = z.string().email().safeParse(values.identifier).success;
+
+    if (!isEmail) {
+      const { data, error: rpcError } = await supabase
+        .rpc('get_email_by_username', { p_username: values.identifier });
+
+      if (rpcError || !data) {
+        setLoading(false);
+        showError('Credenciais inválidas.');
+        return;
+      }
+      emailToLogin = data;
+    }
+
     const { error } = await supabase.auth.signInWithPassword({
-      email: values.email,
+      email: emailToLogin,
       password: values.password,
     });
     setLoading(false);
 
     if (error) {
-      showError(error.message);
+      showError('Credenciais inválidas.');
     } else {
       showSuccess('Login realizado com sucesso!');
       navigate('/');
@@ -55,9 +71,9 @@ const Login = () => {
         <CardContent>
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="email">E-mail</Label>
-              <Input id="email" type="email" placeholder="seu@email.com" {...register('email')} />
-              {errors.email && <p className="text-sm text-red-500">{errors.email.message}</p>}
+              <Label htmlFor="identifier">E-mail ou Usuário</Label>
+              <Input id="identifier" type="text" placeholder="seu@email.com ou seu_usuario" {...register('identifier')} />
+              {errors.identifier && <p className="text-sm text-red-500">{errors.identifier.message}</p>}
             </div>
             <div className="space-y-2">
                 <div className="flex items-center justify-between">
