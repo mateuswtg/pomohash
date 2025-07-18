@@ -35,6 +35,7 @@ const SignUp = () => {
       email: values.email,
       password: values.password,
       options: {
+        emailRedirectTo: 'https://pomodoro.perhash.com.br',
         data: {
           full_name: values.fullName,
           username: values.username,
