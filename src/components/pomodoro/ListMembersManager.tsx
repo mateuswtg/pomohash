@@ -40,14 +40,13 @@ export function ListMembersManager({ list, onClose }: ListMembersManagerProps) {
   }, [fetchMembers]);
 
   const handleRemoveMember = async (memberId: string) => {
-    const { error } = await supabase
-      .from('list_members')
-      .delete()
-      .eq('list_id', list.id)
-      .eq('user_id', memberId);
+    const { error } = await supabase.rpc('remove_list_member_and_invitation', {
+      p_list_id: list.id,
+      p_user_id: memberId,
+    });
 
     if (error) {
-      showError('Erro ao remover membro.');
+      showError(`Erro ao remover membro: ${error.message}`);
     } else {
       showSuccess('Membro removido com sucesso.');
       fetchMembers(); // Refresh the list

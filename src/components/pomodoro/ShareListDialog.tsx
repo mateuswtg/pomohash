@@ -41,25 +41,67 @@ export function ShareListDialog({ list, children }: ShareListDialogProps) {
       return;
     }
 
-    const { error: inviteError } = await supabase
-      .from('list_invitations')
-      .insert({
-        list_id: list.id,
-        inviter_id: currentUser.id,
-        invitee_id: userToInvite.id,
-      });
+    const { data: existingMember } = await supabase
+      .from('list_members')
+      .select('user_id')
+      .eq('list_id', list.id)
+      .eq('user_id', userToInvite.id)
+      .single();
 
-    if (inviteError) {
-      if (inviteError.code === '23505') {
-        showError('Este usuário já foi convidado ou já é membro desta lista.');
+    if (existingMember) {
+      showError('Este usuário já é um membro desta lista.');
+      setLoading(false);
+      return;
+    }
+
+    const { data: existingInvitation, error: selectError } = await supabase
+      .from('list_invitations')
+      .select('id, status')
+      .eq('list_id', list.id)
+      .eq('invitee_id', userToInvite.id)
+      .single();
+
+    if (selectError && selectError.code !== 'PGRST116') { // PGRST116 = no rows found
+      showError(`Erro ao verificar convite: ${selectError.message}`);
+      setLoading(false);
+      return;
+    }
+
+    if (existingInvitation) {
+      if (existingInvitation.status === 'pending') {
+        showSuccess('Este usuário já tem um convite pendente.');
       } else {
-        showError(`Erro ao enviar convite: ${inviteError.message}`);
+        const { error: updateError } = await supabase
+          .from('list_invitations')
+          .update({ status: 'pending', inviter_id: currentUser.id })
+          .eq('id', existingInvitation.id);
+        
+        if (updateError) {
+          showError(`Erro ao reenviar convite: ${updateError.message}`);
+        } else {
+          showSuccess(`Convite reenviado para ${inviteUsername}!`);
+          setInviteUsername('');
+          setIsOpen(false);
+        }
       }
     } else {
-      showSuccess(`Convite enviado para ${inviteUsername}!`);
-      setInviteUsername('');
-      setIsOpen(false);
+      const { error: insertError } = await supabase
+        .from('list_invitations')
+        .insert({
+          list_id: list.id,
+          inviter_id: currentUser.id,
+          invitee_id: userToInvite.id,
+        });
+      
+      if (insertError) {
+        showError(`Erro ao enviar convite: ${insertError.message}`);
+      } else {
+        showSuccess(`Convite enviado para ${inviteUsername}!`);
+        setInviteUsername('');
+        setIsOpen(false);
+      }
     }
+
     setLoading(false);
   };
 
