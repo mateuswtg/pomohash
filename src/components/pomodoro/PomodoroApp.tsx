@@ -2,52 +2,53 @@ import { useState, useEffect } from 'react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { TodoList } from './TodoList';
+import { TodoList, TaskList } from './TodoList';
 import { SettingsDialog, PomodoroSettings } from './SettingsDialog';
-import { Settings } from 'lucide-react';
+import { Settings, HelpCircle, Share2, Users } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { EditableText } from '@/components/ui/EditableText';
-import { TaskListManager } from './TaskListManager';
+import useLocalStorage from '@/hooks/useLocalStorage';
 import { useAuth } from '@/context/AuthContext';
 import { Link } from 'react-router-dom';
 import { AnimatedDigit } from './AnimatedDigit';
 import { PomodoroInfoDialog } from './PomodoroInfoDialog';
 import { NextActionDialog } from './NextActionDialog';
-import { useTaskLists } from '@/hooks/useTaskLists';
 import { usePomodoroTimer } from '@/hooks/usePomodoroTimer';
+import { ShareListDialog } from './ShareListDialog';
+import { ListSettingsDialog } from './ListSettingsDialog';
+import { ListMembersManager } from './ListMembersManager';
+import { ModernModal, ModalHeader, ModalTitle } from '../ui/ModernModal';
 
 interface PomodoroAppProps {
-  isInfoDialogOpen: boolean;
-  onInfoDialogOpenChange: (isOpen: boolean) => void;
-  onApplyRecommendedSettings: (recommended: Partial<PomodoroSettings>) => void;
-  settings: PomodoroSettings;
-  setSettings: (settings: PomodoroSettings) => void;
+  activeList: TaskList | null;
+  onAddTask: (taskText: string) => void;
+  onToggleTask: (taskId: string) => void;
+  onDeleteTask: (taskId: string) => void;
+  onUpdateTask: (taskId: string, updates: Partial<any>) => void;
+  onRenameList: (newName: string) => void;
+  onListSettingsChange: () => void;
 }
 
 export function PomodoroApp({
-  isInfoDialogOpen,
-  onInfoDialogOpenChange,
-  onApplyRecommendedSettings,
-  settings,
-  setSettings,
+  activeList,
+  onAddTask,
+  onToggleTask,
+  onDeleteTask,
+  onUpdateTask,
+  onRenameList,
+  onListSettingsChange,
 }: PomodoroAppProps) {
   const { user } = useAuth();
+  const [settings, setSettings] = useLocalStorage<PomodoroSettings>('pomodoro-settings', {
+    pomodoro: 25,
+    shortBreak: 5,
+    longBreak: 15,
+    cycleMode: 'auto',
+    soundEnabled: true,
+  });
   const [sessionTitle, setSessionTitle] = useState('Sessão');
-
-  const {
-    lists,
-    activeList,
-    activeListId,
-    setActiveListId,
-    fetchLists,
-    handleCreateList,
-    handleDeleteList,
-    handleAddTask,
-    handleToggleTask,
-    handleDeleteTask,
-    handleUpdateTask,
-    handleRenameList,
-  } = useTaskLists();
+  const [isInfoOpen, setIsInfoOpen] = useState(false);
+  const [isMembersOpen, setIsMembersOpen] = useState(false);
 
   const {
     currentTime,
@@ -64,27 +65,53 @@ export function PomodoroApp({
   } = usePomodoroTimer(settings, activeList);
 
   useEffect(() => {
-    if (settings && typeof (settings as any).autoStart !== 'undefined') {
-      const newSettings = { ...settings };
-      newSettings.cycleMode = (settings as any).autoStart ? 'auto' : 'single';
-      delete (newSettings as any).autoStart;
-      setSettings(newSettings);
-    }
-  }, [settings, setSettings]);
-
-  useEffect(() => {
     document.title = `${formatTime(currentTime)} - ${currentMode === 'pomodoro' ? 'Foco' : 'Pausa'}`;
   }, [currentTime, currentMode, formatTime]);
 
   const handleSaveSettings = (newSettings: PomodoroSettings) => setSettings(newSettings);
+  const handleApplyRecommended = (recommended: Partial<PomodoroSettings>) => {
+    setSettings(prev => ({ ...prev, ...recommended }));
+  };
 
   const timeString = formatTime(currentTime);
+
+  if (!activeList) {
+    return (
+      <div className="flex items-center justify-center h-full">
+        <p className="text-muted-foreground">Selecione uma lista para começar ou crie uma nova.</p>
+      </div>
+    );
+  }
 
   return (
     <div className="relative z-20 w-full max-w-md mx-auto p-4">
       <Card className="bg-background/50 border-border/50 backdrop-blur-lg shadow-2xl">
         <CardContent className="flex flex-col items-center gap-6 p-6">
-          <div className="w-full flex justify-end gap-2">
+          <div className="w-full flex justify-end items-center gap-2">
+             {user && (
+              <>
+                <Button variant="ghost" size="icon" onClick={() => setIsMembersOpen(true)}>
+                  <Users className="h-5 w-5 text-muted-foreground" />
+                </Button>
+                {activeList.owner_id === user.id && (
+                  <>
+                    <ListSettingsDialog list={activeList} pomodoroSettings={settings} onSettingsChange={onListSettingsChange}>
+                      <Button variant="ghost" size="icon">
+                        <Settings className="h-5 w-5 text-muted-foreground" />
+                      </Button>
+                    </ListSettingsDialog>
+                    <ShareListDialog list={activeList}>
+                      <Button variant="ghost" size="icon">
+                        <Share2 className="h-5 w-5 text-muted-foreground" />
+                      </Button>
+                    </ShareListDialog>
+                  </>
+                )}
+              </>
+            )}
+            <Button variant="ghost" size="icon" onClick={() => setIsInfoOpen(true)}>
+              <HelpCircle className="h-5 w-5 text-muted-foreground" />
+            </Button>
             <SettingsDialog settings={settings} onSave={handleSaveSettings}>
               <Button variant="ghost" size="icon"><Settings className="h-5 w-5 text-muted-foreground hover:text-foreground transition-colors" /></Button>
             </SettingsDialog>
@@ -117,12 +144,7 @@ export function PomodoroApp({
           </div>
           
           <div className="w-full space-y-4">
-            <TaskListManager lists={lists} activeListId={activeListId} onSelectList={setActiveListId} onCreateList={handleCreateList} onDeleteList={handleDeleteList} pomodoroSettings={settings} onListSettingsChange={fetchLists} />
-            {activeList ? (
-              <TodoList list={activeList} onAddTask={handleAddTask} onToggleTask={handleToggleTask} onDeleteTask={handleDeleteTask} onUpdateTask={handleUpdateTask} onRenameList={handleRenameList} />
-            ) : (
-              <p className="text-center text-muted-foreground text-sm pt-4">{user ? 'Carregando listas...' : 'Crie uma lista ou selecione uma existente.'}</p>
-            )}
+            <TodoList list={activeList} onAddTask={onAddTask} onToggleTask={onToggleTask} onDeleteTask={onDeleteTask} onUpdateTask={onUpdateTask} onRenameList={onRenameList} />
             {!user && (
                <div className="text-center text-muted-foreground text-sm pt-6 border-t mt-4">
                 <p className="mb-2">Gostando do app? <Link to="/login" className="underline text-primary">Faça login</Link> ou <Link to="/signup" className="underline text-primary">crie uma conta</Link> para salvar suas tarefas e acessá-las de qualquer lugar.</p>
@@ -131,6 +153,7 @@ export function PomodoroApp({
           </div>
         </CardContent>
       </Card>
+
       <NextActionDialog 
         isOpen={isNextActionDialogOpen}
         onOpenChange={setIsNextActionDialogOpen}
@@ -138,10 +161,16 @@ export function PomodoroApp({
         onSelectAction={handleSelectNextAction}
       />
       <PomodoroInfoDialog 
-        isOpen={isInfoDialogOpen}
-        onOpenChange={onInfoDialogOpenChange}
-        onApplyRecommended={onApplyRecommendedSettings}
+        isOpen={isInfoOpen}
+        onOpenChange={setIsInfoOpen}
+        onApplyRecommended={handleApplyRecommended}
       />
+      <ModernModal isOpen={isMembersOpen} onClose={() => setIsMembersOpen(false)}>
+        <ModalHeader>
+          <ModalTitle>Membros da Lista</ModalTitle>
+        </ModalHeader>
+        <ListMembersManager list={activeList} onClose={() => setIsMembersOpen(false)} />
+      </ModernModal>
     </div>
   );
 }

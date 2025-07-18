@@ -1,0 +1,117 @@
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { TaskList } from '@/components/pomodoro/TodoList';
+import { Plus, Trash2 } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { ModernModal, ModalHeader, ModalTitle, ModalBody, ModalFooter, ModalDescription } from '@/components/ui/ModernModal';
+
+interface SidebarProps {
+  lists: TaskList[];
+  activeListId: string | null;
+  onSelectList: (listId: string) => void;
+  onCreateList: (listName: string) => void;
+  onDeleteList: (listId: string) => void;
+  className?: string;
+}
+
+export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDeleteList, className }: SidebarProps) {
+  const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+  const [listToDelete, setListToDelete] = useState<TaskList | null>(null);
+  const [newListName, setNewListName] = useState('');
+
+  const handleCreate = () => {
+    if (newListName.trim()) {
+      onCreateList(newListName.trim());
+      setNewListName('');
+      setIsCreateOpen(false);
+    }
+  };
+
+  const openDeleteModal = (list: TaskList) => {
+    setListToDelete(list);
+    setIsDeleteOpen(true);
+  };
+
+  const handleDelete = () => {
+    if (listToDelete) {
+      onDeleteList(listToDelete.id);
+      setListToDelete(null);
+      setIsDeleteOpen(false);
+    }
+  };
+
+  return (
+    <>
+      <aside className={cn("h-full flex flex-col bg-background/80 backdrop-blur-xl p-4 gap-4", className)}>
+        <h2 className="text-lg font-semibold px-2">Minhas Listas</h2>
+        <div className="flex-1 overflow-y-auto pr-1">
+          <nav className="grid items-start gap-1">
+            {lists.map((list) => (
+              <div key={list.id} className="group flex items-center justify-between rounded-lg">
+                <Button
+                  variant={activeListId === list.id ? 'secondary' : 'ghost'}
+                  className="w-full justify-start"
+                  onClick={() => onSelectList(list.id)}
+                >
+                  <span className="truncate">{list.name}</span>
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-8 w-8 opacity-0 group-hover:opacity-100"
+                  onClick={() => openDeleteModal(list)}
+                >
+                  <Trash2 className="h-4 w-4 text-muted-foreground" />
+                </Button>
+              </div>
+            ))}
+          </nav>
+        </div>
+        <Button variant="outline" onClick={() => setIsCreateOpen(true)}>
+          <Plus className="mr-2 h-4 w-4" />
+          Nova Lista
+        </Button>
+      </aside>
+
+      {/* Create List Modal */}
+      <ModernModal isOpen={isCreateOpen} onClose={() => setIsCreateOpen(false)}>
+        <ModalHeader>
+          <ModalTitle>Criar Nova Lista</ModalTitle>
+        </ModalHeader>
+        <ModalBody>
+          <Label htmlFor="new-list-name">Nome da Lista</Label>
+          <Input
+            id="new-list-name"
+            value={newListName}
+            onChange={(e) => setNewListName(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && handleCreate()}
+            placeholder="Ex: Estudos"
+          />
+        </ModalBody>
+        <ModalFooter>
+          <Button variant="ghost" onClick={() => setIsCreateOpen(false)}>Cancelar</Button>
+          <Button onClick={handleCreate}>Criar</Button>
+        </ModalFooter>
+      </ModernModal>
+
+      {/* Delete Confirmation Modal */}
+      {listToDelete && (
+        <ModernModal isOpen={isDeleteOpen} onClose={() => setIsDeleteOpen(false)}>
+          <ModalHeader>
+            <ModalTitle>Confirmar Exclusão</ModalTitle>
+            <ModalDescription>
+              Tem certeza que deseja excluir a lista "{listToDelete.name}"? Esta ação não pode ser desfeita.
+            </ModalDescription>
+          </ModalHeader>
+          <ModalFooter>
+            <Button variant="ghost" onClick={() => setIsDeleteOpen(false)}>Cancelar</Button>
+            <Button variant="destructive" onClick={handleDelete}>Excluir</Button>
+          </ModalFooter>
+        </ModernModal>
+      )}
+    </>
+  );
+}

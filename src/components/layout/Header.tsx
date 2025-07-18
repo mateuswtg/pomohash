@@ -11,18 +11,21 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { LogOut, User as UserIcon, HelpCircle } from 'lucide-react';
+import { LogOut, User as UserIcon, HelpCircle, Menu } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Notifications } from './Notifications';
 import { ThemeCustomizer } from './ThemeCustomizer';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 interface HeaderProps {
-  onInfoClick: () => void;
+  onInfoClick?: () => void;
+  onMenuClick?: () => void;
 }
 
-export function Header({ onInfoClick }: HeaderProps) {
+export function Header({ onInfoClick, onMenuClick }: HeaderProps) {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
@@ -36,14 +39,23 @@ export function Header({ onInfoClick }: HeaderProps) {
 
   return (
     <header className="absolute top-0 left-0 right-0 p-4 sm:p-6 flex justify-between items-center z-10">
-      <Link to="/" className="text-xl font-bold text-white">
-        Pomodoro
-      </Link>
+      <div className="flex items-center gap-2">
+        {isMobile && onMenuClick && (
+          <Button variant="ghost" size="icon" onClick={onMenuClick}>
+            <Menu className="h-5 w-5" />
+          </Button>
+        )}
+        <Link to="/" className="text-xl font-bold text-white">
+          Pomodoro
+        </Link>
+      </div>
       <div className="flex items-center gap-1 sm:gap-2">
         <ThemeCustomizer />
-        <Button variant="ghost" size="icon" onClick={onInfoClick}>
-          <HelpCircle className="h-5 w-5" />
-        </Button>
+        {onInfoClick && (
+          <Button variant="ghost" size="icon" onClick={onInfoClick}>
+            <HelpCircle className="h-5 w-5" />
+          </Button>
+        )}
         {user ? (
           <>
             <Notifications />

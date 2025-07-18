@@ -1,34 +1,44 @@
-import { useState } from "react";
 import { PomodoroApp } from "@/components/pomodoro/PomodoroApp";
-import { Header } from "@/components/layout/Header";
 import { GridBackground } from "@/components/layout/GridBackground";
-import { PomodoroSettings } from "@/components/pomodoro/SettingsDialog";
-import useLocalStorage from "@/hooks/useLocalStorage";
+import { AppLayout } from '@/components/layout/AppLayout';
+import { useTaskLists } from '@/hooks/useTaskLists';
 
 const Index = () => {
-  const [isInfoDialogOpen, setIsInfoDialogOpen] = useState(false);
-  const [settings, setSettings] = useLocalStorage<PomodoroSettings>('pomodoro-settings', {
-    pomodoro: 25,
-    shortBreak: 5,
-    longBreak: 15,
-    cycleMode: 'auto',
-    soundEnabled: true,
-  });
-
-  const handleApplyRecommendedSettings = (recommended: Partial<PomodoroSettings>) => {
-    setSettings(prev => ({ ...prev, ...recommended }));
-  };
+  const {
+    lists,
+    activeList,
+    activeListId,
+    setActiveListId,
+    fetchLists,
+    handleCreateList,
+    handleDeleteList,
+    handleAddTask,
+    handleToggleTask,
+    handleDeleteTask,
+    handleUpdateTask,
+    handleRenameList,
+  } = useTaskLists();
 
   return (
     <GridBackground>
-      <Header onInfoClick={() => setIsInfoDialogOpen(true)} />
-      <PomodoroApp 
-        isInfoDialogOpen={isInfoDialogOpen}
-        onInfoDialogOpenChange={setIsInfoDialogOpen}
-        onApplyRecommendedSettings={handleApplyRecommendedSettings}
-        settings={settings}
-        setSettings={setSettings}
-      />
+      <AppLayout
+        lists={lists}
+        activeListId={activeListId}
+        onSelectList={setActiveListId}
+        onCreateList={handleCreateList}
+        onDeleteList={handleDeleteList}
+      >
+        <PomodoroApp 
+          key={activeListId} // Re-mount component when list changes
+          activeList={activeList}
+          onAddTask={handleAddTask}
+          onToggleTask={handleToggleTask}
+          onDeleteTask={handleDeleteTask}
+          onUpdateTask={handleUpdateTask}
+          onRenameList={handleRenameList}
+          onListSettingsChange={fetchLists}
+        />
+      </AppLayout>
     </GridBackground>
   );
 };
