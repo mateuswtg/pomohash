@@ -2,21 +2,22 @@ import { useState, useEffect, useCallback } from 'react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { TodoList, TaskList } from './TodoList';
+import { TodoList, type TaskList } from './TodoList';
+import type { Task } from './TaskItem';
 import { SettingsDialog, PomodoroSettings } from './SettingsDialog';
 import { Settings } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { EditableText } from '@/components/ui/EditableText';
 import useLocalStorage from '@/hooks/useLocalStorage';
 import { TaskListManager } from './TaskListManager';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/context/AuthContext';
+import { showError } from '@/utils/toast';
 
 type Mode = 'pomodoro' | 'shortBreak' | 'longBreak';
 
-const DEFAULT_LISTS: TaskList[] = [
-  { id: crypto.randomUUID(), name: 'Minhas Tarefas', tasks: [] }
-];
-
 export function PomodoroApp() {
+  const { user } = useAuth();
   const [settings, setSettings] = useLocalStorage<PomodoroSettings>('pomodoro-settings', {
     pomodoro: 25,
     shortBreak: 5,
@@ -24,8 +25,8 @@ export function PomodoroApp() {
     autoStart: false,
   });
   
-  const [lists, setLists] = useLocalStorage<TaskList[]>('pomodoro-lists', DEFAULT_LISTS);
-  const [activeListId, setActiveListId] = useLocalStorage<string>('pomodoro-active-list', lists[0]?.id || '');
+  const [lists, setLists] = useState<TaskList[]>([]);
+  const [activeListId, setActiveListId] = useLocalStorage<string>('pomodoro-active-list', '');
 
   const [mode, setMode] = useState<Mode>('pomodoro');
   const [time, setTime] = useState(settings.pomodoro * 60);
@@ -33,13 +34,40 @@ export function PomodoroApp() {
   const [pomodoros, setPomodoros] = useState(0);
   const [sessionTitle, setSessionTitle] = useState('Sessão');
 
-  const activeList = lists.find(l => l.id === activeListId) || lists[0];
+  const activeList = lists.find(l => l.id === activeListId);
+
+  const fetchLists = useCallback(async () => {
+    if (!user) return;
+    const { data, error } = await supabase.from('task_lists').select('*, tasks(*)');
+    if (error) {
+      showError('Erro ao carregar listas de tarefas.');
+    } else {
+      setLists(data as TaskList[]);
+      if (!activeListId && data.length > 0) {
+        setActiveListId(data[0].id);
+      }
+    }
+  }, [user, activeListId, setActiveListId]);
 
   useEffect(() => {
-    if (!lists.find(l => l.id === activeListId) && lists.length > 0) {
-      setActiveListId(lists[0].id);
-    }
-  }, [lists, activeListId, setActiveListId]);
+    fetchLists();
+  }, [fetchLists]);
+
+  useEffect(() => {
+    const channel = supabase
+      .channel('public:tasks')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'tasks' }, () => {
+        fetchLists();
+      })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'task_lists' }, () => {
+        fetchLists();
+      })
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [fetchLists]);
 
   const getDuration = useCallback((currentMode: Mode) => {
     switch (currentMode) {
@@ -92,33 +120,33 @@ export function PomodoroApp() {
     }
   };
 
-  const handleCreateList = (listName: string) => {
-    const newList: TaskList = { id: crypto.randomUUID(), name: listName, tasks: [] };
-    setLists([...lists, newList]);
-    setActiveListId(newList.id);
+  const handleCreateList = async (listName: string) => {
+    if (!user) return;
+    const { data, error } = await supabase.from('task_lists').insert({ name: listName, owner_id: user.id }).select().single();
+    if (error) {
+      showError('Erro ao criar lista.');
+    } else if (data) {
+      setLists([...lists, { ...data, tasks: [] }]);
+      setActiveListId(data.id);
+    }
   };
 
-  const updateActiveListTasks = (updatedTasks: TaskList['tasks']) => {
-    setLists(lists.map(l => l.id === activeListId ? { ...l, tasks: updatedTasks } : l));
+  const handleAddTask = async (taskText: string) => {
+    if (!activeListId) return;
+    await supabase.from('tasks').insert({ list_id: activeListId, text: taskText });
   };
 
-  const handleAddTask = (taskText: string) => {
-    const newTask = { id: crypto.randomUUID(), text: taskText, completed: false };
-    updateActiveListTasks([...activeList.tasks, newTask]);
+  const handleToggleTask = async (taskId: string, completed: boolean) => {
+    await supabase.from('tasks').update({ completed: !completed }).eq('id', taskId);
   };
 
-  const handleToggleTask = (taskId: string) => {
-    const updatedTasks = activeList.tasks.map(t => t.id === taskId ? { ...t, completed: !t.completed } : t);
-    updateActiveListTasks(updatedTasks);
+  const handleDeleteTask = async (taskId: string) => {
+    await supabase.from('tasks').delete().eq('id', taskId);
   };
 
-  const handleDeleteTask = (taskId: string) => {
-    const updatedTasks = activeList.tasks.filter(t => t.id !== taskId);
-    updateActiveListTasks(updatedTasks);
-  };
-
-  const handleRenameList = (newName: string) => {
-    setLists(lists.map(l => l.id === activeListId ? { ...l, name: newName } : l));
+  const handleRenameList = async (newName: string) => {
+    if (!activeListId) return;
+    await supabase.from('task_lists').update({ name: newName }).eq('id', activeListId);
   };
 
   return (
@@ -191,14 +219,21 @@ export function PomodoroApp() {
               onCreateList={handleCreateList}
             />
 
-            {activeList && (
+            {activeList ? (
               <TodoList 
                 list={activeList}
                 onAddTask={handleAddTask}
-                onToggleTask={handleToggleTask}
+                onToggleTask={(taskId) => {
+                    const task = activeList.tasks.find(t => t.id === taskId);
+                    if (task) handleToggleTask(taskId, task.completed);
+                }}
                 onDeleteTask={handleDeleteTask}
                 onRenameList={handleRenameList}
               />
+            ) : (
+                <p className="text-center text-muted-foreground text-sm pt-4">
+                    Crie uma lista para começar!
+                </p>
             )}
           </div>
         </CardContent>

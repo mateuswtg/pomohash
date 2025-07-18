@@ -6,6 +6,7 @@ import { EditableText } from '@/components/ui/EditableText';
 export interface TaskList {
   id: string;
   name: string;
+  owner_id: string;
   tasks: Task[];
 }
 
@@ -31,7 +32,7 @@ export function TodoList({ list, onAddTask, onToggleTask, onDeleteTask, onRename
             />
             <AddTaskForm onAddTask={onAddTask} />
             <div className="space-y-2 pt-2 max-h-40 overflow-y-auto">
-                {list.tasks.length > 0 ? (
+                {list.tasks && list.tasks.length > 0 ? (
                     list.tasks.map((task) => (
                         <TaskItem
                             key={task.id}

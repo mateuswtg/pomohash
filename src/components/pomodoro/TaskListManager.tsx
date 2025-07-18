@@ -18,8 +18,10 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Plus } from 'lucide-react';
+import { Plus, Share2 } from 'lucide-react';
 import { TaskList } from './TodoList';
+import { ShareListDialog } from './ShareListDialog';
+import { useAuth } from '@/context/AuthContext';
 
 interface TaskListManagerProps {
   lists: TaskList[];
@@ -29,14 +31,17 @@ interface TaskListManagerProps {
 }
 
 export function TaskListManager({ lists, activeListId, onSelectList, onCreateList }: TaskListManagerProps) {
+  const { user } = useAuth();
   const [newListName, setNewListName] = useState('');
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
+  
+  const activeList = lists.find(l => l.id === activeListId);
 
   const handleCreate = () => {
     if (newListName.trim()) {
       onCreateList(newListName.trim());
       setNewListName('');
-      setIsDialogOpen(false);
+      setIsCreateDialogOpen(false);
     }
   };
 
@@ -55,7 +60,15 @@ export function TaskListManager({ lists, activeListId, onSelectList, onCreateLis
         </SelectContent>
       </Select>
 
-      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+      {activeList && activeList.owner_id === user?.id && (
+        <ShareListDialog list={activeList}>
+          <Button variant="outline" size="icon">
+            <Share2 className="h-4 w-4" />
+          </Button>
+        </ShareListDialog>
+      )}
+
+      <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
         <DialogTrigger asChild>
           <Button variant="outline" size="icon">
             <Plus className="h-4 w-4" />
