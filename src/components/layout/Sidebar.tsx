@@ -46,39 +46,39 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
 
   return (
     <>
-      <aside className={cn("h-full flex flex-col bg-background/80 backdrop-blur-xl p-4", className)}>
-        <div className="flex-1 flex flex-col gap-4 overflow-y-hidden">
-          <div className="flex justify-between items-center px-2">
-            <h2 className="text-lg font-semibold">Minhas Listas</h2>
-            <Button variant="ghost" size="icon" onClick={() => setIsCreateOpen(true)}>
-              <Plus className="h-4 w-4" />
-            </Button>
-          </div>
-          <div className="flex-1 overflow-y-auto">
-            <nav className="grid items-start gap-1 pr-2">
-              {lists.map((list) => (
-                <div key={list.id} className="group grid grid-cols-[1fr_auto] items-center w-full rounded-lg">
-                  <Button
-                    variant={activeListId === list.id ? 'secondary' : 'ghost'}
-                    className="justify-start overflow-hidden text-left"
-                    onClick={() => onSelectList(list.id)}
-                  >
-                    <span className="truncate">{list.name}</span>
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-8 w-8 flex-shrink-0 opacity-0 group-hover:opacity-100"
-                    onClick={() => openDeleteModal(list)}
-                  >
-                    <Trash2 className="h-4 w-4 text-muted-foreground" />
-                  </Button>
-                </div>
-              ))}
-            </nav>
-          </div>
+      <aside className={cn("h-full flex flex-col bg-background/80 backdrop-blur-xl p-4 gap-4", className)}>
+        <div className="flex justify-between items-center px-2">
+          <h2 className="text-lg font-semibold">Minhas Listas</h2>
+          <Button variant="ghost" size="icon" onClick={() => setIsCreateOpen(true)}>
+            <Plus className="h-4 w-4" />
+          </Button>
         </div>
-        <div className="pt-4 border-t mt-4">
+        
+        <div className="flex-1 overflow-y-auto -mr-2 pr-2">
+          <nav className="grid items-start gap-1">
+            {lists.map((list) => (
+              <div key={list.id} className="group grid grid-cols-[1fr_auto] items-center w-full rounded-lg">
+                <Button
+                  variant={activeListId === list.id ? 'secondary' : 'ghost'}
+                  className="justify-start overflow-hidden text-left"
+                  onClick={() => onSelectList(list.id)}
+                >
+                  <span className="truncate">{list.name}</span>
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-8 w-8 flex-shrink-0 opacity-0 group-hover:opacity-100"
+                  onClick={() => openDeleteModal(list)}
+                >
+                  <Trash2 className="h-4 w-4 text-muted-foreground" />
+                </Button>
+              </div>
+            ))}
+          </nav>
+        </div>
+
+        <div className="pt-4 border-t">
           <Link to="/" className="text-xl font-bold text-foreground px-2">
             Pomodoro
           </Link>
