@@ -22,10 +22,12 @@ const ModernModal = ({ isOpen, onClose, children, className }: ModernModalProps)
       <DialogContent 
         className={cn(
           "max-w-md",
-          // Override default screen-centering to align modals with the main content area.
-          // This provides a better contextual experience for the user.
+          // We override the default vertical centering to align with the main content,
+          // but we must also re-state the horizontal centering and animations to ensure
+          // they are correctly applied.
           "top-[20vh] translate-y-0",
-          "data-[state=closed]:slide-out-to-top-[20vh] data-[state=open]:slide-in-from-top-[18vh]",
+          "data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[20vh]",
+          "data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[18vh]",
           className
         )}
       >
