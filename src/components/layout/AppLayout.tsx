@@ -12,10 +12,11 @@ interface AppLayoutProps {
   onSelectList: (listId: string) => void;
   onCreateList: (listName: string) => void;
   onDeleteList: (listId: string) => void;
+  isLoading: boolean;
   showInfo?: boolean;
 }
 
-export function AppLayout({ children, lists, activeListId, onSelectList, onCreateList, onDeleteList, showInfo }: AppLayoutProps) {
+export function AppLayout({ children, lists, activeListId, onSelectList, onCreateList, onDeleteList, isLoading, showInfo }: AppLayoutProps) {
   const isMobile = useIsMobile();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
@@ -29,6 +30,7 @@ export function AppLayout({ children, lists, activeListId, onSelectList, onCreat
       }}
       onCreateList={onCreateList}
       onDeleteList={onDeleteList}
+      isLoading={isLoading}
     />
   );
 

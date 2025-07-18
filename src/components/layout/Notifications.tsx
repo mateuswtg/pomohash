@@ -94,10 +94,11 @@ export function Notifications() {
       showSuccess(`Convite ${accept ? 'aceito' : 'recusado'}!`);
       setInvitations(invs => invs.filter(i => i.id !== invitation.id));
       if (accept) {
-        // Broadcast an event to tell other components to refetch lists
-        supabase.channel('app-db-changes').send({
+        // Broadcast an event to tell other components to refetch lists AND switch to it
+        supabase.channel('public-db-changes').send({
           type: 'broadcast',
-          event: 'refetch-lists',
+          event: 'list-joined',
+          payload: { listId: invitation.list_id },
         });
       }
     }

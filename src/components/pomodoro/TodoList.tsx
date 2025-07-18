@@ -1,6 +1,7 @@
 import { AddTaskForm } from './AddTaskForm';
 import { TaskItem, Task } from './TaskItem';
 import { Separator } from "@/components/ui/separator";
+import { AnimatePresence, motion } from 'framer-motion';
 
 export interface TaskList {
   id: string;
@@ -27,15 +28,24 @@ export function TodoList({ list, onAddTask, onToggleTask, onDeleteTask, onUpdate
             <AddTaskForm onAddTask={onAddTask} />
             <div className="space-y-2 pt-2">
                 {list.tasks && list.tasks.length > 0 ? (
-                    list.tasks.map((task) => (
-                        <TaskItem
+                  <AnimatePresence>
+                    {list.tasks.map((task) => (
+                        <motion.div
                             key={task.id}
-                            task={task}
-                            onToggleComplete={() => onToggleTask(task.id)}
-                            onDeleteTask={() => onDeleteTask(task.id)}
-                            onUpdateTask={onUpdateTask}
-                        />
-                    ))
+                            layout
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, x: -20, transition: { duration: 0.2 } }}
+                        >
+                            <TaskItem
+                                task={task}
+                                onToggleComplete={() => onToggleTask(task.id)}
+                                onDeleteTask={() => onDeleteTask(task.id)}
+                                onUpdateTask={onUpdateTask}
+                            />
+                        </motion.div>
+                    ))}
+                  </AnimatePresence>
                 ) : (
                     <p className="text-center text-muted-foreground text-sm pt-4">
                         Adicione uma tarefa para começar!

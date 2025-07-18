@@ -10,6 +10,7 @@ export function useTaskLists() {
   const { user } = useAuth();
   const [lists, setLists] = useLocalStorage<TaskList[]>('pomodoro-lists', []);
   const [activeListId, setActiveListId] = useLocalStorage<string | null>('pomodoro-active-list', null);
+  const [loading, setLoading] = useState(true);
 
   const activeList = lists.find(l => l.id === activeListId) || null;
 
@@ -31,7 +32,11 @@ export function useTaskLists() {
   };
 
   const fetchLists = useCallback(async () => {
-    if (!user) return;
+    if (!user) {
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
     const { data, error } = await supabase.rpc('get_my_lists_and_tasks');
     
     if (error) {
@@ -40,12 +45,12 @@ export function useTaskLists() {
     } else {
       const listsData = (data as unknown as TaskList[]) || [];
       if (listsData.length === 0) {
-        // If a logged-in user has no lists, create one for them.
         await handleCreateList('Minha Primeira Lista', true);
       } else {
         setLists(listsData);
       }
     }
+    setLoading(false);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user, setLists]);
 
@@ -77,12 +82,18 @@ export function useTaskLists() {
       .on('postgres_changes', { event: '*', schema: 'public', table: 'tasks' }, () => fetchLists())
       .on('postgres_changes', { event: '*', schema: 'public', table: 'list_members' }, () => fetchLists())
       .on('broadcast', { event: 'refetch-lists' }, () => fetchLists())
+      .on('broadcast', { event: 'list-joined' }, (message) => {
+        fetchLists();
+        if (message.payload?.listId) {
+          setActiveListId(message.payload.listId);
+        }
+      })
       .subscribe();
 
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [user, fetchLists]);
+  }, [user, fetchLists, setActiveListId]);
 
   const handleDeleteList = async (listId: string) => {
     if (user) {
@@ -176,6 +187,7 @@ export function useTaskLists() {
     lists,
     activeList,
     activeListId,
+    loading,
     setActiveListId,
     fetchLists,
     handleCreateList,

@@ -10,6 +10,7 @@ const PomodoroPageContent = () => {
     lists,
     activeList,
     activeListId,
+    loading,
     setActiveListId,
     fetchLists,
     handleCreateList,
@@ -35,6 +36,7 @@ const PomodoroPageContent = () => {
         onSelectList={setActiveListId}
         onCreateList={handleCreateList}
         onDeleteList={handleDeleteList}
+        isLoading={loading}
         showInfo
       >
         <PomodoroApp 
