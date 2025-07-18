@@ -59,15 +59,15 @@ export function PomodoroApp() {
         const { data: newListData, error: createError } = await supabase
           .from('task_lists')
           .insert({ name: 'Minha Primeira Lista', owner_id: user.id })
-          .select('*, tasks(*)')
+          .select()
           .single();
         
         if (createError) {
           showError(`Erro ao criar lista padrão: ${createError.message}`);
           setLists([]);
         } else if (newListData) {
-          setLists([newListData as TaskList]);
-          setActiveListId(newListData.id);
+          // After creating, fetch all lists again to get the full structure with tasks
+          fetchLists();
         }
       }
     }
