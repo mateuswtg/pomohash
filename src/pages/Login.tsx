@@ -1,75 +1,73 @@
-import { Auth } from '@supabase/auth-ui-react';
-import { ThemeSupa } from '@supabase/auth-ui-shared';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
 import { supabase } from '@/integrations/supabase/client';
-import { useNavigate } from 'react-router-dom';
-import { useAuth } from '@/context/AuthContext';
-import { useEffect } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Link, useNavigate } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { showError, showSuccess } from '@/utils/toast';
+import { useState } from 'react';
+
+const loginSchema = z.object({
+  email: z.string().email('E-mail inválido.'),
+  password: z.string().min(1, 'Senha é obrigatória.'),
+});
+
+type LoginFormValues = z.infer<typeof loginSchema>;
 
 const Login = () => {
-  const { session } = useAuth();
   const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
+  const { register, handleSubmit, formState: { errors } } = useForm<LoginFormValues>({
+    resolver: zodResolver(loginSchema),
+  });
 
-  useEffect(() => {
-    if (session) {
+  const onSubmit = async (values: LoginFormValues) => {
+    setLoading(true);
+    const { error } = await supabase.auth.signInWithPassword({
+      email: values.email,
+      password: values.password,
+    });
+    setLoading(false);
+
+    if (error) {
+      showError(error.message);
+    } else {
+      showSuccess('Login realizado com sucesso!');
       navigate('/');
     }
-  }, [session, navigate]);
+  };
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 bg-background">
       <Card className="w-full max-w-md bg-muted/50 border-border/50 backdrop-blur-sm">
         <CardHeader>
           <CardTitle className="text-center text-2xl font-bold text-foreground">Acesse sua Conta</CardTitle>
+          <CardDescription className="text-center">
+            Não tem uma conta?{' '}
+            <Link to="/signup" className="text-primary hover:underline">
+              Cadastre-se
+            </Link>
+          </CardDescription>
         </CardHeader>
         <CardContent>
-          <Auth
-            supabaseClient={supabase}
-            appearance={{
-              theme: ThemeSupa,
-              variables: {
-                default: {
-                  colors: {
-                    brand: 'hsl(325, 100%, 45%)',
-                    brandAccent: 'hsl(325, 100%, 55%)',
-                    defaultButtonBackground: 'hsl(240, 3.7%, 15.9%)',
-                    defaultButtonBackgroundHover: 'hsl(240, 3.7%, 20%)',
-                    inputBackground: 'hsl(240, 3.7%, 10%)',
-                    inputBorder: 'hsl(240, 3.7%, 25%)',
-                  },
-                  radii: {
-                    inputBorderRadius: '8px',
-                    buttonBorderRadius: '8px',
-                  }
-                },
-              },
-            }}
-            providers={['google']}
-            theme="dark"
-            localization={{
-                variables: {
-                    sign_in: {
-                        email_label: 'Endereço de e-mail',
-                        password_label: 'Sua senha',
-                        button_label: 'Entrar',
-                        social_provider_text: 'Entrar com {{provider}}',
-                        link_text: 'Já tem uma conta? Entre'
-                    },
-                    sign_up: {
-                        email_label: 'Endereço de e-mail',
-                        password_label: 'Crie uma senha',
-                        button_label: 'Registrar',
-                        social_provider_text: 'Registrar com {{provider}}',
-                        link_text: 'Não tem uma conta? Registre-se'
-                    },
-                    forgotten_password: {
-                        email_label: 'Endereço de e-mail',
-                        button_label: 'Enviar instruções',
-                        link_text: 'Esqueceu sua senha?'
-                    }
-                }
-            }}
-          />
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="email">E-mail</Label>
+              <Input id="email" type="email" placeholder="seu@email.com" {...register('email')} />
+              {errors.email && <p className="text-sm text-red-500">{errors.email.message}</p>}
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="password">Senha</Label>
+              <Input id="password" type="password" {...register('password')} />
+              {errors.password && <p className="text-sm text-red-500">{errors.password.message}</p>}
+            </div>
+            <Button type="submit" className="w-full" disabled={loading}>
+              {loading ? 'Entrando...' : 'Entrar'}
+            </Button>
+          </form>
         </CardContent>
       </Card>
     </div>
