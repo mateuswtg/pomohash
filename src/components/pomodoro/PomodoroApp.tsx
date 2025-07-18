@@ -1,10 +1,11 @@
 import { useState, useEffect, useCallback } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TodoList } from './TodoList';
 import { SettingsDialog, PomodoroSettings } from './SettingsDialog';
 import { Settings } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 type Mode = 'pomodoro' | 'shortBreak' | 'longBreak';
 
@@ -23,14 +24,10 @@ export function PomodoroApp() {
 
   const getDuration = useCallback((currentMode: Mode) => {
     switch (currentMode) {
-      case 'pomodoro':
-        return settings.pomodoro * 60;
-      case 'shortBreak':
-        return settings.shortBreak * 60;
-      case 'longBreak':
-        return settings.longBreak * 60;
-      default:
-        return settings.pomodoro * 60;
+      case 'pomodoro': return settings.pomodoro * 60;
+      case 'shortBreak': return settings.shortBreak * 60;
+      case 'longBreak': return settings.longBreak * 60;
+      default: return settings.pomodoro * 60;
     }
   }, [settings]);
 
@@ -42,11 +39,8 @@ export function PomodoroApp() {
 
   useEffect(() => {
     let interval: NodeJS.Timeout | null = null;
-
     if (isActive && time > 0) {
-      interval = setInterval(() => {
-        setTime((prevTime) => prevTime - 1);
-      }, 1000);
+      interval = setInterval(() => setTime((prevTime) => prevTime - 1), 1000);
     } else if (time === 0 && isActive) {
       if (mode === 'pomodoro') {
         const newPomodoroCount = pomodoros + 1;
@@ -57,12 +51,7 @@ export function PomodoroApp() {
         switchMode('pomodoro', settings.autoStart);
       }
     }
-
-    return () => {
-      if (interval) {
-        clearInterval(interval);
-      }
-    };
+    return () => { if (interval) clearInterval(interval); };
   }, [isActive, time, mode, pomodoros, settings.autoStart, switchMode]);
 
   const formatTime = (seconds: number) => {
@@ -75,80 +64,78 @@ export function PomodoroApp() {
     document.title = `${formatTime(time)} - ${mode === 'pomodoro' ? 'Foco' : 'Pausa'}`;
   }, [time, mode]);
 
-  const toggleTimer = () => {
-    setIsActive(!isActive);
-  };
+  const toggleTimer = () => setIsActive(!isActive);
 
   const handleSaveSettings = (newSettings: PomodoroSettings) => {
     setSettings(newSettings);
     if (!isActive) {
-      if (mode === 'pomodoro') {
-        setTime(newSettings.pomodoro * 60);
-      } else if (mode === 'shortBreak') {
-        setTime(newSettings.shortBreak * 60);
-      } else if (mode === 'longBreak') {
-        setTime(newSettings.longBreak * 60);
-      }
+      setTime(getDuration(mode));
     }
   };
 
-  const modeClasses = {
-    pomodoro: {
-      background: 'bg-red-500/10',
-      button: 'bg-red-500 hover:bg-red-600 text-white',
-    },
-    shortBreak: {
-      background: 'bg-sky-500/10',
-      button: 'bg-sky-500 hover:bg-sky-600 text-white',
-    },
-    longBreak: {
-      background: 'bg-emerald-500/10',
-      button: 'bg-emerald-500 hover:bg-emerald-600 text-white',
-    },
+  const modeStyles = {
+    pomodoro: 'shadow-[0_0_30px_hsl(var(--primary))]',
+    shortBreak: 'shadow-[0_0_30px_hsl(var(--secondary))]',
+    longBreak: 'shadow-[0_0_30px_hsl(var(--accent))]',
   };
 
   return (
-    <div className={`min-h-screen w-full flex flex-col items-center justify-center transition-colors duration-500 ${modeClasses[mode].background}`}>
-      <div className="w-full max-w-md mx-auto p-4">
-        <Card className="border-none shadow-2xl bg-card/80 backdrop-blur-sm">
-          <CardHeader className="flex flex-row items-center p-6">
-            <div className="flex-1"></div>
-            <CardTitle className="text-3xl font-bold text-primary">Pomodoro</CardTitle>
-            <div className="flex-1 flex justify-end">
-              <SettingsDialog settings={settings} onSave={handleSaveSettings}>
-                  <Button variant="ghost" size="icon">
-                      <Settings className="h-5 w-5" />
-                  </Button>
-              </SettingsDialog>
+    <div className="w-full max-w-md mx-auto p-4 z-0">
+      <Card className="bg-background/50 border-border/50 backdrop-blur-lg shadow-2xl">
+        <CardContent className="flex flex-col items-center gap-6 p-6">
+          <div className="w-full flex justify-end">
+            <SettingsDialog settings={settings} onSave={handleSaveSettings}>
+              <Button variant="ghost" size="icon">
+                <Settings className="h-5 w-5 text-muted-foreground hover:text-foreground transition-colors" />
+              </Button>
+            </SettingsDialog>
+          </div>
+          
+          <Tabs value={mode} onValueChange={(value) => switchMode(value as Mode)} className="w-full">
+            <TabsList className="grid w-full grid-cols-3">
+              <TabsTrigger value="pomodoro">Pomodoro</TabsTrigger>
+              <TabsTrigger value="shortBreak">Pausa Curta</TabsTrigger>
+              <TabsTrigger value="longBreak">Pausa Longa</TabsTrigger>
+            </TabsList>
+          </Tabs>
+          
+          <div className="relative w-64 h-64 md:w-72 md:h-72 flex items-center justify-center">
+            <motion.div 
+              key={mode}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 0.1, scale: 1 }}
+              className={`absolute w-full h-full rounded-full bg-primary ${mode === 'shortBreak' ? 'bg-secondary' : ''} ${mode === 'longBreak' ? 'bg-accent' : ''}`}
+            />
+            <div className="absolute w-full h-full flex items-center justify-center">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={time}
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 10 }}
+                  transition={{ duration: 0.3 }}
+                  className="text-7xl md:text-8xl font-bold tracking-tighter text-foreground"
+                >
+                  {formatTime(time)}
+                </motion.div>
+              </AnimatePresence>
             </div>
-          </CardHeader>
-          <CardContent className="flex flex-col items-center gap-8 pt-2">
-            <Tabs value={mode} onValueChange={(value) => switchMode(value as Mode)} className="w-full">
-              <TabsList className="grid w-full grid-cols-3">
-                <TabsTrigger value="pomodoro">Pomodoro</TabsTrigger>
-                <TabsTrigger value="shortBreak">Pausa Curta</TabsTrigger>
-                <TabsTrigger value="longBreak">Pausa Longa</TabsTrigger>
-              </TabsList>
-            </Tabs>
-            
-            <div className="text-8xl md:text-9xl font-bold tracking-tighter text-primary">
-              {formatTime(time)}
-            </div>
+          </div>
 
+          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="w-full">
             <Button 
               onClick={toggleTimer} 
-              className={`w-full text-3xl font-bold py-8 rounded-lg shadow-lg transform hover:scale-105 transition-transform ${modeClasses[mode].button}`}
+              className={`w-full text-2xl font-bold py-8 rounded-lg transition-all duration-300 ${isActive ? 'bg-muted text-muted-foreground hover:bg-muted/80' : 'bg-primary text-primary-foreground hover:bg-primary/90'}`}
             >
               {isActive ? 'PAUSAR' : 'INICIAR'}
             </Button>
+          </motion.div>
 
-            <div className="text-center">
-                <p className="text-lg text-muted-foreground">#{pomodoros + 1}</p>
-            </div>
-            <TodoList />
-          </CardContent>
-        </Card>
-      </div>
+          <p className="text-lg text-muted-foreground">Sessão #{pomodoros + 1}</p>
+          
+          <TodoList />
+        </CardContent>
+      </Card>
     </div>
   );
 }

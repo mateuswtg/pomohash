@@ -29,11 +29,11 @@ export function TodoList() {
 
   return (
     <div className="w-full">
-        <Separator className="my-6" />
+        <Separator className="my-4" />
         <div className="space-y-4">
-            <h3 className="text-xl font-semibold text-center text-primary">Tarefas</h3>
+            <h3 className="text-lg font-semibold text-center text-foreground">Minhas Tarefas</h3>
             <AddTaskForm onAddTask={handleAddTask} />
-            <div className="space-y-2 pt-2">
+            <div className="space-y-2 pt-2 max-h-40 overflow-y-auto">
                 {tasks.length > 0 ? (
                     tasks.map((task) => (
                         <TaskItem
@@ -45,7 +45,7 @@ export function TodoList() {
                     ))
                 ) : (
                     <p className="text-center text-muted-foreground text-sm pt-4">
-                        Você ainda não tem tarefas. Adicione uma para começar!
+                        Adicione uma tarefa para começar!
                     </p>
                 )}
             </div>
