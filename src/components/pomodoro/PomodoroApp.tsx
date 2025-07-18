@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { TodoList } from './TodoList';
 
 const POMODORO_DURATION = 25 * 60;
 const SHORT_BREAK_DURATION = 5 * 60;
@@ -122,6 +123,7 @@ export function PomodoroApp() {
             <div className="text-center">
                 <p className="text-lg text-muted-foreground">#{pomodoros + 1}</p>
             </div>
+            <TodoList />
           </CardContent>
         </Card>
       </div>
