@@ -5,14 +5,23 @@ import { Trash2, Calendar } from 'lucide-react';
 import { cn } from "@/lib/utils";
 import { TaskDetailsDialog } from './TaskDetailsDialog';
 import { format, isPast, isToday } from 'date-fns';
+import { Badge } from '@/components/ui/badge';
+
+export interface Tag {
+  id: string;
+  name: string;
+  color: string;
+}
 
 export interface Task {
   id: string;
+  list_id: string;
   text: string;
   completed: boolean;
   notes?: string | null;
   start_date?: string | null;
   end_date?: string | null;
+  tags?: Tag[];
 }
 
 interface TaskItemProps {
@@ -20,9 +29,10 @@ interface TaskItemProps {
   onToggleComplete: (id: string) => void;
   onDeleteTask: (id: string) => void;
   onUpdateTask: (taskId: string, updates: Partial<Task>) => void;
+  onTagsUpdate?: () => void;
 }
 
-export function TaskItem({ task, onToggleComplete, onDeleteTask, onUpdateTask }: TaskItemProps) {
+export function TaskItem({ task, onToggleComplete, onDeleteTask, onUpdateTask, onTagsUpdate }: TaskItemProps) {
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
 
   const DateRange = () => {
@@ -63,8 +73,9 @@ export function TaskItem({ task, onToggleComplete, onDeleteTask, onUpdateTask }:
         isOpen={isDetailsOpen}
         onOpenChange={setIsDetailsOpen}
         onSave={onUpdateTask}
+        onTagsUpdate={onTagsUpdate}
       >
-        <div className="flex-1 cursor-pointer">
+        <div className="flex-1 cursor-pointer space-y-1">
           <label
             htmlFor={`task-${task.id}`}
             className={cn(
@@ -74,7 +85,18 @@ export function TaskItem({ task, onToggleComplete, onDeleteTask, onUpdateTask }:
           >
             {task.text}
           </label>
-          <DateRange />
+          <div className="flex items-center gap-2">
+            <DateRange />
+            {task.tags && task.tags.length > 0 && (
+              <div className="flex items-center gap-1">
+                {task.tags.map(tag => (
+                  <Badge key={tag.id} style={{ backgroundColor: tag.color, color: '#fff' }} className="px-1.5 py-0 text-xs">
+                    {tag.name}
+                  </Badge>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </TaskDetailsDialog>
       <Button variant="ghost" size="icon" onClick={() => onDeleteTask(task.id)} className="opacity-0 group-hover:opacity-100 transition-opacity">

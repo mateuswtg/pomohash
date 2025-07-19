@@ -19,9 +19,10 @@ interface TodoListProps {
   onToggleTask: (taskId: string) => void;
   onDeleteTask: (taskId: string) => void;
   onUpdateTask: (taskId: string, updates: Partial<Task>) => void;
+  onTagsUpdate?: () => void;
 }
 
-export function TodoList({ list, onAddTask, onToggleTask, onDeleteTask, onUpdateTask }: TodoListProps) {
+export function TodoList({ list, onAddTask, onToggleTask, onDeleteTask, onUpdateTask, onTagsUpdate }: TodoListProps) {
   return (
     <div className="w-full">
         <Separator className="my-4" />
@@ -43,6 +44,7 @@ export function TodoList({ list, onAddTask, onToggleTask, onDeleteTask, onUpdate
                                 onToggleComplete={() => onToggleTask(task.id)}
                                 onDeleteTask={() => onDeleteTask(task.id)}
                                 onUpdateTask={onUpdateTask}
+                                onTagsUpdate={onTagsUpdate}
                             />
                         </motion.div>
                     ))}

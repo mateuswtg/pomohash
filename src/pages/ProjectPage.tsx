@@ -66,7 +66,8 @@ const ProjectPageContent = () => {
                   onAddTask={handleAddTask} 
                   onToggleTask={handleToggleTask} 
                   onDeleteTask={handleDeleteTask} 
-                  onUpdateTask={handleUpdateTask} 
+                  onUpdateTask={handleUpdateTask}
+                  onTagsUpdate={fetchLists}
                 />
               </TabsContent>
             </Tabs>

@@ -12,16 +12,19 @@ import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { Task } from './TaskItem';
 import { useTranslation } from 'react-i18next';
+import { TagManager } from './TagManager';
+import { Separator } from '../ui/separator';
 
 interface TaskDetailsDialogProps {
   task: Task;
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
   onSave: (taskId: string, updates: Partial<Task>) => void;
+  onTagsUpdate?: () => void;
   children: React.ReactNode;
 }
 
-export function TaskDetailsDialog({ task, isOpen, onOpenChange, onSave, children }: TaskDetailsDialogProps) {
+export function TaskDetailsDialog({ task, isOpen, onOpenChange, onSave, onTagsUpdate, children }: TaskDetailsDialogProps) {
   const { t } = useTranslation();
 
   const taskDetailsSchema = z.object({
@@ -58,7 +61,7 @@ export function TaskDetailsDialog({ task, isOpen, onOpenChange, onSave, children
   return (
     <Popover open={isOpen} onOpenChange={onOpenChange}>
       <PopoverTrigger asChild>{children}</PopoverTrigger>
-      <PopoverContent className="w-80">
+      <PopoverContent className="w-96">
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="grid gap-4">
             <div className="space-y-2">
@@ -105,6 +108,20 @@ export function TaskDetailsDialog({ task, isOpen, onOpenChange, onSave, children
             </div>
           </div>
         </form>
+        {onTagsUpdate && (
+          <>
+            <Separator className="my-4" />
+            <div className="space-y-2">
+                <Label>Etiquetas</Label>
+                <TagManager 
+                    taskId={task.id}
+                    listId={task.list_id}
+                    assignedTags={task.tags || []}
+                    onTagsUpdate={onTagsUpdate}
+                />
+            </div>
+          </>
+        )}
       </PopoverContent>
     </Popover>
   );
