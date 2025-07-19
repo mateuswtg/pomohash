@@ -11,7 +11,8 @@ export interface Task {
   text: string;
   completed: boolean;
   notes?: string | null;
-  due_date?: string | null;
+  start_date?: string | null;
+  end_date?: string | null;
 }
 
 interface TaskItemProps {
@@ -24,16 +25,28 @@ interface TaskItemProps {
 export function TaskItem({ task, onToggleComplete, onDeleteTask, onUpdateTask }: TaskItemProps) {
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
 
-  const DueDate = () => {
-    if (!task.due_date) return null;
-    const date = new Date(task.due_date + 'T00:00:00'); // Adjust for timezone
-    const isOverdue = isPast(date) && !isToday(date);
+  const DateRange = () => {
+    if (!task.start_date && !task.end_date) return null;
+    
+    const formatDate = (dateString: string) => format(new Date(dateString + 'T00:00:00'), "dd/MM");
+    
+    let dateText = '';
+    if (task.start_date && task.end_date) {
+      dateText = `${formatDate(task.start_date)} - ${formatDate(task.end_date)}`;
+    } else if (task.end_date) {
+      dateText = `Até ${formatDate(task.end_date)}`;
+    } else if (task.start_date) {
+      dateText = `A partir de ${formatDate(task.start_date)}`;
+    }
+
+    const isOverdue = task.end_date ? isPast(new Date(task.end_date)) && !isToday(new Date(task.end_date)) : false;
+
     return (
       <div className={cn("flex items-center gap-1 text-xs", 
         isOverdue ? "text-red-500" : "text-muted-foreground"
       )}>
         <Calendar className="h-3 w-3" />
-        <span>{format(date, "dd/MM/yy")}</span>
+        <span>{dateText}</span>
       </div>
     );
   };
@@ -61,7 +74,7 @@ export function TaskItem({ task, onToggleComplete, onDeleteTask, onUpdateTask }:
           >
             {task.text}
           </label>
-          <DueDate />
+          <DateRange />
         </div>
       </TaskDetailsDialog>
       <Button variant="ghost" size="icon" onClick={() => onDeleteTask(task.id)} className="opacity-0 group-hover:opacity-100 transition-opacity">

@@ -10,12 +10,13 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useTranslation } from 'react-i18next';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 interface SidebarProps {
   lists: TaskList[];
   activeListId: string | null;
   onSelectList: (listId: string) => void;
-  onCreateList: (listName: string) => void;
+  onCreateList: (listName: string, listType: 'standard' | 'project') => void;
   onDeleteList: (listId: string) => void;
   isLoading: boolean;
   className?: string;
@@ -25,11 +26,13 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
   const { t } = useTranslation();
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [newListName, setNewListName] = useState('');
+  const [listType, setListType] = useState<'standard' | 'project'>('standard');
 
   const handleCreate = () => {
     if (newListName.trim()) {
-      onCreateList(newListName.trim());
+      onCreateList(newListName.trim(), listType);
       setNewListName('');
+      setListType('standard');
       setIsCreateOpen(false);
     }
   };
@@ -61,6 +64,13 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
                     onKeyDown={(e) => e.key === 'Enter' && handleCreate()}
                     placeholder={t('sidebar.createListPopover.placeholder')}
                   />
+                </div>
+                <div className="grid gap-2">
+                  <Label>Tipo de Lista</Label>
+                  <RadioGroup defaultValue="standard" value={listType} onValueChange={(value) => setListType(value as 'standard' | 'project')} className="flex gap-4">
+                    <div><RadioGroupItem value="standard" id="standard" className="peer sr-only" /><Label htmlFor="standard" className="cursor-pointer rounded-md border-2 border-muted bg-popover p-2 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">Lista Padrão</Label></div>
+                    <div><RadioGroupItem value="project" id="project" className="peer sr-only" /><Label htmlFor="project" className="cursor-pointer rounded-md border-2 border-muted bg-popover p-2 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">Projeto</Label></div>
+                  </RadioGroup>
                 </div>
                 <div className="flex justify-end gap-2">
                   <Button variant="ghost" onClick={() => setIsCreateOpen(false)}>{t('sidebar.createListPopover.cancel')}</Button>

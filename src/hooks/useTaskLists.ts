@@ -14,20 +14,18 @@ export function useTaskLists() {
 
   const activeList = lists.find(l => l.id === activeListId) || null;
 
-  const handleCreateList = async (listName: string, setActive = false) => {
+  const handleCreateList = async (listName: string, listType: 'standard' | 'project' = 'standard') => {
     if (user) {
-      const { data, error } = await supabase.from('task_lists').insert({ name: listName, owner_id: user.id }).select().single();
+      const { data, error } = await supabase.from('task_lists').insert({ name: listName, owner_id: user.id, list_type: listType }).select().single();
       if (error) {
         showError(error.message);
-      } else if (data && setActive) {
+      } else if (data) {
         setActiveListId(data.id);
       }
     } else {
-      const newList: TaskList = { id: crypto.randomUUID(), name: listName, owner_id: 'local', tasks: [] };
+      const newList: TaskList = { id: crypto.randomUUID(), name: listName, owner_id: 'local', tasks: [], list_type: listType };
       setLists([...lists, newList]);
-      if (setActive) {
-        setActiveListId(newList.id);
-      }
+      setActiveListId(newList.id);
     }
   };
 
@@ -45,7 +43,7 @@ export function useTaskLists() {
     } else {
       const listsData = (data as unknown as TaskList[]) || [];
       if (listsData.length === 0) {
-        await handleCreateList('Minha Primeira Lista', true);
+        await handleCreateList('Minha Primeira Lista', 'standard');
       } else {
         setLists(listsData);
       }
@@ -60,7 +58,7 @@ export function useTaskLists() {
     } else {
       if (lists.length === 0 || !activeListId) {
         const localListId = crypto.randomUUID();
-        const defaultLocalList: TaskList = { id: localListId, name: 'Minha Lista de Tarefas', owner_id: 'local', tasks: [] };
+        const defaultLocalList: TaskList = { id: localListId, name: 'Minha Lista de Tarefas', owner_id: 'local', tasks: [], list_type: 'standard' };
         setLists([defaultLocalList]);
         setActiveListId(localListId);
       }

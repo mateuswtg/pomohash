@@ -10,6 +10,7 @@ export interface TaskList {
   tasks: Task[];
   shared_timer_enabled?: boolean;
   members_can_control_timer?: boolean;
+  list_type: 'standard' | 'project';
 }
 
 interface TodoListProps {

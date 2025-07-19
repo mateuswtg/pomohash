@@ -27,7 +27,8 @@ export function TaskDetailsDialog({ task, isOpen, onOpenChange, onSave, children
   const taskDetailsSchema = z.object({
     text: z.string().min(1, t('taskDetailsDialog.emptyTaskError')),
     notes: z.string().optional(),
-    due_date: z.date().optional().nullable(),
+    start_date: z.date().optional().nullable(),
+    end_date: z.date().optional().nullable(),
   });
   
   type TaskDetailsFormValues = z.infer<typeof taskDetailsSchema>;
@@ -37,16 +38,19 @@ export function TaskDetailsDialog({ task, isOpen, onOpenChange, onSave, children
     defaultValues: {
       text: task.text,
       notes: task.notes || '',
-      due_date: task.due_date ? new Date(task.due_date) : null,
+      start_date: task.start_date ? new Date(task.start_date) : null,
+      end_date: task.end_date ? new Date(task.end_date) : null,
     },
   });
 
-  const dueDate = watch('due_date');
+  const startDate = watch('start_date');
+  const endDate = watch('end_date');
 
   const onSubmit = (values: TaskDetailsFormValues) => {
     onSave(task.id, {
       ...values,
-      due_date: values.due_date ? format(values.due_date, 'yyyy-MM-dd') : null,
+      start_date: values.start_date ? format(values.start_date, 'yyyy-MM-dd') : null,
+      end_date: values.end_date ? format(values.end_date, 'yyyy-MM-dd') : null,
     });
     onOpenChange(false);
   };
@@ -69,19 +73,31 @@ export function TaskDetailsDialog({ task, isOpen, onOpenChange, onSave, children
               <Label htmlFor="notes">{t('taskDetailsDialog.notesLabel')}</Label>
               <Textarea id="notes" {...register('notes')} placeholder={t('taskDetailsDialog.notesPlaceholder')} />
             </div>
-            <div className="grid gap-2">
-              <Label>{t('taskDetailsDialog.dueDateLabel')}</Label>
-              <Popover>
-                <PopoverTrigger asChild>
-                  <Button variant={"outline"} className={cn("w-full justify-start text-left font-normal", !dueDate && "text-muted-foreground")}>
-                    <CalendarIcon className="mr-2 h-4 w-4" />
-                    {dueDate ? format(dueDate, "PPP") : <span>{t('taskDetailsDialog.dueDatePlaceholder')}</span>}
-                  </Button>
-                </PopoverTrigger>
-                <PopoverContent className="w-auto p-0">
-                  <Calendar mode="single" selected={dueDate || undefined} onSelect={(date) => setValue('due_date', date)} initialFocus />
-                </PopoverContent>
-              </Popover>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="grid gap-2">
+                <Label>Início</Label>
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <Button variant={"outline"} className={cn("w-full justify-start text-left font-normal", !startDate && "text-muted-foreground")}>
+                      <CalendarIcon className="mr-2 h-4 w-4" />
+                      {startDate ? format(startDate, "dd/MM/yy") : <span>Escolha</span>}
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-auto p-0"><Calendar mode="single" selected={startDate || undefined} onSelect={(date) => setValue('start_date', date)} initialFocus /></PopoverContent>
+                </Popover>
+              </div>
+              <div className="grid gap-2">
+                <Label>Fim</Label>
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <Button variant={"outline"} className={cn("w-full justify-start text-left font-normal", !endDate && "text-muted-foreground")}>
+                      <CalendarIcon className="mr-2 h-4 w-4" />
+                      {endDate ? format(endDate, "dd/MM/yy") : <span>Escolha</span>}
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-auto p-0"><Calendar mode="single" selected={endDate || undefined} onSelect={(date) => setValue('end_date', date)} initialFocus /></PopoverContent>
+                </Popover>
+              </div>
             </div>
             <div className="flex justify-end gap-2">
               <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>{t('taskDetailsDialog.cancelButton')}</Button>

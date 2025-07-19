@@ -4,6 +4,7 @@ import { AppLayout } from '@/components/layout/AppLayout';
 import { useTaskLists } from '@/hooks/useTaskLists';
 import { SettingsProvider, useSettings } from '@/context/SettingsContext';
 import { PomodoroSettings } from '@/components/pomodoro/SettingsDialog';
+import ProjectPage from './ProjectPage';
 
 const PomodoroPageContent = () => {
   const {
@@ -12,7 +13,6 @@ const PomodoroPageContent = () => {
     activeListId,
     loading,
     setActiveListId,
-    fetchLists,
     handleCreateList,
     handleDeleteList,
     handleAddTask,
@@ -20,6 +20,7 @@ const PomodoroPageContent = () => {
     handleDeleteTask,
     handleUpdateTask,
     handleRenameList,
+    fetchLists,
   } = useTaskLists();
 
   const { settings, setSettings } = useSettings();
@@ -27,6 +28,10 @@ const PomodoroPageContent = () => {
   const handleSaveSettings = (newSettings: PomodoroSettings) => {
     setSettings(newSettings);
   };
+
+  if (activeList?.list_type === 'project') {
+    return <ProjectPage />;
+  }
 
   return (
     <GridBackground>
