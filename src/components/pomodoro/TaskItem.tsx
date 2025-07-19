@@ -18,6 +18,7 @@ export interface Task {
   list_id: string;
   text: string;
   completed: boolean;
+  status: 'todo' | 'inprogress' | 'done';
   notes?: string | null;
   start_date?: string | null;
   end_date?: string | null;

@@ -1,11 +1,11 @@
 import { AppLayout } from '@/components/layout/AppLayout';
 import { useTaskLists } from '@/hooks/useTaskLists';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { TodoList } from '@/components/pomodoro/TodoList';
 import { ActiveListHeader } from '@/components/pomodoro/ActiveListHeader';
 import { SettingsProvider, useSettings } from '@/context/SettingsContext';
-import { PomodoroSettings } from '@/components/pomodoro/SettingsDialog';
+import { KanbanView } from '@/components/project/KanbanView';
 
 const ProjectPageContent = () => {
   const {
@@ -57,8 +57,8 @@ const ProjectPageContent = () => {
             <Tabs defaultValue="list" className="w-full">
               <TabsList>
                 <TabsTrigger value="list">Tarefas</TabsTrigger>
+                <TabsTrigger value="kanban">Kanban</TabsTrigger>
                 <TabsTrigger value="gantt" disabled>Gantt (em breve)</TabsTrigger>
-                <TabsTrigger value="kanban" disabled>Kanban (em breve)</TabsTrigger>
               </TabsList>
               <TabsContent value="list">
                 <TodoList 
@@ -69,6 +69,9 @@ const ProjectPageContent = () => {
                   onUpdateTask={handleUpdateTask}
                   onTagsUpdate={fetchLists}
                 />
+              </TabsContent>
+              <TabsContent value="kanban" className="pt-4">
+                <KanbanView list={activeList} onUpdateTask={handleUpdateTask} />
               </TabsContent>
             </Tabs>
           </CardContent>
