@@ -1,0 +1,231 @@
+{
+  "login": {
+    "title": "अपने खाते तक पहुँचें",
+    "description": "खाता नहीं है?",
+    "signupLink": "साइन अप करें",
+    "identifierLabel": "ईमेल या उपयोगकर्ता नाम",
+    "identifierPlaceholder": "your@email.com या your_username",
+    "identifierRequired": "ईमेल या उपयोगकर्ता नाम आवश्यक है।",
+    "passwordLabel": "पासवर्ड",
+    "passwordRequired": "पासवर्ड आवश्यक है।",
+    "forgotPasswordLink": "पासवर्ड भूल गए?",
+    "submitButton": "साइन इन करें",
+    "submitButtonLoading": "साइन इन हो रहा है...",
+    "invalidCredentialsError": "अमान्य क्रेडेंशियल।",
+    "successMessage": "सफलतापूर्वक साइन इन किया गया!"
+  },
+  "signup": {
+    "title": "अपना खाता बनाएं",
+    "description": "पहले से ही खाता है?",
+    "loginLink": "लॉग इन करें",
+    "fullNameLabel": "पूरा नाम",
+    "fullNameMinChars": "पूरा नाम कम से कम 3 अक्षरों का होना चाहिए।",
+    "usernameLabel": "उपयोगकर्ता नाम",
+    "usernameMinChars": "उपयोगकर्ता नाम कम से कम 3 अक्षरों का होना चाहिए।",
+    "emailLabel": "ईमेल",
+    "invalidEmail": "अमान्य ईमेल।",
+    "passwordLabel": "पासवर्ड",
+    "passwordMinChars": "पासवर्ड कम से कम 6 अक्षरों का होना चाहिए।",
+    "dobLabel": "जन्म तिथि",
+    "invalidDob": "अमान्य जन्म तिथि।",
+    "referralLabel": "आपने हमारे बारे में कहाँ सुना?",
+    "referralPlaceholder": "एक विकल्प चुनें",
+    "referralRequired": "कृपया एक विकल्प चुनें।",
+    "referralOptions": {
+      "social_media": "सोशल मीडिया",
+      "friends": "दोस्त",
+      "google": "गूगल खोज",
+      "other": "अन्य"
+    },
+    "submitButton": "खाता बनाएं",
+    "submitButtonLoading": "खाता बनाया जा रहा है...",
+    "successMessage": "खाता सफलतापूर्वक बनाया गया! पुष्टि के लिए अपना ईमेल जांचें।"
+  },
+  "forgotPassword": {
+    "title": "पासवर्ड पुनर्प्राप्त करें",
+    "description": "निर्देश प्राप्त करने के लिए अपना ईमेल दर्ज करें।",
+    "emailLabel": "ईमेल",
+    "emailPlaceholder": "your@email.com",
+    "invalidEmail": "अमान्य ईमेल।",
+    "submitButton": "निर्देश भेजें",
+    "submitButtonLoading": "भेजा जा रहा है...",
+    "backToLogin": "अपना पासवर्ड याद है?",
+    "loginLink": "लॉग इन करें",
+    "successMessage": "पासवर्ड रीसेट निर्देश आपके ईमेल पर भेज दिए गए हैं।"
+  },
+  "updatePassword": {
+    "title": "अपना नया पासवर्ड सेट करें",
+    "passwordLabel": "नया पासवर्ड",
+    "passwordMinChars": "नया पासवर्ड कम से कम 6 अक्षरों का होना चाहिए।",
+    "submitButton": "नया पासवर्ड सहेजें",
+    "submitButtonLoading": "सहेजा जा रहा है...",
+    "successMessage": "पासवर्ड सफलतापूर्वक अपडेट किया गया!"
+  },
+  "profile": {
+    "title": "आपकी प्रोफ़ाइल",
+    "description": "अपनी व्यक्तिगत जानकारी अपडेट करें।",
+    "emailLabel": "ईमेल",
+    "usernameLabel": "उपयोगकर्ता नाम",
+    "usernameMinChars": "उपयोगकर्ता नाम कम से कम 3 अक्षरों का होना चाहिए।",
+    "fullNameLabel": "पूरा नाम",
+    "fullNameMinChars": "पूरा नाम कम से कम 3 अक्षरों का होना चाहिए।",
+    "submitButton": "परिवर्तन सहेजें",
+    "submitButtonLoading": "सहेजा जा रहा है...",
+    "backToPomodoro": "पोमोडोरो पर वापस जाएं",
+    "loadError": "प्रोफ़ाइल लोड करने में त्रुटि।",
+    "updateSuccess": "प्रोफ़ाइल सफलतापूर्वक अपडेट की गई!"
+  },
+  "header": {
+    "profile": "प्रोफ़ाइल",
+    "logout": "लॉग आउट",
+    "login": "लॉग इन करें"
+  },
+  "pomodoro": {
+    "tabs": {
+      "pomodoro": "पोमोडोरो",
+      "shortBreak": "छोटा ब्रेक",
+      "longBreak": "लंबा ब्रेक"
+    },
+    "startButton": "शुरू करें",
+    "pauseButton": "रोकें",
+    "session": "सत्र",
+    "loginPrompt": "ऐप का आनंद ले रहे हैं? अपने कार्यों को सहेजने और कहीं से भी उन तक पहुंचने के लिए <1>लॉग इन करें</1> या <3>खाता बनाएं</3>।"
+  },
+  "sidebar": {
+    "title": "मेरी सूचियाँ",
+    "createListPopover": {
+      "title": "नई सूची बनाएं",
+      "description": "अपनी नई सूची को एक नाम दें।",
+      "label": "सूची का नाम",
+      "placeholder": "जैसे: अध्ययन",
+      "cancel": "रद्द करें",
+      "create": "बनाएं"
+    },
+    "deleteListPopover": {
+      "title": "हटाने की पुष्टि करें",
+      "description": "सूची \"{{listName}}\" हटाएं?",
+      "confirm": "हाँ, हटाएं"
+    },
+    "footerLink": "पोमोडोरो"
+  },
+  "nextActionDialog": {
+    "breakTitle": "ब्रेक समाप्त!",
+    "focusTitle": "फोकस सत्र पूरा!",
+    "description": "बहुत बढ़िया काम! अब आप क्या करना चाहेंगे?",
+    "startFocus": "फोकस सत्र शुरू करें",
+    "startShortBreak": "छोटा ब्रेक शुरू करें",
+    "startLongBreak": "लंबा ब्रेक शुरू करें",
+    "continueFocus": "ध्यान केंद्रित करना जारी रखें (एक और पोमोडोरो)"
+  },
+  "pomodoroInfo": {
+    "title": "पोमोडोरो तकनीक क्या है?",
+    "description": "फोकस और उत्पादकता में सुधार के लिए एक समय प्रबंधन विधि।",
+    "body": "इस तकनीक में काम को केंद्रित अंतराल में विभाजित करना शामिल है, पारंपरिक रूप से 25 मिनट लंबा, छोटे ब्रेक द्वारा अलग किया गया।",
+    "focusItem": "फोकस (पोमोडोरो): बिना किसी रुकावट के एक ही कार्य पर काम करें।",
+    "shortBreakItem": "छोटा ब्रेक: एक पोमोडोरो के बाद, 5 मिनट का ब्रेक लें।",
+    "longBreakItem": "लंबा ब्रेक: चार पोमोडोरो के बाद, 15 से 30 मिनट का लंबा ब्रेक लें।",
+    "applyButton": "अनुशंसित समय का उपयोग करें",
+    "appliedButton": "सेटिंग्स लागू की गईं!",
+    "closeButton": "समझ गया!"
+  },
+  "settingsDialog": {
+    "title": "टाइमर सेटिंग्स",
+    "durationLabel": "अवधि (मिनट)",
+    "pomodoroLabel": "पोमोडोरो",
+    "shortBreakLabel": "छोटा ब्रेक",
+    "longBreakLabel": "लंबा ब्रेक",
+    "cycleModeLabel": "चक्र मोड",
+    "cycleModeAuto": "स्वचालित",
+    "cycleModeConfirm": "पुष्टि के साथ",
+    "cycleModeSingle": "एकल",
+    "soundLabel": "अधिसूचना ध्वनि सक्षम करें?",
+    "saveButton": "सहेजें"
+  },
+  "shareListDialog": {
+    "title": "\"{{listName}}\" में आमंत्रित करें",
+    "description": "सहयोग करने के लिए किसी अन्य उपयोगकर्ता को एक निमंत्रण भेजें।",
+    "usernameLabel": "उपयोगकर्ता नाम",
+    "usernamePlaceholder": "उपयोगकर्ता नाम",
+    "inviteErrorUserNotFound": "उपयोगकर्ता नहीं मिला।",
+    "inviteErrorSelf": "आप खुद को आमंत्रित नहीं कर सकते।",
+    "inviteErrorAlreadyMember": "यह उपयोगकर्ता पहले से ही इस सूची का सदस्य है।",
+    "inviteSuccessPending": "इस उपयोगकर्ता के पास पहले से ही एक लंबित निमंत्रण है।",
+    "inviteSuccessResent": "{{username}} को निमंत्रण फिर से भेजा गया!",
+    "inviteSuccessSent": "{{username}} को निमंत्रण भेजा गया!"
+  },
+  "listSettingsDialog": {
+    "title": "सूची सेटिंग्स",
+    "description": "सहयोग विकल्प प्रबंधित करें।",
+    "sharedTimerLabel": "साझा टाइमर",
+    "sharedTimerDescription": "सभी के लिए टाइमर सिंक्रनाइज़ करें।",
+    "membersControlLabel": "सदस्य नियंत्रित कर सकते हैं",
+    "membersControlDescription": "सदस्यों को टाइमर नियंत्रित करने की अनुमति दें।",
+    "saveButton": "सहेजें",
+    "savingButton": "सहेजा जा रहा है...",
+    "successSaveSettings": "सेटिंग्स सहेजी गईं!"
+  },
+  "listMembersManager": {
+    "leaveListButton": "सूची छोड़ें",
+    "errorFetchMembers": "सदस्यों को लाने में त्रुटि।",
+    "successRemoveMember": "सदस्य सफलतापूर्वक हटा दिया गया।",
+    "successLeaveList": "आप सूची छोड़ चुके हैं।"
+  },
+  "addTaskForm": {
+    "placeholder": "एक नया कार्य जोड़ें..."
+  },
+  "taskDetailsDialog": {
+    "title": "कार्य विवरण",
+    "taskLabel": "कार्य",
+    "emptyTaskError": "कार्य पाठ खाली नहीं हो सकता।",
+    "notesLabel": "नोट्स",
+    "notesPlaceholder": "यहां नोट्स जोड़ें...",
+    "dueDateLabel": "नियत तारीख",
+    "dueDatePlaceholder": "एक तारीख चुनें",
+    "cancelButton": "रद्द करें",
+    "saveButton": "सहेजें"
+  },
+  "musicPlayer": {
+    "title": "संगीत प्लेयर",
+    "description": "अपने सत्र के लिए एक साउंडट्रैक चुनें।",
+    "categoryLofi": "लोफी",
+    "categoryMeditation": "ध्यान",
+    "categoryAmbient": "परिवेश",
+    "startButton": "प्लेयर शुरू करें",
+    "nextButton": "अगला"
+  },
+  "themeCustomizer": {
+    "title": "उपस्थिति अनुकूलित करें",
+    "description": "ऐप के रंगरूप को समायोजित करें।",
+    "darkModeLabel": "डार्क मोड",
+    "themesLabel": "थीम",
+    "themeDefault": "डिफ़ॉल्ट",
+    "themeOcean": "महासागर",
+    "themeForest": "वन",
+    "themeSunset": "सूर्यास्त",
+    "themeLavender": "लैवेंडर",
+    "themeMono": "मोनो",
+    "themePink": "गुलाबी",
+    "customColorLabel": "कस्टम रंग",
+    "primaryColorLabel": "प्राथमिक रंग"
+  },
+  "notifications": {
+    "title": "सूचनाएं",
+    "empty": "कोई नई सूचना नहीं।",
+    "invitationText": "<1>{{inviter}}</1> ने आपको सूची <3>{{listName}}</3> में आमंत्रित किया है।",
+    "inviterUnknown": "कोई",
+    "listDeleted": "हटा दिया गया",
+    "acceptButton": "स्वीकार करें",
+    "declineButton": "अस्वीकार करें",
+    "errorFetch": "निमंत्रण लाने में त्रुटि।",
+    "successNewInvite": "आपके पास एक नया निमंत्रण है!",
+    "errorAccept": "निमंत्रण स्वीकार करने में त्रुटि। अपनी अनुमतियों की जाँच करें।",
+    "errorRespond": "निमंत्रण का जवाब देने में त्रुटि।",
+    "successAccepted": "निमंत्रण स्वीकार किया गया!",
+    "successDeclined": "निमंत्रण अस्वीकार कर दिया गया!"
+  },
+  "notFound": {
+    "title": "404",
+    "description": "ओह! पृष्ठ नहीं मिला",
+    "homeLink": "मुख पृष्ठ पर लौटें"
+  }
+}

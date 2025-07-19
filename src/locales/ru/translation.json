@@ -1,0 +1,231 @@
+{
+  "login": {
+    "title": "Войдите в свой аккаунт",
+    "description": "Нет аккаунта?",
+    "signupLink": "Зарегистрироваться",
+    "identifierLabel": "Электронная почта или Имя пользователя",
+    "identifierPlaceholder": "your@email.com или your_username",
+    "identifierRequired": "Требуется электронная почта или имя пользователя.",
+    "passwordLabel": "Пароль",
+    "passwordRequired": "Требуется пароль.",
+    "forgotPasswordLink": "Забыли пароль?",
+    "submitButton": "Войти",
+    "submitButtonLoading": "Вход...",
+    "invalidCredentialsError": "Неверные учетные данные.",
+    "successMessage": "Вход выполнен успешно!"
+  },
+  "signup": {
+    "title": "Создайте свой аккаунт",
+    "description": "Уже есть аккаунт?",
+    "loginLink": "Войти",
+    "fullNameLabel": "Полное имя",
+    "fullNameMinChars": "Полное имя должно содержать не менее 3 символов.",
+    "usernameLabel": "Имя пользователя",
+    "usernameMinChars": "Имя пользователя должно содержать не менее 3 символов.",
+    "emailLabel": "Электронная почта",
+    "invalidEmail": "Неверный адрес электронной почты.",
+    "passwordLabel": "Пароль",
+    "passwordMinChars": "Пароль должен содержать не менее 6 символов.",
+    "dobLabel": "Дата рождения",
+    "invalidDob": "Неверная дата рождения.",
+    "referralLabel": "Откуда вы о нас узнали?",
+    "referralPlaceholder": "Выберите вариант",
+    "referralRequired": "Пожалуйста, выберите вариант.",
+    "referralOptions": {
+      "social_media": "Социальные сети",
+      "friends": "Друзья",
+      "google": "Поиск Google",
+      "other": "Другое"
+    },
+    "submitButton": "Создать аккаунт",
+    "submitButtonLoading": "Создание аккаунта...",
+    "successMessage": "Аккаунт успешно создан! Проверьте свою электронную почту для подтверждения."
+  },
+  "forgotPassword": {
+    "title": "Восстановить пароль",
+    "description": "Введите свой адрес электронной почты, чтобы получить инструкции.",
+    "emailLabel": "Электронная почта",
+    "emailPlaceholder": "your@email.com",
+    "invalidEmail": "Неверный адрес электронной почты.",
+    "submitButton": "Отправить инструкции",
+    "submitButtonLoading": "Отправка...",
+    "backToLogin": "Вспомнили пароль?",
+    "loginLink": "Войти",
+    "successMessage": "Инструкции по сбросу пароля отправлены на вашу электронную почту."
+  },
+  "updatePassword": {
+    "title": "Установите новый пароль",
+    "passwordLabel": "Новый пароль",
+    "passwordMinChars": "Новый пароль должен содержать не менее 6 символов.",
+    "submitButton": "Сохранить новый пароль",
+    "submitButtonLoading": "Сохранение...",
+    "successMessage": "Пароль успешно обновлен!"
+  },
+  "profile": {
+    "title": "Ваш профиль",
+    "description": "Обновите свою личную информацию.",
+    "emailLabel": "Электронная почта",
+    "usernameLabel": "Имя пользователя",
+    "usernameMinChars": "Имя пользователя должно содержать не менее 3 символов.",
+    "fullNameLabel": "Полное имя",
+    "fullNameMinChars": "Полное имя должно содержать не менее 3 символов.",
+    "submitButton": "Сохранить изменения",
+    "submitButtonLoading": "Сохранение...",
+    "backToPomodoro": "Вернуться к Помодоро",
+    "loadError": "Ошибка при загрузке профиля.",
+    "updateSuccess": "Профиль успешно обновлен!"
+  },
+  "header": {
+    "profile": "Профиль",
+    "logout": "Выйти",
+    "login": "Войти"
+  },
+  "pomodoro": {
+    "tabs": {
+      "pomodoro": "Помодоро",
+      "shortBreak": "Короткий перерыв",
+      "longBreak": "Длинный перерыв"
+    },
+    "startButton": "НАЧАТЬ",
+    "pauseButton": "ПАУЗА",
+    "session": "Сессия",
+    "loginPrompt": "Нравится приложение? <1>Войдите</1> или <3>создайте аккаунт</3>, чтобы сохранять свои задачи и получать к ним доступ из любого места."
+  },
+  "sidebar": {
+    "title": "Мои списки",
+    "createListPopover": {
+      "title": "Создать новый список",
+      "description": "Дайте имя вашему новому списку.",
+      "label": "Название списка",
+      "placeholder": "Напр., Учеба",
+      "cancel": "Отмена",
+      "create": "Создать"
+    },
+    "deleteListPopover": {
+      "title": "Подтвердить удаление",
+      "description": "Удалить список \"{{listName}}\"?",
+      "confirm": "Да, удалить"
+    },
+    "footerLink": "Помодоро"
+  },
+  "nextActionDialog": {
+    "breakTitle": "Перерыв окончен!",
+    "focusTitle": "Сеанс фокусировки завершен!",
+    "description": "Отличная работа! Что бы вы хотели сделать дальше?",
+    "startFocus": "Начать сеанс фокусировки",
+    "startShortBreak": "Начать короткий перерыв",
+    "startLongBreak": "Начать длинный перерыв",
+    "continueFocus": "Продолжить фокусироваться (еще один Помодоро)"
+  },
+  "pomodoroInfo": {
+    "title": "Что такое техника Помодоро?",
+    "description": "Метод управления временем для улучшения концентрации и производительности.",
+    "body": "Техника заключается в разделении работы на сфокусированные интервалы, традиционно по 25 минут, разделенные короткими перерывами.",
+    "focusItem": "Фокус (Помодоро): Работайте над одной задачей без перерывов.",
+    "shortBreakItem": "Короткий перерыв: После Помодоро сделайте 5-минутный перерыв.",
+    "longBreakItem": "Длинный перерыв: После четырех Помодоро сделайте более длинный перерыв, от 15 до 30 минут.",
+    "applyButton": "Использовать рекомендуемое время",
+    "appliedButton": "Настройки применены!",
+    "closeButton": "Понятно!"
+  },
+  "settingsDialog": {
+    "title": "Настройки таймера",
+    "durationLabel": "ПРОДОЛЖИТЕЛЬНОСТЬ (МИНУТЫ)",
+    "pomodoroLabel": "Помодоро",
+    "shortBreakLabel": "Короткий перерыв",
+    "longBreakLabel": "Длинный перерыв",
+    "cycleModeLabel": "РЕЖИМ ЦИКЛА",
+    "cycleModeAuto": "Автоматический",
+    "cycleModeConfirm": "С подтверждением",
+    "cycleModeSingle": "Одиночный",
+    "soundLabel": "Включить звук уведомлений?",
+    "saveButton": "Сохранить"
+  },
+  "shareListDialog": {
+    "title": "Пригласить в \"{{listName}}\"",
+    "description": "Отправьте приглашение другому пользователю для совместной работы.",
+    "usernameLabel": "Имя пользователя",
+    "usernamePlaceholder": "Имя пользователя",
+    "inviteErrorUserNotFound": "Пользователь не найден.",
+    "inviteErrorSelf": "Вы не можете пригласить самого себя.",
+    "inviteErrorAlreadyMember": "Этот пользователь уже является участником этого списка.",
+    "inviteSuccessPending": "У этого пользователя уже есть ожидающее приглашение.",
+    "inviteSuccessResent": "Приглашение повторно отправлено {{username}}!",
+    "inviteSuccessSent": "Приглашение отправлено {{username}}!"
+  },
+  "listSettingsDialog": {
+    "title": "Настройки списка",
+    "description": "Управление параметрами совместной работы.",
+    "sharedTimerLabel": "Общий таймер",
+    "sharedTimerDescription": "Синхронизировать таймер для всех.",
+    "membersControlLabel": "Участники могут управлять",
+    "membersControlDescription": "Разрешить участникам управлять таймером.",
+    "saveButton": "Сохранить",
+    "savingButton": "Сохранение...",
+    "successSaveSettings": "Настройки сохранены!"
+  },
+  "listMembersManager": {
+    "leaveListButton": "Покинуть список",
+    "errorFetchMembers": "Ошибка при получении участников.",
+    "successRemoveMember": "Участник успешно удален.",
+    "successLeaveList": "Вы покинули список."
+  },
+  "addTaskForm": {
+    "placeholder": "Добавить новую задачу..."
+  },
+  "taskDetailsDialog": {
+    "title": "Детали задачи",
+    "taskLabel": "Задача",
+    "emptyTaskError": "Текст задачи не может быть пустым.",
+    "notesLabel": "Заметки",
+    "notesPlaceholder": "Добавьте заметки здесь...",
+    "dueDateLabel": "Срок выполнения",
+    "dueDatePlaceholder": "Выберите дату",
+    "cancelButton": "Отмена",
+    "saveButton": "Сохранить"
+  },
+  "musicPlayer": {
+    "title": "Музыкальный плеер",
+    "description": "Выберите саундтрек для вашей сессии.",
+    "categoryLofi": "Лоу-фай",
+    "categoryMeditation": "Медитация",
+    "categoryAmbient": "Эмбиент",
+    "startButton": "Запустить плеер",
+    "nextButton": "Следующий"
+  },
+  "themeCustomizer": {
+    "title": "Настроить внешний вид",
+    "description": "Настройте внешний вид приложения.",
+    "darkModeLabel": "Темный режим",
+    "themesLabel": "ТЕМЫ",
+    "themeDefault": "По умолчанию",
+    "themeOcean": "Океан",
+    "themeForest": "Лес",
+    "themeSunset": "Закат",
+    "themeLavender": "Лаванда",
+    "themeMono": "Монохром",
+    "themePink": "Розовый",
+    "customColorLabel": "ПОЛЬЗОВАТЕЛЬСКИЙ ЦВЕТ",
+    "primaryColorLabel": "Основной цвет"
+  },
+  "notifications": {
+    "title": "Уведомления",
+    "empty": "Нет новых уведомлений.",
+    "invitationText": "<1>{{inviter}}</1> пригласил вас в список <3>{{listName}}</3>.",
+    "inviterUnknown": "Кто-то",
+    "listDeleted": "удален",
+    "acceptButton": "Принять",
+    "declineButton": "Отклонить",
+    "errorFetch": "Ошибка при получении приглашений.",
+    "successNewInvite": "У вас новое приглашение!",
+    "errorAccept": "Ошибка при принятии приглашения. Проверьте свои разрешения.",
+    "errorRespond": "Ошибка при ответе на приглашение.",
+    "successAccepted": "Приглашение принято!",
+    "successDeclined": "Приглашение отклонено!"
+  },
+  "notFound": {
+    "title": "404",
+    "description": "Ой! Страница не найдена",
+    "homeLink": "Вернуться на главную"
+  }
+}
