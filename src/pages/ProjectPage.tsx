@@ -9,6 +9,7 @@ import { KanbanView } from '@/components/project/KanbanView';
 import { TableView } from '@/components/project/TableView';
 import { CalendarView } from '@/components/project/CalendarView';
 import { ProjectChartsView } from '@/components/project/ProjectChartsView';
+import { GanttChartView } from '@/components/project/GanttChartView';
 
 const ProjectPageContent = () => {
   const {
@@ -64,7 +65,7 @@ const ProjectPageContent = () => {
                 <TabsTrigger value="table">Tabela</TabsTrigger>
                 <TabsTrigger value="calendar">Calendário</TabsTrigger>
                 <TabsTrigger value="charts">Gráficos</TabsTrigger>
-                <TabsTrigger value="gantt" disabled>Gantt (em breve)</TabsTrigger>
+                <TabsTrigger value="gantt">Gantt</TabsTrigger>
               </TabsList>
               <TabsContent value="list">
                 <TodoList 
@@ -87,6 +88,9 @@ const ProjectPageContent = () => {
               </TabsContent>
               <TabsContent value="charts" className="pt-4">
                 <ProjectChartsView list={activeList} />
+              </TabsContent>
+              <TabsContent value="gantt" className="pt-4">
+                <GanttChartView list={activeList} />
               </TabsContent>
             </Tabs>
           </CardContent>
