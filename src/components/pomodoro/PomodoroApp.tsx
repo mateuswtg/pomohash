@@ -11,8 +11,6 @@ import { Link } from 'react-router-dom';
 import { AnimatedDigit } from './AnimatedDigit';
 import { NextActionDialog } from './NextActionDialog';
 import { usePomodoroTimer } from '@/hooks/usePomodoroTimer';
-import { ListMembersManager } from './ListMembersManager';
-import { ModernModal, ModalHeader, ModalTitle } from '../ui/ModernModal';
 import { ActiveListHeader } from './ActiveListHeader';
 import useLocalStorage from '@/hooks/useLocalStorage';
 import { SyncToggle } from './SyncToggle';
@@ -43,7 +41,6 @@ export function PomodoroApp({
   onSaveSettings,
 }: PomodoroAppProps) {
   const { user } = useAuth();
-  const [isMembersOpen, setIsMembersOpen] = useState(false);
   const [syncPrefs, setSyncPrefs] = useLocalStorage<Record<string, SyncPreference>>('list-sync-preferences', {});
 
   const isOwner = user && activeList && user.id === activeList.owner_id;
@@ -132,7 +129,6 @@ export function PomodoroApp({
               pomodoroSettings={settings}
               onRenameList={onRenameList}
               onListSettingsChange={onListSettingsChange}
-              onOpenMembers={() => setIsMembersOpen(true)}
             />
             <TodoList list={activeList} onAddTask={onAddTask} onToggleTask={onToggleTask} onDeleteTask={onDeleteTask} onUpdateTask={onUpdateTask} />
             {!user && (
@@ -150,12 +146,6 @@ export function PomodoroApp({
         currentMode={currentMode}
         onSelectAction={handleSelectNextAction}
       />
-      <ModernModal isOpen={isMembersOpen} onClose={() => setIsMembersOpen(false)}>
-        <ModalHeader>
-          <ModalTitle>Membros da Lista</ModalTitle>
-        </ModalHeader>
-        <ListMembersManager list={activeList} onClose={() => setIsMembersOpen(false)} />
-      </ModernModal>
     </div>
   );
 }

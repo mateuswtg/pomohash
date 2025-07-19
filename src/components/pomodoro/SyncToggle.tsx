@@ -12,8 +12,8 @@ export function SyncToggle({ isSynced, onToggle, disabled }: SyncToggleProps) {
   return (
     <div className={cn(
       "flex items-center justify-between rounded-lg border p-3 transition-all",
-      disabled ? "opacity-50 cursor-not-allowed" : "",
-      isSynced ? "border-primary/50 bg-primary/10" : "border-border"
+      // Feature is temporarily disabled per user request.
+      "opacity-50 cursor-not-allowed"
     )}>
       <div>
         <Label htmlFor="sync-timer" className="font-semibold text-sm">Sincronizar Timer</Label>
@@ -25,7 +25,8 @@ export function SyncToggle({ isSynced, onToggle, disabled }: SyncToggleProps) {
         id="sync-timer"
         checked={isSynced}
         onCheckedChange={onToggle}
-        disabled={disabled}
+        // Feature is temporarily disabled per user request.
+        disabled={true}
       />
     </div>
   );

@@ -18,6 +18,7 @@ import { Notifications } from './Notifications';
 import { ThemeCustomizer } from './ThemeCustomizer';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { PomodoroInfo } from '../pomodoro/PomodoroInfo';
+import { MusicPlayer } from './MusicPlayer';
 
 interface HeaderProps {
   showInfo?: boolean;
@@ -58,6 +59,7 @@ export function Header({ showInfo = false, onMenuClick }: HeaderProps) {
         <div /> 
       )}
       <div className="flex items-center gap-1 sm:gap-2">
+        <MusicPlayer />
         <ThemeCustomizer />
         {showInfo && <PomodoroInfo />}
         {user ? (

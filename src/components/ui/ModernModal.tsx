@@ -21,13 +21,7 @@ const ModernModal = ({ isOpen, onClose, children, className }: ModernModalProps)
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent 
         className={cn(
-          "max-w-md sm:my-0", // Remove default vertical margin to prevent conflicts
-          // We override the default vertical centering to align with the main content,
-          // but we must also re-state the horizontal centering and animations to ensure
-          // they are correctly applied, especially in production builds.
-          "top-[20vh] left-1/2 -translate-x-1/2 translate-y-0",
-          "data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[20vh]",
-          "data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[18vh]",
+          "max-w-md",
           className
         )}
       >

@@ -39,14 +39,19 @@ export function TaskItem({ task, onToggleComplete, onDeleteTask, onUpdateTask }:
   };
 
   return (
-    <>
-      <div className="flex items-center space-x-4 p-2 rounded-md hover:bg-accent group">
-        <Checkbox
-          id={`task-${task.id}`}
-          checked={task.completed}
-          onCheckedChange={() => onToggleComplete(task.id)}
-        />
-        <div className="flex-1 cursor-pointer" onClick={() => setIsDetailsOpen(true)}>
+    <div className="flex items-center space-x-4 p-2 rounded-md hover:bg-accent group">
+      <Checkbox
+        id={`task-${task.id}`}
+        checked={task.completed}
+        onCheckedChange={() => onToggleComplete(task.id)}
+      />
+      <TaskDetailsDialog 
+        task={task}
+        isOpen={isDetailsOpen}
+        onOpenChange={setIsDetailsOpen}
+        onSave={onUpdateTask}
+      >
+        <div className="flex-1 cursor-pointer">
           <label
             htmlFor={`task-${task.id}`}
             className={cn(
@@ -58,16 +63,10 @@ export function TaskItem({ task, onToggleComplete, onDeleteTask, onUpdateTask }:
           </label>
           <DueDate />
         </div>
-        <Button variant="ghost" size="icon" onClick={() => onDeleteTask(task.id)} className="opacity-0 group-hover:opacity-100 transition-opacity">
-          <Trash2 className="h-4 w-4 text-muted-foreground" />
-        </Button>
-      </div>
-      <TaskDetailsDialog 
-        task={task}
-        isOpen={isDetailsOpen}
-        onOpenChange={setIsDetailsOpen}
-        onSave={onUpdateTask}
-      />
-    </>
+      </TaskDetailsDialog>
+      <Button variant="ghost" size="icon" onClick={() => onDeleteTask(task.id)} className="opacity-0 group-hover:opacity-100 transition-opacity">
+        <Trash2 className="h-4 w-4 text-muted-foreground" />
+      </Button>
+    </div>
   );
 }

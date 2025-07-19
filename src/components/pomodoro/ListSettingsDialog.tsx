@@ -6,7 +6,7 @@ import { TaskList } from './TodoList';
 import { supabase } from '@/integrations/supabase/client';
 import { showError, showSuccess } from '@/utils/toast';
 import { PomodoroSettings } from './SettingsDialog';
-import { ModernModal, ModalHeader, ModalTitle, ModalDescription, ModalBody, ModalFooter } from '@/components/ui/ModernModal';
+import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
 
 interface ListSettingsDialogProps {
   list: TaskList;
@@ -30,29 +30,15 @@ export function ListSettingsDialog({ list, children, onSettingsChange, pomodoroS
 
   const handleSave = async () => {
     setIsSaving(true);
-
     if (sharedTimerEnabled && !list.shared_timer_enabled) {
-      const { error: stateError } = await supabase
-        .from('shared_timer_states')
-        .insert({
-          list_id: list.id,
-          time_remaining: pomodoroSettings.pomodoro * 60,
-        });
+      const { error: stateError } = await supabase.from('shared_timer_states').insert({ list_id: list.id, time_remaining: pomodoroSettings.pomodoro * 60 });
       if (stateError && stateError.code !== '23505') {
         showError(`Erro ao iniciar timer compartilhado: ${stateError.message}`);
         setIsSaving(false);
         return;
       }
     }
-
-    const { error } = await supabase
-      .from('task_lists')
-      .update({
-        shared_timer_enabled: sharedTimerEnabled,
-        members_can_control_timer: sharedTimerEnabled ? membersCanControl : false,
-      })
-      .eq('id', list.id);
-
+    const { error } = await supabase.from('task_lists').update({ shared_timer_enabled: sharedTimerEnabled, members_can_control_timer: sharedTimerEnabled ? membersCanControl : false }).eq('id', list.id);
     setIsSaving(false);
     if (error) {
       showError(`Erro ao salvar configurações: ${error.message}`);
@@ -64,53 +50,35 @@ export function ListSettingsDialog({ list, children, onSettingsChange, pomodoroS
   };
 
   return (
-    <>
-      <div onClick={() => setIsOpen(true)}>{children}</div>
-      <ModernModal isOpen={isOpen} onClose={() => setIsOpen(false)}>
-        <ModalHeader>
-          <ModalTitle>Configurações da Lista "{list.name}"</ModalTitle>
-          <ModalDescription>
-            Gerencie as opções de colaboração para esta lista.
-          </ModalDescription>
-        </ModalHeader>
-        <ModalBody>
-          <div className="space-y-6">
-            <div className="flex items-center justify-between rounded-lg border border-border p-4">
+    <Popover open={isOpen} onOpenChange={setIsOpen}>
+      <PopoverTrigger asChild>{children}</PopoverTrigger>
+      <PopoverContent className="w-80" align="end">
+        <div className="grid gap-4">
+          <div className="space-y-2">
+            <h4 className="font-medium leading-none">Configurações da Lista</h4>
+            <p className="text-sm text-muted-foreground">Gerencie as opções de colaboração.</p>
+          </div>
+          <div className="grid gap-4 pt-2">
+            <div className="flex items-center justify-between rounded-lg border p-3">
               <div>
-                <Label htmlFor="shared-timer" className="font-semibold">Timer Compartilhado</Label>
-                <p className="text-sm text-muted-foreground">
-                  Sincronizar o timer para todos os membros.
-                </p>
+                <Label htmlFor="shared-timer" className="font-semibold text-sm">Timer Compartilhado</Label>
+                <p className="text-xs text-muted-foreground">Sincronizar o timer para todos.</p>
               </div>
-              <Switch
-                id="shared-timer"
-                checked={sharedTimerEnabled}
-                onCheckedChange={setSharedTimerEnabled}
-              />
+              <Switch id="shared-timer" checked={sharedTimerEnabled} onCheckedChange={setSharedTimerEnabled} />
             </div>
-            <div className={`flex items-center justify-between rounded-lg border border-border p-4 transition-opacity ${!sharedTimerEnabled ? 'opacity-50' : ''}`}>
+            <div className={`flex items-center justify-between rounded-lg border p-3 transition-opacity ${!sharedTimerEnabled ? 'opacity-50' : ''}`}>
               <div>
-                <Label htmlFor="members-control" className="font-semibold">Membros podem controlar</Label>
-                <p className="text-sm text-muted-foreground">
-                  Permitir que membros iniciem, pausem e mudem os modos.
-                </p>
+                <Label htmlFor="members-control" className="font-semibold text-sm">Membros podem controlar</Label>
+                <p className="text-xs text-muted-foreground">Permitir que membros controlem o timer.</p>
               </div>
-              <Switch
-                id="members-control"
-                checked={membersCanControl}
-                onCheckedChange={setMembersCanControl}
-                disabled={!sharedTimerEnabled}
-              />
+              <Switch id="members-control" checked={membersCanControl} onCheckedChange={setMembersCanControl} disabled={!sharedTimerEnabled} />
             </div>
           </div>
-        </ModalBody>
-        <ModalFooter>
-          <Button variant="outline" onClick={() => setIsOpen(false)}>Cancelar</Button>
-          <Button onClick={handleSave} disabled={isSaving}>
-            {isSaving ? 'Salvando...' : 'Salvar'}
-          </Button>
-        </ModalFooter>
-      </ModernModal>
-    </>
+          <div className="flex justify-end pt-2">
+            <Button onClick={handleSave} disabled={isSaving}>{isSaving ? 'Salvando...' : 'Salvar'}</Button>
+          </div>
+        </div>
+      </PopoverContent>
+    </Popover>
   );
 }

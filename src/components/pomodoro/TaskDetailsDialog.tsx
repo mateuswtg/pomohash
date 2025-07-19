@@ -11,7 +11,6 @@ import { CalendarIcon } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { Task } from './TaskItem';
-import { ModernModal, ModalHeader, ModalTitle, ModalBody, ModalFooter } from '@/components/ui/ModernModal';
 
 const taskDetailsSchema = z.object({
   text: z.string().min(1, 'O texto da tarefa não pode estar vazio.'),
@@ -26,9 +25,10 @@ interface TaskDetailsDialogProps {
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
   onSave: (taskId: string, updates: Partial<Task>) => void;
+  children: React.ReactNode;
 }
 
-export function TaskDetailsDialog({ task, isOpen, onOpenChange, onSave }: TaskDetailsDialogProps) {
+export function TaskDetailsDialog({ task, isOpen, onOpenChange, onSave, children }: TaskDetailsDialogProps) {
   const { register, handleSubmit, setValue, watch, formState: { errors } } = useForm<TaskDetailsFormValues>({
     resolver: zodResolver(taskDetailsSchema),
     defaultValues: {
@@ -49,13 +49,14 @@ export function TaskDetailsDialog({ task, isOpen, onOpenChange, onSave }: TaskDe
   };
 
   return (
-    <ModernModal isOpen={isOpen} onClose={() => onOpenChange(false)}>
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <ModalHeader>
-          <ModalTitle>Detalhes da Tarefa</ModalTitle>
-        </ModalHeader>
-        <ModalBody>
+    <Popover open={isOpen} onOpenChange={onOpenChange}>
+      <PopoverTrigger asChild>{children}</PopoverTrigger>
+      <PopoverContent className="w-80">
+        <form onSubmit={handleSubmit(onSubmit)}>
           <div className="grid gap-4">
+            <div className="space-y-2">
+              <h4 className="font-medium leading-none">Detalhes da Tarefa</h4>
+            </div>
             <div className="grid gap-2">
               <Label htmlFor="text">Tarefa</Label>
               <Input id="text" {...register('text')} />
@@ -69,34 +70,23 @@ export function TaskDetailsDialog({ task, isOpen, onOpenChange, onSave }: TaskDe
               <Label>Data de Entrega</Label>
               <Popover>
                 <PopoverTrigger asChild>
-                  <Button
-                    variant={"outline"}
-                    className={cn(
-                      "w-full justify-start text-left font-normal",
-                      !dueDate && "text-muted-foreground"
-                    )}
-                  >
+                  <Button variant={"outline"} className={cn("w-full justify-start text-left font-normal", !dueDate && "text-muted-foreground")}>
                     <CalendarIcon className="mr-2 h-4 w-4" />
                     {dueDate ? format(dueDate, "PPP") : <span>Escolha uma data</span>}
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent className="w-auto p-0">
-                  <Calendar
-                    mode="single"
-                    selected={dueDate || undefined}
-                    onSelect={(date) => setValue('due_date', date)}
-                    initialFocus
-                  />
+                  <Calendar mode="single" selected={dueDate || undefined} onSelect={(date) => setValue('due_date', date)} initialFocus />
                 </PopoverContent>
               </Popover>
             </div>
+            <div className="flex justify-end gap-2">
+              <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>Cancelar</Button>
+              <Button type="submit">Salvar</Button>
+            </div>
           </div>
-        </ModalBody>
-        <ModalFooter>
-          <Button type="button" variant="secondary" onClick={() => onOpenChange(false)}>Cancelar</Button>
-          <Button type="submit">Salvar</Button>
-        </ModalFooter>
-      </form>
-    </ModernModal>
+        </form>
+      </PopoverContent>
+    </Popover>
   );
 }
