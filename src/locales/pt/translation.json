@@ -107,5 +107,125 @@
       "confirm": "Sim, Excluir"
     },
     "footerLink": "Pomodoro"
+  },
+  "nextActionDialog": {
+    "breakTitle": "Pausa Concluída!",
+    "focusTitle": "Sessão de Foco Concluída!",
+    "description": "Ótimo trabalho! O que você gostaria de fazer agora?",
+    "startFocus": "Iniciar Sessão de Foco",
+    "startShortBreak": "Iniciar Pausa Curta",
+    "startLongBreak": "Iniciar Pausa Longa",
+    "continueFocus": "Continuar Focado (outro Pomodoro)"
+  },
+  "pomodoroInfo": {
+    "title": "O que é a Técnica Pomodoro?",
+    "description": "Uma técnica de gerenciamento de tempo para melhorar o foco e a produtividade.",
+    "body": "A técnica consiste em dividir o trabalho em intervalos focados, tradicionalmente de 25 minutos, separados por pausas curtas.",
+    "focusItem": "Foco (Pomodoro): Trabalhe em uma única tarefa sem interrupções.",
+    "shortBreakItem": "Pausa Curta: Após um Pomodoro, faça uma pausa de 5 minutos.",
+    "longBreakItem": "Pausa Longa: Após quatro Pomodoros, faça uma pausa mais longa, de 15 a 30 minutos.",
+    "applyButton": "Usar Tempo Recomendado",
+    "appliedButton": "Configuração Aplicada!",
+    "closeButton": "Entendi!"
+  },
+  "settingsDialog": {
+    "title": "Configurações do Timer",
+    "durationLabel": "DURAÇÃO (MINUTOS)",
+    "pomodoroLabel": "Pomodoro",
+    "shortBreakLabel": "Pausa Curta",
+    "longBreakLabel": "Pausa Longa",
+    "cycleModeLabel": "MODO DE CICLO",
+    "cycleModeAuto": "Automático",
+    "cycleModeConfirm": "Com Confirmação",
+    "cycleModeSingle": "Único",
+    "soundLabel": "Ativar som de notificação?",
+    "saveButton": "Salvar"
+  },
+  "shareListDialog": {
+    "title": "Convidar para \"{{listName}}\"",
+    "description": "Envie um convite para outro usuário colaborar.",
+    "usernameLabel": "Nome de usuário",
+    "usernamePlaceholder": "Nome de usuário",
+    "inviteErrorUserNotFound": "Usuário não encontrado.",
+    "inviteErrorSelf": "Você não pode convidar a si mesmo.",
+    "inviteErrorAlreadyMember": "Este usuário já é um membro desta lista.",
+    "inviteSuccessPending": "Este usuário já tem um convite pendente.",
+    "inviteSuccessResent": "Convite reenviado para {{username}}!",
+    "inviteSuccessSent": "Convite enviado para {{username}}!"
+  },
+  "listSettingsDialog": {
+    "title": "Configurações da Lista",
+    "description": "Gerencie as opções de colaboração.",
+    "sharedTimerLabel": "Timer Compartilhado",
+    "sharedTimerDescription": "Sincronizar o timer para todos.",
+    "membersControlLabel": "Membros podem controlar",
+    "membersControlDescription": "Permitir que membros controlem o timer.",
+    "saveButton": "Salvar",
+    "savingButton": "Salvando...",
+    "successSaveSettings": "Configurações salvas!"
+  },
+  "listMembersManager": {
+    "leaveListButton": "Sair da Lista",
+    "errorFetchMembers": "Erro ao buscar membros.",
+    "successRemoveMember": "Membro removido com sucesso.",
+    "successLeaveList": "Você saiu da lista."
+  },
+  "addTaskForm": {
+    "placeholder": "Adicionar uma nova tarefa..."
+  },
+  "taskDetailsDialog": {
+    "title": "Detalhes da Tarefa",
+    "taskLabel": "Tarefa",
+    "emptyTaskError": "O texto da tarefa não pode estar vazio.",
+    "notesLabel": "Notas",
+    "notesPlaceholder": "Adicione notas aqui...",
+    "dueDateLabel": "Data de Entrega",
+    "dueDatePlaceholder": "Escolha uma data",
+    "cancelButton": "Cancelar",
+    "saveButton": "Salvar"
+  },
+  "musicPlayer": {
+    "title": "Player de Música",
+    "description": "Escolha uma trilha sonora para sua sessão.",
+    "categoryLofi": "Lofi",
+    "categoryMeditation": "Meditação",
+    "categoryAmbient": "Ambiente",
+    "startButton": "Iniciar Player",
+    "nextButton": "Próxima"
+  },
+  "themeCustomizer": {
+    "title": "Personalizar Aparência",
+    "description": "Ajuste o visual do aplicativo.",
+    "darkModeLabel": "Modo Escuro",
+    "themesLabel": "TEMAS",
+    "themeDefault": "Padrão",
+    "themeOcean": "Oceano",
+    "themeForest": "Floresta",
+    "themeSunset": "Pôr do Sol",
+    "themeLavender": "Lavanda",
+    "themeMono": "Monocromático",
+    "themePink": "Rosa",
+    "customColorLabel": "COR PERSONALIZADA",
+    "primaryColorLabel": "Cor Primária"
+  },
+  "notifications": {
+    "title": "Notificações",
+    "empty": "Nenhuma notificação nova.",
+    "invitationText": "<1>{{inviter}}</1> convidou você para a lista <3>{{listName}}</3>.",
+    "inviterUnknown": "Alguém",
+    "listDeleted": "excluída",
+    "acceptButton": "Aceitar",
+    "declineButton": "Recusar",
+    "errorFetch": "Erro ao buscar convites.",
+    "successNewInvite": "Você recebeu um novo convite!",
+    "errorAccept": "Erro ao aceitar convite. Verifique suas permissões.",
+    "errorRespond": "Erro ao responder ao convite.",
+    "successAccepted": "Convite aceito!",
+    "successDeclined": "Convite recusado!"
+  },
+  "notFound": {
+    "title": "404",
+    "description": "Oops! Página não encontrada",
+    "homeLink": "Retornar à Página Inicial"
   }
 }

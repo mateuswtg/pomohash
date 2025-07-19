@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/context/AuthContext';
 import { showError, showSuccess } from '@/utils/toast';
+import { useTranslation, Trans } from 'react-i18next';
 
 interface Invitation {
   id: string;
@@ -22,6 +23,7 @@ interface Invitation {
 }
 
 export function Notifications() {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const [invitations, setInvitations] = useState<Invitation[]>([]);
 
@@ -30,11 +32,11 @@ export function Notifications() {
     const { data, error } = await supabase.rpc('get_my_invitations');
     
     if (error) {
-      showError("Erro ao buscar convites.");
+      showError(t('notifications.errorFetch'));
     } else {
       setInvitations(data || []);
     }
-  }, [user]);
+  }, [user, t]);
 
   useEffect(() => {
     fetchInvitations();
@@ -46,7 +48,7 @@ export function Notifications() {
     const handleInviteChange = (payload: any) => {
       fetchInvitations();
       if (payload.eventType === 'INSERT') {
-        showSuccess("Você recebeu um novo convite!");
+        showSuccess(t('notifications.successNewInvite'));
       }
     };
 
@@ -67,7 +69,7 @@ export function Notifications() {
     return () => {
       supabase.removeChannel(invitationsChannel);
     };
-  }, [user, fetchInvitations]);
+  }, [user, fetchInvitations, t]);
 
   const handleResponse = async (invitation: Invitation, accept: boolean) => {
     if (!user) return;
@@ -78,7 +80,7 @@ export function Notifications() {
         .insert({ list_id: invitation.list_id, user_id: user.id });
 
       if (memberError) {
-        showError("Erro ao aceitar convite. Verifique suas permissões.");
+        showError(t('notifications.errorAccept'));
         return;
       }
     }
@@ -89,12 +91,11 @@ export function Notifications() {
       .eq('id', invitation.id);
     
     if (updateError) {
-      showError("Erro ao responder ao convite.");
+      showError(t('notifications.errorRespond'));
     } else {
-      showSuccess(`Convite ${accept ? 'aceito' : 'recusado'}!`);
+      showSuccess(accept ? t('notifications.successAccepted') : t('notifications.successDeclined'));
       setInvitations(invs => invs.filter(i => i.id !== invitation.id));
       if (accept) {
-        // Broadcast an event to tell other components to refetch lists AND switch to it
         supabase.channel('public-db-changes').send({
           type: 'broadcast',
           event: 'list-joined',
@@ -117,22 +118,28 @@ export function Notifications() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-80">
-        <DropdownMenuLabel>Notificações</DropdownMenuLabel>
+        <DropdownMenuLabel>{t('notifications.title')}</DropdownMenuLabel>
         <DropdownMenuSeparator />
         {invitations.length > 0 ? (
           invitations.map(inv => (
             <DropdownMenuItem key={inv.id} onSelect={(e) => e.preventDefault()} className="flex flex-col items-start gap-2 p-2">
               <p className="text-sm whitespace-normal">
-                <span className="font-semibold">{inv.inviter_username || 'Alguém'}</span> convidou você para a lista <span className="font-semibold">"{inv.list_name || 'excluída'}"</span>.
+                <Trans i18nKey="notifications.invitationText"
+                  values={{ 
+                    inviter: inv.inviter_username || t('notifications.inviterUnknown'),
+                    listName: inv.list_name || t('notifications.listDeleted')
+                  }}
+                  components={[<span className="font-semibold" />, null, <span className="font-semibold" />]}
+                />
               </p>
               <div className="flex gap-2 self-end">
-                <Button size="sm" variant="outline" onClick={() => handleResponse(inv, false)}>Recusar</Button>
-                <Button size="sm" onClick={() => handleResponse(inv, true)} disabled={!inv.list_name}>Aceitar</Button>
+                <Button size="sm" variant="outline" onClick={() => handleResponse(inv, false)}>{t('notifications.declineButton')}</Button>
+                <Button size="sm" onClick={() => handleResponse(inv, true)} disabled={!inv.list_name}>{t('notifications.acceptButton')}</Button>
               </div>
             </DropdownMenuItem>
           ))
         ) : (
-          <p className="p-4 text-center text-sm text-muted-foreground">Nenhuma notificação nova.</p>
+          <p className="p-4 text-center text-sm text-muted-foreground">{t('notifications.empty')}</p>
         )}
       </DropdownMenuContent>
     </DropdownMenu>

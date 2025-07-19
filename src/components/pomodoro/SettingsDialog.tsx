@@ -5,6 +5,7 @@ import { Switch } from "@/components/ui/switch";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { useState, useEffect } from 'react';
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
+import { useTranslation } from 'react-i18next';
 
 export interface PomodoroSettings {
   pomodoro: number;
@@ -21,6 +22,7 @@ interface SettingsDialogProps {
 }
 
 export function SettingsDialog({ settings, onSave, children }: SettingsDialogProps) {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [currentSettings, setCurrentSettings] = useState(settings);
 
@@ -43,40 +45,40 @@ export function SettingsDialog({ settings, onSave, children }: SettingsDialogPro
       <PopoverContent className="w-80" align="end">
         <div className="grid gap-4">
           <div className="space-y-2">
-            <h4 className="font-medium leading-none">Configurações do Timer</h4>
+            <h4 className="font-medium leading-none">{t('settingsDialog.title')}</h4>
           </div>
           <div className="grid gap-6 pt-4">
             <div>
-              <h4 className="font-semibold text-sm text-muted-foreground mb-2">DURAÇÃO (MINUTOS)</h4>
+              <h4 className="font-semibold text-sm text-muted-foreground mb-2">{t('settingsDialog.durationLabel')}</h4>
               <div className="grid grid-cols-3 gap-4">
                 <div className="grid gap-2">
-                  <Label htmlFor="pomodoro">Pomodoro</Label>
+                  <Label htmlFor="pomodoro">{t('settingsDialog.pomodoroLabel')}</Label>
                   <Input id="pomodoro" type="number" value={currentSettings.pomodoro} onChange={(e) => setCurrentSettings({ ...currentSettings, pomodoro: Number(e.target.value) })} />
                 </div>
                 <div className="grid gap-2">
-                  <Label htmlFor="shortBreak">Pausa Curta</Label>
+                  <Label htmlFor="shortBreak">{t('settingsDialog.shortBreakLabel')}</Label>
                   <Input id="shortBreak" type="number" value={currentSettings.shortBreak} onChange={(e) => setCurrentSettings({ ...currentSettings, shortBreak: Number(e.target.value) })} />
                 </div>
                 <div className="grid gap-2">
-                  <Label htmlFor="longBreak">Pausa Longa</Label>
+                  <Label htmlFor="longBreak">{t('settingsDialog.longBreakLabel')}</Label>
                   <Input id="longBreak" type="number" value={currentSettings.longBreak} onChange={(e) => setCurrentSettings({ ...currentSettings, longBreak: Number(e.target.value) })} />
                 </div>
               </div>
             </div>
             <div className="border-t pt-6">
-              <h4 className="font-semibold text-sm text-muted-foreground mb-2">MODO DE CICLO</h4>
+              <h4 className="font-semibold text-sm text-muted-foreground mb-2">{t('settingsDialog.cycleModeLabel')}</h4>
               <RadioGroup value={currentSettings.cycleMode} onValueChange={(value: 'auto' | 'confirm' | 'single') => setCurrentSettings({ ...currentSettings, cycleMode: value })} className="gap-4">
-                <div className="flex items-center space-x-2"><RadioGroupItem value="auto" id="auto" /><Label htmlFor="auto" className="font-normal">Automático</Label></div>
-                <div className="flex items-center space-x-2"><RadioGroupItem value="confirm" id="confirm" /><Label htmlFor="confirm" className="font-normal">Com Confirmação</Label></div>
-                <div className="flex items-center space-x-2"><RadioGroupItem value="single" id="single" /><Label htmlFor="single" className="font-normal">Único</Label></div>
+                <div className="flex items-center space-x-2"><RadioGroupItem value="auto" id="auto" /><Label htmlFor="auto" className="font-normal">{t('settingsDialog.cycleModeAuto')}</Label></div>
+                <div className="flex items-center space-x-2"><RadioGroupItem value="confirm" id="confirm" /><Label htmlFor="confirm" className="font-normal">{t('settingsDialog.cycleModeConfirm')}</Label></div>
+                <div className="flex items-center space-x-2"><RadioGroupItem value="single" id="single" /><Label htmlFor="single" className="font-normal">{t('settingsDialog.cycleModeSingle')}</Label></div>
               </RadioGroup>
             </div>
             <div className="flex items-center justify-between pt-6 border-t">
-              <Label htmlFor="soundEnabled" className="font-semibold">Ativar som de notificação?</Label>
+              <Label htmlFor="soundEnabled" className="font-semibold">{t('settingsDialog.soundLabel')}</Label>
               <Switch id="soundEnabled" checked={currentSettings.soundEnabled} onCheckedChange={(checked) => setCurrentSettings({ ...currentSettings, soundEnabled: checked })} />
             </div>
             <div className="flex justify-end pt-4">
-              <Button type="button" onClick={handleSave}>Salvar</Button>
+              <Button type="button" onClick={handleSave}>{t('settingsDialog.saveButton')}</Button>
             </div>
           </div>
         </div>

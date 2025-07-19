@@ -2,12 +2,14 @@ import { useState } from 'react';
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Plus } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface AddTaskFormProps {
   onAddTask: (taskText: string) => void;
 }
 
 export function AddTaskForm({ onAddTask }: AddTaskFormProps) {
+  const { t } = useTranslation();
   const [taskText, setTaskText] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -22,7 +24,7 @@ export function AddTaskForm({ onAddTask }: AddTaskFormProps) {
     <form onSubmit={handleSubmit} className="flex w-full items-center space-x-2">
       <Input
         type="text"
-        placeholder="Adicionar uma nova tarefa..."
+        placeholder={t('addTaskForm.placeholder')}
         value={taskText}
         onChange={(e) => setTaskText(e.target.value)}
         className="flex-1"

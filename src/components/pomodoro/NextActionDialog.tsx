@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ModernModal, ModalHeader, ModalTitle, ModalDescription, ModalBody } from "@/components/ui/ModernModal";
+import { useTranslation } from 'react-i18next';
 
 type Mode = 'pomodoro' | 'shortBreak' | 'longBreak';
 
@@ -11,34 +12,35 @@ interface NextActionDialogProps {
 }
 
 export function NextActionDialog({ isOpen, onOpenChange, currentMode, onSelectAction }: NextActionDialogProps) {
+  const { t } = useTranslation();
   const isBreak = currentMode === 'shortBreak' || currentMode === 'longBreak';
 
   return (
     <ModernModal isOpen={isOpen} onClose={() => onOpenChange(false)}>
         <ModalHeader>
           <ModalTitle>
-            {isBreak ? 'Pausa Concluída!' : 'Sessão de Foco Concluída!'}
+            {isBreak ? t('nextActionDialog.breakTitle') : t('nextActionDialog.focusTitle')}
           </ModalTitle>
           <ModalDescription>
-            Ótimo trabalho! O que você gostaria de fazer agora?
+            {t('nextActionDialog.description')}
           </ModalDescription>
         </ModalHeader>
         <ModalBody>
           <div className="flex flex-col gap-3">
             {isBreak ? (
               <Button size="lg" onClick={() => onSelectAction('pomodoro')}>
-                Iniciar Sessão de Foco
+                {t('nextActionDialog.startFocus')}
               </Button>
             ) : (
               <>
                 <Button size="lg" onClick={() => onSelectAction('shortBreak')}>
-                  Iniciar Pausa Curta
+                  {t('nextActionDialog.startShortBreak')}
                 </Button>
                 <Button size="lg" variant="secondary" onClick={() => onSelectAction('longBreak')}>
-                  Iniciar Pausa Longa
+                  {t('nextActionDialog.startLongBreak')}
                 </Button>
                 <Button size="lg" variant="outline" onClick={() => onSelectAction('pomodoro')}>
-                  Continuar Focado (outro Pomodoro)
+                  {t('nextActionDialog.continueFocus')}
                 </Button>
               </>
             )}

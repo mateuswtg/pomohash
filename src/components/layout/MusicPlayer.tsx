@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Music, SkipForward } from 'lucide-react';
 import { musicLibrary, MusicTrack } from '@/lib/music';
+import { useTranslation } from 'react-i18next';
 
 export function MusicPlayer() {
+  const { t } = useTranslation();
   const [currentTrack, setCurrentTrack] = useState<MusicTrack | null>(null);
   const [activeCategory, setActiveCategory] = useState(musicLibrary[0].name);
 
@@ -32,16 +34,16 @@ export function MusicPlayer() {
       <PopoverContent className="w-80" align="end">
         <div className="grid gap-4">
           <div className="space-y-2">
-            <h4 className="font-medium leading-none">Player de Música</h4>
+            <h4 className="font-medium leading-none">{t('musicPlayer.title')}</h4>
             <p className="text-sm text-muted-foreground">
-              Escolha uma trilha sonora para sua sessão.
+              {t('musicPlayer.description')}
             </p>
           </div>
           <Tabs value={activeCategory} onValueChange={handleCategoryChange} className="w-full">
             <TabsList className="grid w-full grid-cols-3">
-              {musicLibrary.map(cat => (
-                <TabsTrigger key={cat.name} value={cat.name} className="text-xs px-1">{cat.name}</TabsTrigger>
-              ))}
+              <TabsTrigger value="Lofi Brasileiro" className="text-xs px-1">{t('musicPlayer.categoryLofi')}</TabsTrigger>
+              <TabsTrigger value="Meditação" className="text-xs px-1">{t('musicPlayer.categoryMeditation')}</TabsTrigger>
+              <TabsTrigger value="Ambiente" className="text-xs px-1">{t('musicPlayer.categoryAmbient')}</TabsTrigger>
             </TabsList>
             <div className="pt-4">
               {currentTrack ? (
@@ -60,14 +62,14 @@ export function MusicPlayer() {
                   <div className="flex justify-between items-center">
                     <p className="text-sm font-medium truncate">{currentTrack.title}</p>
                     <Button size="sm" variant="ghost" onClick={() => playRandomTrack(activeCategory)}>
-                      <SkipForward className="h-4 w-4 mr-2" /> Próxima
+                      <SkipForward className="h-4 w-4 mr-2" /> {t('musicPlayer.nextButton')}
                     </Button>
                   </div>
                 </div>
               ) : (
                 <div className="text-center text-sm text-muted-foreground py-8">
                   <Button onClick={() => playRandomTrack(activeCategory)}>
-                    Iniciar Player
+                    {t('musicPlayer.startButton')}
                   </Button>
                 </div>
               )}

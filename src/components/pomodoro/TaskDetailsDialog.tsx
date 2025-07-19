@@ -11,14 +11,7 @@ import { CalendarIcon } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { Task } from './TaskItem';
-
-const taskDetailsSchema = z.object({
-  text: z.string().min(1, 'O texto da tarefa não pode estar vazio.'),
-  notes: z.string().optional(),
-  due_date: z.date().optional().nullable(),
-});
-
-type TaskDetailsFormValues = z.infer<typeof taskDetailsSchema>;
+import { useTranslation } from 'react-i18next';
 
 interface TaskDetailsDialogProps {
   task: Task;
@@ -29,6 +22,16 @@ interface TaskDetailsDialogProps {
 }
 
 export function TaskDetailsDialog({ task, isOpen, onOpenChange, onSave, children }: TaskDetailsDialogProps) {
+  const { t } = useTranslation();
+
+  const taskDetailsSchema = z.object({
+    text: z.string().min(1, t('taskDetailsDialog.emptyTaskError')),
+    notes: z.string().optional(),
+    due_date: z.date().optional().nullable(),
+  });
+  
+  type TaskDetailsFormValues = z.infer<typeof taskDetailsSchema>;
+
   const { register, handleSubmit, setValue, watch, formState: { errors } } = useForm<TaskDetailsFormValues>({
     resolver: zodResolver(taskDetailsSchema),
     defaultValues: {
@@ -55,24 +58,24 @@ export function TaskDetailsDialog({ task, isOpen, onOpenChange, onSave, children
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="grid gap-4">
             <div className="space-y-2">
-              <h4 className="font-medium leading-none">Detalhes da Tarefa</h4>
+              <h4 className="font-medium leading-none">{t('taskDetailsDialog.title')}</h4>
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="text">Tarefa</Label>
+              <Label htmlFor="text">{t('taskDetailsDialog.taskLabel')}</Label>
               <Input id="text" {...register('text')} />
               {errors.text && <p className="text-sm text-red-500">{errors.text.message}</p>}
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="notes">Notas</Label>
-              <Textarea id="notes" {...register('notes')} placeholder="Adicione notas aqui..." />
+              <Label htmlFor="notes">{t('taskDetailsDialog.notesLabel')}</Label>
+              <Textarea id="notes" {...register('notes')} placeholder={t('taskDetailsDialog.notesPlaceholder')} />
             </div>
             <div className="grid gap-2">
-              <Label>Data de Entrega</Label>
+              <Label>{t('taskDetailsDialog.dueDateLabel')}</Label>
               <Popover>
                 <PopoverTrigger asChild>
                   <Button variant={"outline"} className={cn("w-full justify-start text-left font-normal", !dueDate && "text-muted-foreground")}>
                     <CalendarIcon className="mr-2 h-4 w-4" />
-                    {dueDate ? format(dueDate, "PPP") : <span>Escolha uma data</span>}
+                    {dueDate ? format(dueDate, "PPP") : <span>{t('taskDetailsDialog.dueDatePlaceholder')}</span>}
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent className="w-auto p-0">
@@ -81,8 +84,8 @@ export function TaskDetailsDialog({ task, isOpen, onOpenChange, onSave, children
               </Popover>
             </div>
             <div className="flex justify-end gap-2">
-              <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>Cancelar</Button>
-              <Button type="submit">Salvar</Button>
+              <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>{t('taskDetailsDialog.cancelButton')}</Button>
+              <Button type="submit">{t('taskDetailsDialog.saveButton')}</Button>
             </div>
           </div>
         </form>

@@ -9,8 +9,10 @@ import { useTheme } from '@/context/ThemeProvider';
 import { hexToHSL, generateSecondaryColor } from '@/lib/utils';
 import { Palette } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 
 export function ThemeCustomizer() {
+  const { t } = useTranslation();
   const { theme: currentTheme, setTheme, mode, setMode } = useTheme();
   const [customPrimaryHex, setCustomPrimaryHex] = useState('#E53E3E');
 
@@ -27,6 +29,16 @@ export function ThemeCustomizer() {
     }
   };
 
+  const themeTranslations: { [key: string]: string } = {
+    'Padrão': t('themeCustomizer.themeDefault'),
+    'Oceano': t('themeCustomizer.themeOcean'),
+    'Floresta': t('themeCustomizer.themeForest'),
+    'Pôr do Sol': t('themeCustomizer.themeSunset'),
+    'Lavanda': t('themeCustomizer.themeLavender'),
+    'Monocromático': t('themeCustomizer.themeMono'),
+    'Rosa': t('themeCustomizer.themePink'),
+  };
+
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -37,14 +49,14 @@ export function ThemeCustomizer() {
       <PopoverContent className="w-80" align="end">
         <div className="grid gap-4">
           <div className="space-y-2">
-            <h4 className="font-medium leading-none">Personalizar Aparência</h4>
+            <h4 className="font-medium leading-none">{t('themeCustomizer.title')}</h4>
             <p className="text-sm text-muted-foreground">
-              Ajuste o visual do aplicativo.
+              {t('themeCustomizer.description')}
             </p>
           </div>
           <div className="grid gap-6 pt-4">
             <div className="flex items-center justify-between rounded-lg border p-3">
-              <Label htmlFor="dark-mode" className="font-semibold text-sm">Modo Escuro</Label>
+              <Label htmlFor="dark-mode" className="font-semibold text-sm">{t('themeCustomizer.darkModeLabel')}</Label>
               <Switch
                 id="dark-mode"
                 checked={mode === 'dark'}
@@ -52,7 +64,7 @@ export function ThemeCustomizer() {
               />
             </div>
             <div>
-              <h4 className="font-semibold text-xs text-muted-foreground mb-3 uppercase tracking-wider">Temas</h4>
+              <h4 className="font-semibold text-xs text-muted-foreground mb-3 uppercase tracking-wider">{t('themeCustomizer.themesLabel')}</h4>
               <div className="grid grid-cols-4 gap-2">
                 {themes.map((theme) => (
                   <div key={theme.name} className="flex flex-col items-center gap-2 cursor-pointer" onClick={() => setTheme(theme)}>
@@ -62,15 +74,15 @@ export function ThemeCustomizer() {
                         <div style={{ background: `hsl(${theme.secondary})` }} className="w-1/2 h-full" />
                       </div>
                     </div>
-                    <span className="text-xs text-muted-foreground">{theme.name}</span>
+                    <span className="text-xs text-muted-foreground">{themeTranslations[theme.name] || theme.name}</span>
                   </div>
                 ))}
               </div>
             </div>
             <div className="border-t pt-4">
-              <h4 className="font-semibold text-xs text-muted-foreground mb-3 uppercase tracking-wider">Cor Personalizada</h4>
+              <h4 className="font-semibold text-xs text-muted-foreground mb-3 uppercase tracking-wider">{t('themeCustomizer.customColorLabel')}</h4>
               <div className="space-y-2">
-                <Label htmlFor="primary-color" className="text-sm">Cor Primária</Label>
+                <Label htmlFor="primary-color" className="text-sm">{t('themeCustomizer.primaryColorLabel')}</Label>
                 <Input id="primary-color" type="color" value={customPrimaryHex} onChange={(e) => handleColorChange(e.target.value)} className="h-10 p-1 w-full" />
               </div>
             </div>

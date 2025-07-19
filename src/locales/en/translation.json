@@ -107,5 +107,125 @@
       "confirm": "Yes, Delete"
     },
     "footerLink": "Pomodoro"
+  },
+  "nextActionDialog": {
+    "breakTitle": "Break Finished!",
+    "focusTitle": "Focus Session Complete!",
+    "description": "Great work! What would you like to do next?",
+    "startFocus": "Start Focus Session",
+    "startShortBreak": "Start Short Break",
+    "startLongBreak": "Start Long Break",
+    "continueFocus": "Continue Focusing (another Pomodoro)"
+  },
+  "pomodoroInfo": {
+    "title": "What is the Pomodoro Technique?",
+    "description": "A time management method to improve focus and productivity.",
+    "body": "The technique involves breaking work into focused intervals, traditionally 25 minutes long, separated by short breaks.",
+    "focusItem": "Focus (Pomodoro): Work on a single task without interruptions.",
+    "shortBreakItem": "Short Break: After a Pomodoro, take a 5-minute break.",
+    "longBreakItem": "Long Break: After four Pomodoros, take a longer break, from 15 to 30 minutes.",
+    "applyButton": "Use Recommended Times",
+    "appliedButton": "Settings Applied!",
+    "closeButton": "Got it!"
+  },
+  "settingsDialog": {
+    "title": "Timer Settings",
+    "durationLabel": "DURATION (MINUTES)",
+    "pomodoroLabel": "Pomodoro",
+    "shortBreakLabel": "Short Break",
+    "longBreakLabel": "Long Break",
+    "cycleModeLabel": "CYCLE MODE",
+    "cycleModeAuto": "Automatic",
+    "cycleModeConfirm": "With Confirmation",
+    "cycleModeSingle": "Single",
+    "soundLabel": "Enable notification sound?",
+    "saveButton": "Save"
+  },
+  "shareListDialog": {
+    "title": "Invite to \"{{listName}}\"",
+    "description": "Send an invitation to another user to collaborate.",
+    "usernameLabel": "Username",
+    "usernamePlaceholder": "Username",
+    "inviteErrorUserNotFound": "User not found.",
+    "inviteErrorSelf": "You cannot invite yourself.",
+    "inviteErrorAlreadyMember": "This user is already a member of this list.",
+    "inviteSuccessPending": "This user already has a pending invitation.",
+    "inviteSuccessResent": "Invitation resent to {{username}}!",
+    "inviteSuccessSent": "Invitation sent to {{username}}!"
+  },
+  "listSettingsDialog": {
+    "title": "List Settings",
+    "description": "Manage collaboration options.",
+    "sharedTimerLabel": "Shared Timer",
+    "sharedTimerDescription": "Synchronize the timer for everyone.",
+    "membersControlLabel": "Members can control",
+    "membersControlDescription": "Allow members to control the timer.",
+    "saveButton": "Save",
+    "savingButton": "Saving...",
+    "successSaveSettings": "Settings saved!"
+  },
+  "listMembersManager": {
+    "leaveListButton": "Leave List",
+    "errorFetchMembers": "Error fetching members.",
+    "successRemoveMember": "Member removed successfully.",
+    "successLeaveList": "You have left the list."
+  },
+  "addTaskForm": {
+    "placeholder": "Add a new task..."
+  },
+  "taskDetailsDialog": {
+    "title": "Task Details",
+    "taskLabel": "Task",
+    "emptyTaskError": "Task text cannot be empty.",
+    "notesLabel": "Notes",
+    "notesPlaceholder": "Add notes here...",
+    "dueDateLabel": "Due Date",
+    "dueDatePlaceholder": "Pick a date",
+    "cancelButton": "Cancel",
+    "saveButton": "Save"
+  },
+  "musicPlayer": {
+    "title": "Music Player",
+    "description": "Choose a soundtrack for your session.",
+    "categoryLofi": "Lofi",
+    "categoryMeditation": "Meditation",
+    "categoryAmbient": "Ambient",
+    "startButton": "Start Player",
+    "nextButton": "Next"
+  },
+  "themeCustomizer": {
+    "title": "Customize Appearance",
+    "description": "Adjust the look and feel of the app.",
+    "darkModeLabel": "Dark Mode",
+    "themesLabel": "THEMES",
+    "themeDefault": "Default",
+    "themeOcean": "Ocean",
+    "themeForest": "Forest",
+    "themeSunset": "Sunset",
+    "themeLavender": "Lavender",
+    "themeMono": "Mono",
+    "themePink": "Pink",
+    "customColorLabel": "CUSTOM COLOR",
+    "primaryColorLabel": "Primary Color"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "empty": "No new notifications.",
+    "invitationText": "<1>{{inviter}}</1> invited you to the list <3>{{listName}}</3>.",
+    "inviterUnknown": "Someone",
+    "listDeleted": "deleted",
+    "acceptButton": "Accept",
+    "declineButton": "Decline",
+    "errorFetch": "Error fetching invitations.",
+    "successNewInvite": "You have a new invitation!",
+    "errorAccept": "Error accepting invitation. Check your permissions.",
+    "errorRespond": "Error responding to invitation.",
+    "successAccepted": "Invitation accepted!",
+    "successDeclined": "Invitation declined!"
+  },
+  "notFound": {
+    "title": "404",
+    "description": "Oops! Page not found",
+    "homeLink": "Return to Home"
   }
 }

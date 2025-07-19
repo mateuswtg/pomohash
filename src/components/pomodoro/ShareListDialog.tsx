@@ -8,6 +8,7 @@ import { TaskList } from './TodoList';
 import { useAuth } from '@/context/AuthContext';
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
 import { Label } from '@/components/ui/label';
+import { useTranslation } from 'react-i18next';
 
 interface ShareListDialogProps {
   list: TaskList;
@@ -15,6 +16,7 @@ interface ShareListDialogProps {
 }
 
 export function ShareListDialog({ list, children }: ShareListDialogProps) {
+  const { t } = useTranslation();
   const { user: currentUser } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const [inviteUsername, setInviteUsername] = useState('');
@@ -26,39 +28,39 @@ export function ShareListDialog({ list, children }: ShareListDialogProps) {
 
     const { data: userToInvite, error: findError } = await supabase.from('profiles').select('id').eq('username', inviteUsername.trim()).single();
     if (findError || !userToInvite) {
-      showError('Usuário não encontrado.');
+      showError(t('shareListDialog.inviteErrorUserNotFound'));
       setLoading(false);
       return;
     }
     if (userToInvite.id === currentUser.id) {
-      showError('Você não pode convidar a si mesmo.');
+      showError(t('shareListDialog.inviteErrorSelf'));
       setLoading(false);
       return;
     }
     const { data: existingMember } = await supabase.from('list_members').select('user_id').eq('list_id', list.id).eq('user_id', userToInvite.id).single();
     if (existingMember) {
-      showError('Este usuário já é um membro desta lista.');
+      showError(t('shareListDialog.inviteErrorAlreadyMember'));
       setLoading(false);
       return;
     }
     const { data: existingInvitation, error: selectError } = await supabase.from('list_invitations').select('id, status').eq('list_id', list.id).eq('invitee_id', userToInvite.id).single();
     if (selectError && selectError.code !== 'PGRST116') {
-      showError(`Erro ao verificar convite: ${selectError.message}`);
+      showError(t('shareListDialog.inviteErrorCheck', { message: selectError.message }));
       setLoading(false);
       return;
     }
     if (existingInvitation) {
       if (existingInvitation.status === 'pending') {
-        showSuccess('Este usuário já tem um convite pendente.');
+        showSuccess(t('shareListDialog.inviteSuccessPending'));
       } else {
         const { error: updateError } = await supabase.from('list_invitations').update({ status: 'pending', inviter_id: currentUser.id }).eq('id', existingInvitation.id);
-        if (updateError) { showError(`Erro ao reenviar convite: ${updateError.message}`); } 
-        else { showSuccess(`Convite reenviado para ${inviteUsername}!`); setInviteUsername(''); setIsOpen(false); }
+        if (updateError) { showError(t('shareListDialog.inviteErrorResend', { message: updateError.message })); } 
+        else { showSuccess(t('shareListDialog.inviteSuccessResent', { username: inviteUsername })); setInviteUsername(''); setIsOpen(false); }
       }
     } else {
       const { error: insertError } = await supabase.from('list_invitations').insert({ list_id: list.id, inviter_id: currentUser.id, invitee_id: userToInvite.id });
-      if (insertError) { showError(`Erro ao enviar convite: ${insertError.message}`); } 
-      else { showSuccess(`Convite enviado para ${inviteUsername}!`); setInviteUsername(''); setIsOpen(false); }
+      if (insertError) { showError(t('shareListDialog.inviteErrorSend', { message: insertError.message })); } 
+      else { showSuccess(t('shareListDialog.inviteSuccessSent', { username: inviteUsername })); setInviteUsername(''); setIsOpen(false); }
     }
     setLoading(false);
   };
@@ -69,13 +71,13 @@ export function ShareListDialog({ list, children }: ShareListDialogProps) {
       <PopoverContent className="w-80" align="end">
         <div className="grid gap-4">
           <div className="space-y-2">
-            <h4 className="font-medium leading-none">Convidar para "{list.name}"</h4>
-            <p className="text-sm text-muted-foreground">Envie um convite para outro usuário colaborar.</p>
+            <h4 className="font-medium leading-none">{t('shareListDialog.title', { listName: list.name })}</h4>
+            <p className="text-sm text-muted-foreground">{t('shareListDialog.description')}</p>
           </div>
           <div className="grid gap-2">
-            <Label htmlFor="username">Nome de usuário</Label>
+            <Label htmlFor="username">{t('shareListDialog.usernameLabel')}</Label>
             <div className="flex items-center space-x-2">
-              <Input id="username" value={inviteUsername} onChange={(e) => setInviteUsername(e.target.value)} placeholder="Nome de usuário" />
+              <Input id="username" value={inviteUsername} onChange={(e) => setInviteUsername(e.target.value)} placeholder={t('shareListDialog.usernamePlaceholder')} />
               <Button onClick={handleInvite} disabled={loading} size="icon"><UserPlus className="h-4 w-4" /></Button>
             </div>
           </div>

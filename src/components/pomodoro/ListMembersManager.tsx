@@ -7,6 +7,7 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Skeleton } from '@/components/ui/skeleton';
 import { showError, showSuccess } from '@/utils/toast';
 import { X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface Member {
   user_id: string;
@@ -20,6 +21,7 @@ interface ListMembersManagerProps {
 }
 
 export function ListMembersManager({ list, onClose }: ListMembersManagerProps) {
+  const { t } = useTranslation();
   const { user: currentUser } = useAuth();
   const [members, setMembers] = useState<Member[]>([]);
   const [loading, setLoading] = useState(true);
@@ -28,12 +30,12 @@ export function ListMembersManager({ list, onClose }: ListMembersManagerProps) {
     setLoading(true);
     const { data, error } = await supabase.rpc('get_list_members', { p_list_id: list.id });
     if (error) {
-      showError('Erro ao buscar membros.');
+      showError(t('listMembersManager.errorFetchMembers'));
     } else {
       setMembers(data || []);
     }
     setLoading(false);
-  }, [list.id]);
+  }, [list.id, t]);
 
   useEffect(() => {
     fetchMembers();
@@ -46,9 +48,9 @@ export function ListMembersManager({ list, onClose }: ListMembersManagerProps) {
     });
 
     if (error) {
-      showError(`Erro ao remover membro: ${error.message}`);
+      showError(t('listMembersManager.errorRemoveMember', { message: error.message }));
     } else {
-      showSuccess('Membro removido com sucesso.');
+      showSuccess(t('listMembersManager.successRemoveMember'));
       fetchMembers(); // Refresh the list
     }
   };
@@ -62,9 +64,9 @@ export function ListMembersManager({ list, onClose }: ListMembersManagerProps) {
       .eq('user_id', currentUser.id);
 
     if (error) {
-      showError('Erro ao sair da lista.');
+      showError(t('listMembersManager.errorLeaveList'));
     } else {
-      showSuccess('Você saiu da lista.');
+      showSuccess(t('listMembersManager.successLeaveList'));
       onClose();
     }
   };
@@ -101,7 +103,7 @@ export function ListMembersManager({ list, onClose }: ListMembersManagerProps) {
       )}
       {!isOwner && (
         <Button variant="destructive" className="w-full" onClick={handleLeaveList}>
-          Sair da Lista
+          {t('listMembersManager.leaveListButton')}
         </Button>
       )}
     </div>

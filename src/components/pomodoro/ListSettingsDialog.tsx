@@ -7,6 +7,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { showError, showSuccess } from '@/utils/toast';
 import { PomodoroSettings } from './SettingsDialog';
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
+import { useTranslation } from 'react-i18next';
 
 interface ListSettingsDialogProps {
   list: TaskList;
@@ -16,6 +17,7 @@ interface ListSettingsDialogProps {
 }
 
 export function ListSettingsDialog({ list, children, onSettingsChange, pomodoroSettings }: ListSettingsDialogProps) {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [sharedTimerEnabled, setSharedTimerEnabled] = useState(list.shared_timer_enabled || false);
   const [membersCanControl, setMembersCanControl] = useState(list.members_can_control_timer || false);
@@ -33,7 +35,7 @@ export function ListSettingsDialog({ list, children, onSettingsChange, pomodoroS
     if (sharedTimerEnabled && !list.shared_timer_enabled) {
       const { error: stateError } = await supabase.from('shared_timer_states').insert({ list_id: list.id, time_remaining: pomodoroSettings.pomodoro * 60 });
       if (stateError && stateError.code !== '23505') {
-        showError(`Erro ao iniciar timer compartilhado: ${stateError.message}`);
+        showError(t('listSettingsDialog.errorInitSharedTimer', { message: stateError.message }));
         setIsSaving(false);
         return;
       }
@@ -41,9 +43,9 @@ export function ListSettingsDialog({ list, children, onSettingsChange, pomodoroS
     const { error } = await supabase.from('task_lists').update({ shared_timer_enabled: sharedTimerEnabled, members_can_control_timer: sharedTimerEnabled ? membersCanControl : false }).eq('id', list.id);
     setIsSaving(false);
     if (error) {
-      showError(`Erro ao salvar configurações: ${error.message}`);
+      showError(t('listSettingsDialog.errorSaveSettings', { message: error.message }));
     } else {
-      showSuccess('Configurações salvas!');
+      showSuccess(t('listSettingsDialog.successSaveSettings'));
       onSettingsChange();
       setIsOpen(false);
     }
@@ -55,27 +57,27 @@ export function ListSettingsDialog({ list, children, onSettingsChange, pomodoroS
       <PopoverContent className="w-80" align="end">
         <div className="grid gap-4">
           <div className="space-y-2">
-            <h4 className="font-medium leading-none">Configurações da Lista</h4>
-            <p className="text-sm text-muted-foreground">Gerencie as opções de colaboração.</p>
+            <h4 className="font-medium leading-none">{t('listSettingsDialog.title')}</h4>
+            <p className="text-sm text-muted-foreground">{t('listSettingsDialog.description')}</p>
           </div>
           <div className="grid gap-4 pt-2">
             <div className="flex items-center justify-between rounded-lg border p-3">
               <div>
-                <Label htmlFor="shared-timer" className="font-semibold text-sm">Timer Compartilhado</Label>
-                <p className="text-xs text-muted-foreground">Sincronizar o timer para todos.</p>
+                <Label htmlFor="shared-timer" className="font-semibold text-sm">{t('listSettingsDialog.sharedTimerLabel')}</Label>
+                <p className="text-xs text-muted-foreground">{t('listSettingsDialog.sharedTimerDescription')}</p>
               </div>
               <Switch id="shared-timer" checked={sharedTimerEnabled} onCheckedChange={setSharedTimerEnabled} />
             </div>
             <div className={`flex items-center justify-between rounded-lg border p-3 transition-opacity ${!sharedTimerEnabled ? 'opacity-50' : ''}`}>
               <div>
-                <Label htmlFor="members-control" className="font-semibold text-sm">Membros podem controlar</Label>
-                <p className="text-xs text-muted-foreground">Permitir que membros controlem o timer.</p>
+                <Label htmlFor="members-control" className="font-semibold text-sm">{t('listSettingsDialog.membersControlLabel')}</Label>
+                <p className="text-xs text-muted-foreground">{t('listSettingsDialog.membersControlDescription')}</p>
               </div>
               <Switch id="members-control" checked={membersCanControl} onCheckedChange={setMembersCanControl} disabled={!sharedTimerEnabled} />
             </div>
           </div>
           <div className="flex justify-end pt-2">
-            <Button onClick={handleSave} disabled={isSaving}>{isSaving ? 'Salvando...' : 'Salvar'}</Button>
+            <Button onClick={handleSave} disabled={isSaving}>{isSaving ? t('listSettingsDialog.savingButton') : t('listSettingsDialog.saveButton')}</Button>
           </div>
         </div>
       </PopoverContent>
