@@ -13,6 +13,12 @@ export interface Tag {
   color: string;
 }
 
+export interface Assignee {
+  id: string;
+  username: string;
+  full_name: string;
+}
+
 export interface Task {
   id: string;
   list_id: string;
@@ -23,6 +29,7 @@ export interface Task {
   start_date?: string | null;
   end_date?: string | null;
   tags?: Tag[];
+  assignee?: Assignee | null;
 }
 
 interface TaskItemProps {

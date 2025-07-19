@@ -8,6 +8,7 @@ import { Task } from '@/components/pomodoro/TaskItem';
 import { ArrowUp, ArrowDown } from 'lucide-react';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 
 interface TableViewProps {
   list: TaskList;
@@ -15,7 +16,7 @@ interface TableViewProps {
   onUpdateTask: (taskId: string, updates: Partial<Task>) => void;
 }
 
-type SortableColumn = 'text' | 'status' | 'start_date' | 'end_date';
+type SortableColumn = 'text' | 'status' | 'start_date' | 'end_date' | 'assignee';
 type SortDirection = 'asc' | 'desc';
 
 interface SortDescriptor {
@@ -33,12 +34,17 @@ export function TableView({ list, onToggleTask }: TableViewProps) {
       const { column, direction } = sortDescriptor;
       const dir = direction === 'asc' ? 1 : -1;
 
-      let first = a[column] as any;
-      let second = b[column] as any;
+      let first: any, second: any;
 
-      if (column === 'status') {
+      if (column === 'assignee') {
+        first = a.assignee?.full_name;
+        second = b.assignee?.full_name;
+      } else if (column === 'status') {
         first = statusOrder[a.status];
         second = statusOrder[b.status];
+      } else {
+        first = a[column as keyof Task];
+        second = b[column as keyof Task];
       }
       
       if (first === null || first === undefined) return 1 * dir;
@@ -81,6 +87,8 @@ export function TableView({ list, onToggleTask }: TableViewProps) {
     return <Badge variant={variants[status]}>{text[status]}</Badge>;
   };
 
+  const getInitials = (name: string) => name.split(' ').map(n => n[0]).join('').toUpperCase();
+
   return (
     <div className="border rounded-lg">
       <Table>
@@ -89,6 +97,7 @@ export function TableView({ list, onToggleTask }: TableViewProps) {
             <TableHead className="w-[50px]"></TableHead>
             <TableHead><SortableHeader column="text">Tarefa</SortableHeader></TableHead>
             <TableHead><SortableHeader column="status">Status</SortableHeader></TableHead>
+            <TableHead><SortableHeader column="assignee">Responsável</SortableHeader></TableHead>
             <TableHead><SortableHeader column="start_date">Início</SortableHeader></TableHead>
             <TableHead><SortableHeader column="end_date">Fim</SortableHeader></TableHead>
             <TableHead>Etiquetas</TableHead>
@@ -104,6 +113,18 @@ export function TableView({ list, onToggleTask }: TableViewProps) {
                 {task.text}
               </TableCell>
               <TableCell>{getStatusBadge(task.status)}</TableCell>
+              <TableCell>
+                {task.assignee ? (
+                  <div className="flex items-center gap-2">
+                    <Avatar className="h-6 w-6">
+                      <AvatarFallback>{getInitials(task.assignee.full_name)}</AvatarFallback>
+                    </Avatar>
+                    <span className="text-sm">{task.assignee.full_name}</span>
+                  </div>
+                ) : (
+                  <span className="text-muted-foreground text-sm">-</span>
+                )}
+              </TableCell>
               <TableCell>{task.start_date ? format(new Date(task.start_date + 'T00:00:00'), 'dd/MM/yyyy') : '-'}</TableCell>
               <TableCell>{task.end_date ? format(new Date(task.end_date + 'T00:00:00'), 'dd/MM/yyyy') : '-'}</TableCell>
               <TableCell>

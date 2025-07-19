@@ -1,4 +1,4 @@
-import { useForm } from 'react-hook-form';
+import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Button } from "@/components/ui/button";
@@ -14,12 +14,13 @@ import { Task } from './TaskItem';
 import { useTranslation } from 'react-i18next';
 import { TagManager } from './TagManager';
 import { Separator } from '../ui/separator';
+import { AssigneeSelector } from '../project/AssigneeSelector';
 
 interface TaskDetailsDialogProps {
   task: Task;
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
-  onSave: (taskId: string, updates: Partial<Task>) => void;
+  onSave: (taskId: string, updates: Partial<Task> & { assignee_id?: string | null }) => void;
   onTagsUpdate?: () => void;
   children: React.ReactNode;
 }
@@ -32,17 +33,19 @@ export function TaskDetailsDialog({ task, isOpen, onOpenChange, onSave, onTagsUp
     notes: z.string().optional(),
     start_date: z.date().optional().nullable(),
     end_date: z.date().optional().nullable(),
+    assignee_id: z.string().optional().nullable(),
   });
   
   type TaskDetailsFormValues = z.infer<typeof taskDetailsSchema>;
 
-  const { register, handleSubmit, setValue, watch, formState: { errors } } = useForm<TaskDetailsFormValues>({
+  const { register, handleSubmit, setValue, watch, control, formState: { errors } } = useForm<TaskDetailsFormValues>({
     resolver: zodResolver(taskDetailsSchema),
     defaultValues: {
       text: task.text,
       notes: task.notes || '',
       start_date: task.start_date ? new Date(task.start_date) : null,
       end_date: task.end_date ? new Date(task.end_date) : null,
+      assignee_id: task.assignee?.id,
     },
   });
 
@@ -75,6 +78,20 @@ export function TaskDetailsDialog({ task, isOpen, onOpenChange, onSave, onTagsUp
             <div className="grid gap-2">
               <Label htmlFor="notes">{t('taskDetailsDialog.notesLabel')}</Label>
               <Textarea id="notes" {...register('notes')} placeholder={t('taskDetailsDialog.notesPlaceholder')} />
+            </div>
+            <div className="grid gap-2">
+              <Label>Responsável</Label>
+              <Controller
+                control={control}
+                name="assignee_id"
+                render={({ field }) => (
+                  <AssigneeSelector
+                    listId={task.list_id}
+                    currentAssignee={task.assignee}
+                    onSelectAssignee={(assigneeId) => field.onChange(assigneeId)}
+                  />
+                )}
+              />
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="grid gap-2">

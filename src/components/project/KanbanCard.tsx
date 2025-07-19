@@ -3,6 +3,8 @@ import { CSS } from '@dnd-kit/utilities';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Task } from '@/components/pomodoro/TaskItem';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
 interface KanbanCardProps {
   task: Task;
@@ -16,23 +18,37 @@ export function KanbanCard({ task }: KanbanCardProps) {
     transition,
   };
 
+  const getInitials = (name: string) => name.split(' ').map(n => n[0]).join('').toUpperCase();
+
   return (
     <div ref={setNodeRef} style={style} {...attributes} {...listeners}>
       <Card className="mb-4 bg-muted/50">
-        <CardHeader className="p-3">
+        <CardHeader className="p-3 pb-2">
           <CardTitle className="text-sm font-medium">{task.text}</CardTitle>
         </CardHeader>
-        {task.tags && task.tags.length > 0 && (
-          <CardContent className="p-3 pt-0">
-            <div className="flex flex-wrap gap-1">
-              {task.tags.map(tag => (
-                <Badge key={tag.id} style={{ backgroundColor: tag.color, color: '#fff' }} className="px-1.5 py-0 text-xs">
-                  {tag.name}
-                </Badge>
-              ))}
-            </div>
-          </CardContent>
-        )}
+        <CardContent className="p-3 pt-0 flex justify-between items-end">
+          <div className="flex flex-wrap gap-1">
+            {task.tags?.map(tag => (
+              <Badge key={tag.id} style={{ backgroundColor: tag.color, color: '#fff' }} className="px-1.5 py-0 text-xs">
+                {tag.name}
+              </Badge>
+            ))}
+          </div>
+          {task.assignee && (
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger>
+                  <Avatar className="h-6 w-6">
+                    <AvatarFallback>{getInitials(task.assignee.full_name)}</AvatarFallback>
+                  </Avatar>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>{task.assignee.full_name}</p>
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+          )}
+        </CardContent>
       </Card>
     </div>
   );
