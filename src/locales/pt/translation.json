@@ -1,0 +1,17 @@
+{
+  "login": {
+    "title": "Acesse sua Conta",
+    "description": "Não tem uma conta?",
+    "signupLink": "Cadastre-se",
+    "identifierLabel": "E-mail ou Usuário",
+    "identifierPlaceholder": "seu@email.com ou seu_usuario",
+    "identifierRequired": "E-mail ou usuário é obrigatório.",
+    "passwordLabel": "Senha",
+    "passwordRequired": "Senha é obrigatória.",
+    "forgotPasswordLink": "Esqueceu a senha?",
+    "submitButton": "Entrar",
+    "submitButtonLoading": "Entrando...",
+    "invalidCredentialsError": "Credenciais inválidas.",
+    "successMessage": "Login realizado com sucesso!"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "login": {
+    "title": "Access Your Account",
+    "description": "Don't have an account?",
+    "signupLink": "Sign up",
+    "identifierLabel": "Email or Username",
+    "identifierPlaceholder": "your@email.com or your_username",
+    "identifierRequired": "Email or username is required.",
+    "passwordLabel": "Password",
+    "passwordRequired": "Password is required.",
+    "forgotPasswordLink": "Forgot password?",
+    "submitButton": "Sign In",
+    "submitButtonLoading": "Signing In...",
+    "invalidCredentialsError": "Invalid credentials.",
+    "successMessage": "Login successful!"
+  }
+}
