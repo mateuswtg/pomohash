@@ -8,6 +8,7 @@ import { SettingsProvider, useSettings } from '@/context/SettingsContext';
 import { KanbanView } from '@/components/project/KanbanView';
 import { TableView } from '@/components/project/TableView';
 import { CalendarView } from '@/components/project/CalendarView';
+import { ProjectChartsView } from '@/components/project/ProjectChartsView';
 
 const ProjectPageContent = () => {
   const {
@@ -62,6 +63,7 @@ const ProjectPageContent = () => {
                 <TabsTrigger value="kanban">Kanban</TabsTrigger>
                 <TabsTrigger value="table">Tabela</TabsTrigger>
                 <TabsTrigger value="calendar">Calendário</TabsTrigger>
+                <TabsTrigger value="charts">Gráficos</TabsTrigger>
                 <TabsTrigger value="gantt" disabled>Gantt (em breve)</TabsTrigger>
               </TabsList>
               <TabsContent value="list">
@@ -82,6 +84,9 @@ const ProjectPageContent = () => {
               </TabsContent>
               <TabsContent value="calendar" className="pt-4">
                 <CalendarView list={activeList} />
+              </TabsContent>
+              <TabsContent value="charts" className="pt-4">
+                <ProjectChartsView list={activeList} />
               </TabsContent>
             </Tabs>
           </CardContent>
