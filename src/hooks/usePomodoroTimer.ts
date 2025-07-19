@@ -4,6 +4,7 @@ import type { PomodoroSettings } from '@/components/pomodoro/SettingsDialog';
 import type { TaskList } from '@/components/pomodoro/TodoList';
 import { showError } from '@/utils/toast';
 import { useAuth } from '@/context/AuthContext';
+import { pushToDataLayer } from '@/lib/gtm';
 
 type Mode = 'pomodoro' | 'shortBreak' | 'longBreak';
 type SyncPreference = 'synced' | 'local';
@@ -94,6 +95,12 @@ export function usePomodoroTimer(
     } else if (isActive && time <= 0) {
       if (settings.soundEnabled) new Audio(NOTIFICATION_SOUND_URL).play().catch(e => console.error("Error playing sound:", e));
       
+      pushToDataLayer({
+        event_name: 'timer_completed',
+        timer_mode: mode,
+        pomodoros_completed: pomodoros + (mode === 'pomodoro' ? 1 : 0),
+      });
+
       const newPomodoroCount = mode === 'pomodoro' ? pomodoros + 1 : pomodoros;
       const nextBreakMode = newPomodoroCount > 0 && newPomodoroCount % 4 === 0 ? 'longBreak' : 'shortBreak';
       const nextMode = mode === 'pomodoro' ? nextBreakMode : 'pomodoro';
@@ -155,6 +162,11 @@ export function usePomodoroTimer(
   };
 
   const toggleTimer = () => {
+    pushToDataLayer({
+      event_name: 'timer_toggle',
+      timer_mode: mode,
+      timer_status: !isActive ? 'start' : 'pause',
+    });
     if (isEffectivelyShared) {
       if (!canControlSharedTimer) return showError("Você não tem permissão para controlar este timer.");
       // Optimistic update
@@ -166,6 +178,10 @@ export function usePomodoroTimer(
   };
 
   const switchMode = (newMode: Mode) => {
+    pushToDataLayer({
+      event_name: 'timer_switch_mode',
+      timer_mode: newMode,
+    });
     if (isEffectivelyShared) {
       if (!canControlSharedTimer) return;
       // Optimistic update
@@ -181,6 +197,10 @@ export function usePomodoroTimer(
   };
 
   const handleSelectNextAction = (selectedMode: Mode) => {
+    pushToDataLayer({
+      event_name: 'timer_next_action',
+      timer_mode: selectedMode,
+    });
     if (isEffectivelyShared) {
       if (!canControlSharedTimer) return;
       // Optimistic update

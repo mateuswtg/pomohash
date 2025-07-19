@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { showError, showSuccess } from '@/utils/toast';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { pushToDataLayer } from '@/lib/gtm';
 
 const SignUp = () => {
   const { t } = useTranslation();
@@ -34,7 +35,7 @@ const SignUp = () => {
 
   const onSubmit = async (values: SignUpFormValues) => {
     setLoading(true);
-    const { error } = await supabase.auth.signUp({
+    const { data, error } = await supabase.auth.signUp({
       email: values.email,
       password: values.password,
       options: {
@@ -52,6 +53,12 @@ const SignUp = () => {
     if (error) {
       showError(error.message);
     } else {
+      pushToDataLayer({
+        event_name: 'sign_up',
+        method: 'email',
+        user_id: data.user?.id,
+        referral_source: values.referralSource,
+      });
       showSuccess(t('signup.successMessage'));
       navigate('/');
     }
@@ -64,7 +71,7 @@ const SignUp = () => {
           <CardTitle className="text-center text-2xl font-bold text-foreground">{t('signup.title')}</CardTitle>
           <CardDescription className="text-center">
             {t('signup.description')}{' '}
-            <Link to="/login" className="text-primary hover:underline">
+            <Link to="/login" className="text-primary hover:underline" data-gtm-id="navigate-login-from-signup">
               {t('signup.loginLink')}
             </Link>
           </CardDescription>
@@ -101,8 +108,8 @@ const SignUp = () => {
               </div>
               <div className="space-y-2">
                 <Label>{t('signup.referralLabel')}</Label>
-                <Select onValueChange={(value) => setValue('referralSource', value)}>
-                  <SelectTrigger>
+                <Select onValueChange={(value) => setValue('referralSource', value)} {...register('referralSource')}>
+                  <SelectTrigger data-gtm-id="open-referral-source">
                     <SelectValue placeholder={t('signup.referralPlaceholder')} />
                   </SelectTrigger>
                   <SelectContent>
@@ -115,7 +122,7 @@ const SignUp = () => {
                 {errors.referralSource && <p className="text-sm text-red-500">{errors.referralSource.message}</p>}
               </div>
             </div>
-            <Button type="submit" className="w-full" disabled={loading}>
+            <Button type="submit" className="w-full" disabled={loading} data-gtm-id="submit-signup">
               {loading ? t('signup.submitButtonLoading') : t('signup.submitButton')}
             </Button>
           </form>

@@ -20,6 +20,8 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import { PomodoroInfo } from '../pomodoro/PomodoroInfo';
 import { MusicPlayer } from './MusicPlayer';
 import { useTranslation } from 'react-i18next';
+import { LanguageSelector } from './LanguageSelector';
+import { FeedbackButton } from './FeedbackButton';
 
 interface HeaderProps {
   showInfo?: boolean;
@@ -54,13 +56,15 @@ export function Header({ showInfo = false, onMenuClick }: HeaderProps) {
   return (
     <header className="absolute top-0 left-0 right-0 p-4 sm:p-6 flex justify-between items-center z-20">
       {isMobile ? (
-        <Button variant="ghost" size="icon" onClick={onMenuClick}>
+        <Button variant="ghost" size="icon" onClick={onMenuClick} data-gtm-id="open-mobile-menu">
           <Menu className="h-5 w-5" />
         </Button>
       ) : (
         <div /> 
       )}
       <div className="flex items-center gap-1 sm:gap-2">
+        <FeedbackButton />
+        <LanguageSelector />
         <MusicPlayer />
         <ThemeCustomizer />
         {showInfo && <PomodoroInfo />}
@@ -69,7 +73,7 @@ export function Header({ showInfo = false, onMenuClick }: HeaderProps) {
             <Notifications />
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                 <motion.button whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
+                 <motion.button whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }} data-gtm-id="open-user-menu">
                   <Avatar className="h-10 w-10 cursor-pointer">
                     <AvatarImage src={user.user_metadata?.avatar_url} alt={user.email} />
                     <AvatarFallback>{getInitials()}</AvatarFallback>
@@ -86,11 +90,11 @@ export function Header({ showInfo = false, onMenuClick }: HeaderProps) {
                   </div>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => navigate('/profile')} className="cursor-pointer">
+                <DropdownMenuItem onClick={() => navigate('/profile')} className="cursor-pointer" data-gtm-id="navigate-profile">
                   <UserIcon className="mr-2 h-4 w-4" />
                   <span>{t('header.profile')}</span>
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={handleLogout} className="cursor-pointer">
+                <DropdownMenuItem onClick={handleLogout} className="cursor-pointer" data-gtm-id="logout">
                   <LogOut className="mr-2 h-4 w-4" />
                   <span>{t('header.logout')}</span>
                 </DropdownMenuItem>
@@ -99,7 +103,7 @@ export function Header({ showInfo = false, onMenuClick }: HeaderProps) {
           </>
         ) : (
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <Button onClick={() => navigate('/login')} className="bg-primary hover:bg-primary/90 text-primary-foreground">
+            <Button onClick={() => navigate('/login')} className="bg-primary hover:bg-primary/90 text-primary-foreground" data-gtm-id="navigate-login">
               {t('header.login')}
             </Button>
           </motion.div>

@@ -1,0 +1,360 @@
+{
+    "exportFormatVersion": 2,
+    "exportTime": "2025-07-20 14:00:00",
+    "containerVersion": {
+        "path": "accounts/6304171075/containers/225325392/versions/0",
+        "accountId": "6304171075",
+        "containerId": "225325392",
+        "containerVersionId": "0",
+        "container": {
+            "path": "accounts/6304171075/containers/225325392",
+            "accountId": "6304171075",
+            "containerId": "225325392",
+            "name": "Pomodoro | pomodoro.perhash.com.br",
+            "publicId": "GTM-PBKT2QW2",
+            "usageContext": [
+                "WEB"
+            ],
+            "tagManagerUrl": "https://tagmanager.google.com/#/container/accounts/6304171075/containers/225325392/workspaces?apiLink=container"
+        },
+        "tag": [
+            {
+                "name": "GA4 - Base Config",
+                "type": "googtag",
+                "parameter": [
+                    {
+                        "type": "BOOLEAN",
+                        "key": "sendPageView",
+                        "value": "true"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "measurementId",
+                        "value": "{{GA4 - Measurement ID}}"
+                    }
+                ],
+                "firingTriggerId": [
+                    "2147479553"
+                ],
+                "tagFiringOption": "ONCE_PER_EVENT"
+            },
+            {
+                "name": "GA4 - Custom Events",
+                "type": "gaawe",
+                "parameter": [
+                    {
+                        "type": "TEMPLATE",
+                        "key": "eventName",
+                        "value": "{{DLV - event_name}}"
+                    },
+                    {
+                        "type": "MAP",
+                        "key": "eventParameters",
+                        "map": [
+                            {
+                                "type": "TEMPLATE",
+                                "key": "user_id",
+                                "value": "{{DLV - user_id}}"
+                            },
+                            {
+                                "type": "TEMPLATE",
+                                "key": "method",
+                                "value": "{{DLV - method}}"
+                            },
+                            {
+                                "type": "TEMPLATE",
+                                "key": "referral_source",
+                                "value": "{{DLV - referral_source}}"
+                            },
+                            {
+                                "type": "TEMPLATE",
+                                "key": "timer_mode",
+                                "value": "{{DLV - timer_mode}}"
+                            },
+                            {
+                                "type": "TEMPLATE",
+                                "key": "timer_status",
+                                "value": "{{DLV - timer_status}}"
+                            },
+                            {
+                                "type": "TEMPLATE",
+                                "key": "pomodoros_completed",
+                                "value": "{{DLV - pomodoros_completed}}"
+                            },
+                            {
+                                "type": "TEMPLATE",
+                                "key": "language",
+                                "value": "{{DLV - language}}"
+                            },
+                            {
+                                "type": "TEMPLATE",
+                                "key": "feedback_length",
+                                "value": "{{DLV - feedback_length}}"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "measurementId",
+                        "value": "{{GA4 - Measurement ID}}"
+                    }
+                ],
+                "firingTriggerId": [
+                    "1"
+                ]
+            }
+        ],
+        "variable": [
+            {
+                "name": "GA4 - Measurement ID",
+                "type": "c",
+                "parameter": [
+                    {
+                        "type": "TEMPLATE",
+                        "key": "value",
+                        "value": "G-XXXXXXXXXX"
+                    }
+                ]
+            },
+            {
+                "name": "DLV - event_name",
+                "type": "v",
+                "parameter": [
+                    {
+                        "type": "INTEGER",
+                        "key": "dataLayerVersion",
+                        "value": "2"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "setDefaultValue",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "name",
+                        "value": "event_name"
+                    }
+                ]
+            },
+            {
+                "name": "DLV - user_id",
+                "type": "v",
+                "parameter": [
+                    {
+                        "type": "INTEGER",
+                        "key": "dataLayerVersion",
+                        "value": "2"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "setDefaultValue",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "name",
+                        "value": "user_id"
+                    }
+                ]
+            },
+            {
+                "name": "DLV - method",
+                "type": "v",
+                "parameter": [
+                    {
+                        "type": "INTEGER",
+                        "key": "dataLayerVersion",
+                        "value": "2"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "setDefaultValue",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "name",
+                        "value": "method"
+                    }
+                ]
+            },
+            {
+                "name": "DLV - referral_source",
+                "type": "v",
+                "parameter": [
+                    {
+                        "type": "INTEGER",
+                        "key": "dataLayerVersion",
+                        "value": "2"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "setDefaultValue",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "name",
+                        "value": "referral_source"
+                    }
+                ]
+            },
+            {
+                "name": "DLV - timer_mode",
+                "type": "v",
+                "parameter": [
+                    {
+                        "type": "INTEGER",
+                        "key": "dataLayerVersion",
+                        "value": "2"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "setDefaultValue",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "name",
+                        "value": "timer_mode"
+                    }
+                ]
+            },
+            {
+                "name": "DLV - timer_status",
+                "type": "v",
+                "parameter": [
+                    {
+                        "type": "INTEGER",
+                        "key": "dataLayerVersion",
+                        "value": "2"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "setDefaultValue",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "name",
+                        "value": "timer_status"
+                    }
+                ]
+            },
+            {
+                "name": "DLV - pomodoros_completed",
+                "type": "v",
+                "parameter": [
+                    {
+                        "type": "INTEGER",
+                        "key": "dataLayerVersion",
+                        "value": "2"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "setDefaultValue",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "name",
+                        "value": "pomodoros_completed"
+                    }
+                ]
+            },
+            {
+                "name": "DLV - language",
+                "type": "v",
+                "parameter": [
+                    {
+                        "type": "INTEGER",
+                        "key": "dataLayerVersion",
+                        "value": "2"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "setDefaultValue",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "name",
+                        "value": "language"
+                    }
+                ]
+            },
+            {
+                "name": "DLV - feedback_length",
+                "type": "v",
+                "parameter": [
+                    {
+                        "type": "INTEGER",
+                        "key": "dataLayerVersion",
+                        "value": "2"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "setDefaultValue",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "name",
+                        "value": "feedback_length"
+                    }
+                ]
+            }
+        ],
+        "trigger": [
+            {
+                "name": "All Pages",
+                "type": "PAGEVIEW",
+                "fingerprint": "1752966875544"
+            },
+            {
+                "name": "Trigger - Custom Event",
+                "type": "CUSTOM_EVENT",
+                "customEventFilter": [
+                    {
+                        "type": "EQUALS",
+                        "parameter": [
+                            {
+                                "type": "TEMPLATE",
+                                "key": "arg0",
+                                "value": "{{_event}}"
+                            },
+                            {
+                                "type": "TEMPLATE",
+                                "key": "arg1",
+                                "value": "custom_event"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "builtInVariable": [
+            {
+                "type": "PAGE_URL",
+                "name": "Page URL"
+            },
+            {
+                "type": "PAGE_HOSTNAME",
+                "name": "Page Hostname"
+            },
+            {
+                "type": "PAGE_PATH",
+                "name": "Page Path"
+            },
+            {
+                "type": "REFERRER",
+                "name": "Referrer"
+            },
+            {
+                "type": "EVENT",
+                "name": "Event"
+            }
+        ]
+    }
+}

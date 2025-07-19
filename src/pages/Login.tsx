@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { showError, showSuccess } from '@/utils/toast';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { pushToDataLayer } from '@/lib/gtm';
 
 const loginFormSchema = z.object({
   identifier: z.string(),
@@ -62,7 +63,7 @@ const Login = () => {
       emailToLogin = data;
     }
 
-    const { error } = await supabase.auth.signInWithPassword({
+    const { data, error } = await supabase.auth.signInWithPassword({
       email: emailToLogin,
       password: values.password,
     });
@@ -71,6 +72,11 @@ const Login = () => {
     if (error) {
       showError(t('login.invalidCredentialsError'));
     } else {
+      pushToDataLayer({
+        event_name: 'login',
+        method: 'email',
+        user_id: data.user?.id,
+      });
       showSuccess(t('login.successMessage'));
       navigate('/');
     }
@@ -83,7 +89,7 @@ const Login = () => {
           <CardTitle className="text-center text-2xl font-bold text-foreground">{t('login.title')}</CardTitle>
           <CardDescription className="text-center">
             {t('login.description')}{' '}
-            <Link to="/signup" className="text-primary hover:underline">
+            <Link to="/signup" className="text-primary hover:underline" data-gtm-id="navigate-signup-from-login">
               {t('login.signupLink')}
             </Link>
           </CardDescription>
@@ -98,14 +104,14 @@ const Login = () => {
             <div className="space-y-2">
                 <div className="flex items-center justify-between">
                     <Label htmlFor="password">{t('login.passwordLabel')}</Label>
-                    <Link to="/forgot-password" className="text-sm text-primary hover:underline">
+                    <Link to="/forgot-password" className="text-sm text-primary hover:underline" data-gtm-id="navigate-forgot-password">
                         {t('login.forgotPasswordLink')}
                     </Link>
                 </div>
               <Input id="password" type="password" {...register('password')} />
               {errors.password && <p className="text-sm text-red-500">{errors.password.message}</p>}
             </div>
-            <Button type="submit" className="w-full" disabled={loading}>
+            <Button type="submit" className="w-full" disabled={loading} data-gtm-id="submit-login">
               {loading ? t('login.submitButtonLoading') : t('login.submitButton')}
             </Button>
           </form>
