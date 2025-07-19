@@ -10,21 +10,24 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { showError, showSuccess } from '@/utils/toast';
 import { useState } from 'react';
-
-const signUpSchema = z.object({
-  fullName: z.string().min(3, 'Nome completo deve ter no mínimo 3 caracteres.'),
-  username: z.string().min(3, 'Usuário deve ter no mínimo 3 caracteres.'),
-  email: z.string().email('E-mail inválido.'),
-  password: z.string().min(6, 'A senha deve ter no mínimo 6 caracteres.'),
-  dateOfBirth: z.string().refine((val) => !isNaN(Date.parse(val)), { message: "Data de nascimento inválida." }),
-  referralSource: z.string({ required_error: "Por favor, selecione uma opção." }),
-});
-
-type SignUpFormValues = z.infer<typeof signUpSchema>;
+import { useTranslation } from 'react-i18next';
 
 const SignUp = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
+
+  const signUpSchema = z.object({
+    fullName: z.string().min(3, t('signup.fullNameMinChars')),
+    username: z.string().min(3, t('signup.usernameMinChars')),
+    email: z.string().email(t('signup.invalidEmail')),
+    password: z.string().min(6, t('signup.passwordMinChars')),
+    dateOfBirth: z.string().refine((val) => !isNaN(Date.parse(val)), { message: t('signup.invalidDob') }),
+    referralSource: z.string({ required_error: t('signup.referralRequired') }),
+  });
+
+  type SignUpFormValues = z.infer<typeof signUpSchema>;
+
   const { register, handleSubmit, setValue, formState: { errors } } = useForm<SignUpFormValues>({
     resolver: zodResolver(signUpSchema),
   });
@@ -49,7 +52,7 @@ const SignUp = () => {
     if (error) {
       showError(error.message);
     } else {
-      showSuccess('Conta criada com sucesso! Verifique seu e-mail para confirmação.');
+      showSuccess(t('signup.successMessage'));
       navigate('/');
     }
   };
@@ -58,11 +61,11 @@ const SignUp = () => {
     <div className="min-h-screen flex items-center justify-center p-4 bg-background">
       <Card className="w-full max-w-lg bg-muted/50 border-border/50 backdrop-blur-sm">
         <CardHeader>
-          <CardTitle className="text-center text-2xl font-bold text-foreground">Crie sua Conta</CardTitle>
+          <CardTitle className="text-center text-2xl font-bold text-foreground">{t('signup.title')}</CardTitle>
           <CardDescription className="text-center">
-            Já tem uma conta?{' '}
+            {t('signup.description')}{' '}
             <Link to="/login" className="text-primary hover:underline">
-              Faça login
+              {t('signup.loginLink')}
             </Link>
           </CardDescription>
         </CardHeader>
@@ -70,50 +73,50 @@ const SignUp = () => {
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="fullName">Nome Completo</Label>
+                <Label htmlFor="fullName">{t('signup.fullNameLabel')}</Label>
                 <Input id="fullName" {...register('fullName')} />
                 {errors.fullName && <p className="text-sm text-red-500">{errors.fullName.message}</p>}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="username">Usuário</Label>
+                <Label htmlFor="username">{t('signup.usernameLabel')}</Label>
                 <Input id="username" {...register('username')} />
                 {errors.username && <p className="text-sm text-red-500">{errors.username.message}</p>}
               </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="email">E-mail</Label>
+              <Label htmlFor="email">{t('signup.emailLabel')}</Label>
               <Input id="email" type="email" {...register('email')} />
               {errors.email && <p className="text-sm text-red-500">{errors.email.message}</p>}
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">Senha</Label>
+              <Label htmlFor="password">{t('signup.passwordLabel')}</Label>
               <Input id="password" type="password" {...register('password')} />
               {errors.password && <p className="text-sm text-red-500">{errors.password.message}</p>}
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="dateOfBirth">Data de Nascimento</Label>
+                <Label htmlFor="dateOfBirth">{t('signup.dobLabel')}</Label>
                 <Input id="dateOfBirth" type="date" {...register('dateOfBirth')} />
                 {errors.dateOfBirth && <p className="text-sm text-red-500">{errors.dateOfBirth.message}</p>}
               </div>
               <div className="space-y-2">
-                <Label>Onde ouviu falar da Perhash?</Label>
+                <Label>{t('signup.referralLabel')}</Label>
                 <Select onValueChange={(value) => setValue('referralSource', value)}>
                   <SelectTrigger>
-                    <SelectValue placeholder="Selecione uma opção" />
+                    <SelectValue placeholder={t('signup.referralPlaceholder')} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="social_media">Redes Sociais</SelectItem>
-                    <SelectItem value="friends">Amigos</SelectItem>
-                    <SelectItem value="google">Busca no Google</SelectItem>
-                    <SelectItem value="other">Outro</SelectItem>
+                    <SelectItem value="social_media">{t('signup.referralOptions.social_media')}</SelectItem>
+                    <SelectItem value="friends">{t('signup.referralOptions.friends')}</SelectItem>
+                    <SelectItem value="google">{t('signup.referralOptions.google')}</SelectItem>
+                    <SelectItem value="other">{t('signup.referralOptions.other')}</SelectItem>
                   </SelectContent>
                 </Select>
                 {errors.referralSource && <p className="text-sm text-red-500">{errors.referralSource.message}</p>}
               </div>
             </div>
             <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? 'Criando conta...' : 'Criar Conta'}
+              {loading ? t('signup.submitButtonLoading') : t('signup.submitButton')}
             </Button>
           </form>
         </CardContent>

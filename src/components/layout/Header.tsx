@@ -19,6 +19,7 @@ import { ThemeCustomizer } from './ThemeCustomizer';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { PomodoroInfo } from '../pomodoro/PomodoroInfo';
 import { MusicPlayer } from './MusicPlayer';
+import { useTranslation } from 'react-i18next';
 
 interface HeaderProps {
   showInfo?: boolean;
@@ -26,6 +27,7 @@ interface HeaderProps {
 }
 
 export function Header({ showInfo = false, onMenuClick }: HeaderProps) {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const { profile } = useProfile();
   const navigate = useNavigate();
@@ -86,11 +88,11 @@ export function Header({ showInfo = false, onMenuClick }: HeaderProps) {
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={() => navigate('/profile')} className="cursor-pointer">
                   <UserIcon className="mr-2 h-4 w-4" />
-                  <span>Perfil</span>
+                  <span>{t('header.profile')}</span>
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={handleLogout} className="cursor-pointer">
                   <LogOut className="mr-2 h-4 w-4" />
-                  <span>Sair</span>
+                  <span>{t('header.logout')}</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -98,7 +100,7 @@ export function Header({ showInfo = false, onMenuClick }: HeaderProps) {
         ) : (
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
             <Button onClick={() => navigate('/login')} className="bg-primary hover:bg-primary/90 text-primary-foreground">
-              Fazer Login
+              {t('header.login')}
             </Button>
           </motion.div>
         )}

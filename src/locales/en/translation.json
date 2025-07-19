@@ -13,5 +13,99 @@
     "submitButtonLoading": "Signing In...",
     "invalidCredentialsError": "Invalid credentials.",
     "successMessage": "Login successful!"
+  },
+  "signup": {
+    "title": "Create Your Account",
+    "description": "Already have an account?",
+    "loginLink": "Log in",
+    "fullNameLabel": "Full Name",
+    "fullNameMinChars": "Full name must be at least 3 characters.",
+    "usernameLabel": "Username",
+    "usernameMinChars": "Username must be at least 3 characters.",
+    "emailLabel": "Email",
+    "invalidEmail": "Invalid email.",
+    "passwordLabel": "Password",
+    "passwordMinChars": "Password must be at least 6 characters.",
+    "dobLabel": "Date of Birth",
+    "invalidDob": "Invalid date of birth.",
+    "referralLabel": "Where did you hear about us?",
+    "referralPlaceholder": "Select an option",
+    "referralRequired": "Please select an option.",
+    "referralOptions": {
+      "social_media": "Social Media",
+      "friends": "Friends",
+      "google": "Google Search",
+      "other": "Other"
+    },
+    "submitButton": "Create Account",
+    "submitButtonLoading": "Creating account...",
+    "successMessage": "Account created successfully! Check your email for confirmation."
+  },
+  "forgotPassword": {
+    "title": "Recover Password",
+    "description": "Enter your email to receive instructions.",
+    "emailLabel": "Email",
+    "emailPlaceholder": "your@email.com",
+    "invalidEmail": "Invalid email.",
+    "submitButton": "Send Instructions",
+    "submitButtonLoading": "Sending...",
+    "backToLogin": "Remembered your password?",
+    "loginLink": "Log in",
+    "successMessage": "Password reset instructions have been sent to your email."
+  },
+  "updatePassword": {
+    "title": "Set Your New Password",
+    "passwordLabel": "New Password",
+    "passwordMinChars": "New password must be at least 6 characters.",
+    "submitButton": "Save New Password",
+    "submitButtonLoading": "Saving...",
+    "successMessage": "Password updated successfully!"
+  },
+  "profile": {
+    "title": "Your Profile",
+    "description": "Update your personal information.",
+    "emailLabel": "Email",
+    "usernameLabel": "Username",
+    "usernameMinChars": "Username must be at least 3 characters.",
+    "fullNameLabel": "Full Name",
+    "fullNameMinChars": "Full name must be at least 3 characters.",
+    "submitButton": "Save Changes",
+    "submitButtonLoading": "Saving...",
+    "backToPomodoro": "Back to Pomodoro",
+    "loadError": "Error loading profile.",
+    "updateSuccess": "Profile updated successfully!"
+  },
+  "header": {
+    "profile": "Profile",
+    "logout": "Logout",
+    "login": "Login"
+  },
+  "pomodoro": {
+    "tabs": {
+      "pomodoro": "Pomodoro",
+      "shortBreak": "Short Break",
+      "longBreak": "Long Break"
+    },
+    "startButton": "START",
+    "pauseButton": "PAUSE",
+    "session": "Session",
+    "loginPrompt": "Enjoying the app? <1>Log in</1> or <3>create an account</3> to save your tasks and access them from anywhere."
+  },
+  "sidebar": {
+    "title": "My Lists",
+    "createListPopover": {
+      "title": "Create New List",
+      "description": "Give your new list a name.",
+      "label": "List Name",
+      "placeholder": "E.g., Studies",
+      "cancel": "Cancel",
+      "create": "Create"
+    },
+    "deleteListPopover": {
+      "title": "Confirm Deletion",
+      "description": "Delete the list \"{{listName}}\"?",
+      "confirm": "Yes, Delete"
+    },
+    "footerLink": "Pomodoro"
   }
 }

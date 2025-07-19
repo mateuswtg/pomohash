@@ -11,18 +11,20 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { showSuccess, showError } from '@/utils/toast';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Link } from 'react-router-dom';
-
-const profileSchema = z.object({
-  username: z.string().min(3, 'Usuário deve ter no mínimo 3 caracteres.'),
-  full_name: z.string().min(3, 'Nome completo deve ter no mínimo 3 caracteres.'),
-});
-
-type ProfileFormValues = z.infer<typeof profileSchema>;
+import { useTranslation } from 'react-i18next';
 
 const Profile = () => {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+
+  const profileSchema = z.object({
+    username: z.string().min(3, t('profile.usernameMinChars')),
+    full_name: z.string().min(3, t('profile.fullNameMinChars')),
+  });
+
+  type ProfileFormValues = z.infer<typeof profileSchema>;
 
   const { register, handleSubmit, reset, formState: { errors } } = useForm<ProfileFormValues>({
     resolver: zodResolver(profileSchema),
@@ -39,14 +41,14 @@ const Profile = () => {
         .single();
       
       if (error) {
-        showError('Erro ao carregar perfil.');
+        showError(t('profile.loadError'));
       } else if (data) {
         reset(data);
       }
       setLoading(false);
     };
     fetchProfile();
-  }, [user, reset]);
+  }, [user, reset, t]);
 
   const onSubmit = async (values: ProfileFormValues) => {
     if (!user) return;
@@ -60,7 +62,7 @@ const Profile = () => {
     if (error) {
       showError(error.message);
     } else {
-      showSuccess('Perfil atualizado com sucesso!');
+      showSuccess(t('profile.updateSuccess'));
     }
   };
 
@@ -68,9 +70,9 @@ const Profile = () => {
     <div className="min-h-screen flex items-center justify-center p-4 bg-background">
       <Card className="w-full max-w-md bg-muted/50 border-border/50 backdrop-blur-sm">
         <CardHeader>
-          <CardTitle className="text-center text-2xl font-bold text-foreground">Seu Perfil</CardTitle>
+          <CardTitle className="text-center text-2xl font-bold text-foreground">{t('profile.title')}</CardTitle>
           <CardDescription className="text-center">
-            Atualize suas informações pessoais.
+            {t('profile.description')}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -83,27 +85,27 @@ const Profile = () => {
           ) : (
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="email">E-mail</Label>
+                <Label htmlFor="email">{t('profile.emailLabel')}</Label>
                 <Input id="email" type="email" value={user?.email || ''} disabled />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="username">Usuário</Label>
+                <Label htmlFor="username">{t('profile.usernameLabel')}</Label>
                 <Input id="username" {...register('username')} />
                 {errors.username && <p className="text-sm text-red-500">{errors.username.message}</p>}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="full_name">Nome Completo</Label>
+                <Label htmlFor="full_name">{t('profile.fullNameLabel')}</Label>
                 <Input id="full_name" {...register('full_name')} />
                 {errors.full_name && <p className="text-sm text-red-500">{errors.full_name.message}</p>}
               </div>
               <Button type="submit" className="w-full" disabled={saving}>
-                {saving ? 'Salvando...' : 'Salvar Alterações'}
+                {saving ? t('profile.submitButtonLoading') : t('profile.submitButton')}
               </Button>
             </form>
           )}
            <div className="mt-4 text-center text-sm">
             <Link to="/" className="underline text-primary">
-              Voltar para o Pomodoro
+              {t('profile.backToPomodoro')}
             </Link>
           </div>
         </CardContent>

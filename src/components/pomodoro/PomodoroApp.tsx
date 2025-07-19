@@ -14,6 +14,7 @@ import { usePomodoroTimer } from '@/hooks/usePomodoroTimer';
 import { ActiveListHeader } from './ActiveListHeader';
 import useLocalStorage from '@/hooks/useLocalStorage';
 import { SyncToggle } from './SyncToggle';
+import { useTranslation, Trans } from 'react-i18next';
 
 type SyncPreference = 'synced' | 'local';
 
@@ -40,6 +41,7 @@ export function PomodoroApp({
   settings,
   onSaveSettings,
 }: PomodoroAppProps) {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const [syncPrefs, setSyncPrefs] = useLocalStorage<Record<string, SyncPreference>>('list-sync-preferences', {});
 
@@ -94,9 +96,9 @@ export function PomodoroApp({
           
           <Tabs value={currentMode} onValueChange={(value) => switchMode(value as 'pomodoro' | 'shortBreak' | 'longBreak')} className="w-full">
             <TabsList className="grid w-full grid-cols-3" style={{ pointerEvents: controlsDisabled ? 'none' : 'auto', opacity: controlsDisabled ? 0.7 : 1 }}>
-              <TabsTrigger value="pomodoro">Pomodoro</TabsTrigger>
-              <TabsTrigger value="shortBreak">Pausa Curta</TabsTrigger>
-              <TabsTrigger value="longBreak">Pausa Longa</TabsTrigger>
+              <TabsTrigger value="pomodoro">{t('pomodoro.tabs.pomodoro')}</TabsTrigger>
+              <TabsTrigger value="shortBreak">{t('pomodoro.tabs.shortBreak')}</TabsTrigger>
+              <TabsTrigger value="longBreak">{t('pomodoro.tabs.longBreak')}</TabsTrigger>
             </TabsList>
           </Tabs>
 
@@ -115,12 +117,12 @@ export function PomodoroApp({
 
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="w-full">
             <Button onClick={toggleTimer} disabled={controlsDisabled} className={`w-full text-2xl font-bold py-8 rounded-lg transition-all duration-300 ${currentIsActive ? 'bg-muted text-muted-foreground hover:bg-muted/80' : 'bg-primary text-primary-foreground hover:bg-primary/90'}`}>
-              {currentIsActive ? 'PAUSAR' : 'INICIAR'}
+              {currentIsActive ? t('pomodoro.pauseButton') : t('pomodoro.startButton')}
             </Button>
           </motion.div>
 
           <div className="text-center text-lg text-muted-foreground">
-            Sessão #{currentPomodoros + 1}
+            {t('pomodoro.session')} #{currentPomodoros + 1}
           </div>
           
           <div className="w-full space-y-4">
@@ -133,7 +135,11 @@ export function PomodoroApp({
             <TodoList list={activeList} onAddTask={onAddTask} onToggleTask={onToggleTask} onDeleteTask={onDeleteTask} onUpdateTask={onUpdateTask} />
             {!user && (
                <div className="text-center text-muted-foreground text-sm pt-6 border-t mt-4">
-                <p className="mb-2">Gostando do app? <Link to="/login" className="underline text-primary">Faça login</Link> ou <Link to="/signup" className="underline text-primary">crie uma conta</Link> para salvar suas tarefas e acessá-las de qualquer lugar.</p>
+                <p className="mb-2">
+                  <Trans i18nKey="pomodoro.loginPrompt">
+                    Gostando do app? <Link to="/login" className="underline text-primary">Faça login</Link> ou <Link to="/signup" className="underline text-primary">crie uma conta</Link> para salvar suas tarefas e acessá-las de qualquer lugar.
+                  </Trans>
+                </p>
               </div>
             )}
           </div>

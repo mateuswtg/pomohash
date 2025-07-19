@@ -13,5 +13,99 @@
     "submitButtonLoading": "Entrando...",
     "invalidCredentialsError": "Credenciais inválidas.",
     "successMessage": "Login realizado com sucesso!"
+  },
+  "signup": {
+    "title": "Crie sua Conta",
+    "description": "Já tem uma conta?",
+    "loginLink": "Faça login",
+    "fullNameLabel": "Nome Completo",
+    "fullNameMinChars": "Nome completo deve ter no mínimo 3 caracteres.",
+    "usernameLabel": "Usuário",
+    "usernameMinChars": "Usuário deve ter no mínimo 3 caracteres.",
+    "emailLabel": "E-mail",
+    "invalidEmail": "E-mail inválido.",
+    "passwordLabel": "Senha",
+    "passwordMinChars": "A senha deve ter no mínimo 6 caracteres.",
+    "dobLabel": "Data de Nascimento",
+    "invalidDob": "Data de nascimento inválida.",
+    "referralLabel": "Onde ouviu falar da gente?",
+    "referralPlaceholder": "Selecione uma opção",
+    "referralRequired": "Por favor, selecione uma opção.",
+    "referralOptions": {
+      "social_media": "Redes Sociais",
+      "friends": "Amigos",
+      "google": "Busca no Google",
+      "other": "Outro"
+    },
+    "submitButton": "Criar Conta",
+    "submitButtonLoading": "Criando conta...",
+    "successMessage": "Conta criada com sucesso! Verifique seu e-mail para confirmação."
+  },
+  "forgotPassword": {
+    "title": "Recuperar Senha",
+    "description": "Digite seu e-mail para receber as instruções.",
+    "emailLabel": "E-mail",
+    "emailPlaceholder": "seu@email.com",
+    "invalidEmail": "E-mail inválido.",
+    "submitButton": "Enviar Instruções",
+    "submitButtonLoading": "Enviando...",
+    "backToLogin": "Lembrou a senha?",
+    "loginLink": "Fazer login",
+    "successMessage": "Instruções para redefinir a senha foram enviadas para o seu e-mail."
+  },
+  "updatePassword": {
+    "title": "Defina sua Nova Senha",
+    "passwordLabel": "Nova Senha",
+    "passwordMinChars": "A nova senha deve ter no mínimo 6 caracteres.",
+    "submitButton": "Salvar Nova Senha",
+    "submitButtonLoading": "Salvando...",
+    "successMessage": "Senha atualizada com sucesso!"
+  },
+  "profile": {
+    "title": "Seu Perfil",
+    "description": "Atualize suas informações pessoais.",
+    "emailLabel": "E-mail",
+    "usernameLabel": "Usuário",
+    "usernameMinChars": "Usuário deve ter no mínimo 3 caracteres.",
+    "fullNameLabel": "Nome Completo",
+    "fullNameMinChars": "Nome completo deve ter no mínimo 3 caracteres.",
+    "submitButton": "Salvar Alterações",
+    "submitButtonLoading": "Salvando...",
+    "backToPomodoro": "Voltar para o Pomodoro",
+    "loadError": "Erro ao carregar perfil.",
+    "updateSuccess": "Perfil atualizado com sucesso!"
+  },
+  "header": {
+    "profile": "Perfil",
+    "logout": "Sair",
+    "login": "Fazer Login"
+  },
+  "pomodoro": {
+    "tabs": {
+      "pomodoro": "Pomodoro",
+      "shortBreak": "Pausa Curta",
+      "longBreak": "Pausa Longa"
+    },
+    "startButton": "INICIAR",
+    "pauseButton": "PAUSAR",
+    "session": "Sessão",
+    "loginPrompt": "Gostando do app? <1>Faça login</1> ou <3>crie uma conta</3> para salvar suas tarefas e acessá-las de qualquer lugar."
+  },
+  "sidebar": {
+    "title": "Minhas Listas",
+    "createListPopover": {
+      "title": "Criar Nova Lista",
+      "description": "Dê um nome para sua nova lista.",
+      "label": "Nome da Lista",
+      "placeholder": "Ex: Estudos",
+      "cancel": "Cancelar",
+      "create": "Criar"
+    },
+    "deleteListPopover": {
+      "title": "Confirmar Exclusão",
+      "description": "Excluir a lista \"{{listName}}\"?",
+      "confirm": "Sim, Excluir"
+    },
+    "footerLink": "Pomodoro"
   }
 }

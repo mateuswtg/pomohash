@@ -9,6 +9,7 @@ import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useTranslation } from 'react-i18next';
 
 interface SidebarProps {
   lists: TaskList[];
@@ -21,6 +22,7 @@ interface SidebarProps {
 }
 
 export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDeleteList, isLoading, className }: SidebarProps) {
+  const { t } = useTranslation();
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [newListName, setNewListName] = useState('');
 
@@ -37,7 +39,7 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
       {/* Header */}
       <div className="p-4 pb-2">
         <div className="flex justify-between items-center">
-          <h2 className="text-lg font-semibold px-2">Minhas Listas</h2>
+          <h2 className="text-lg font-semibold px-2">{t('sidebar.title')}</h2>
           <Popover open={isCreateOpen} onOpenChange={setIsCreateOpen}>
             <PopoverTrigger asChild>
               <Button variant="ghost" size="icon">
@@ -47,22 +49,22 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
             <PopoverContent className="w-72 mr-4">
               <div className="grid gap-4">
                 <div className="space-y-1">
-                  <h4 className="font-medium leading-none">Criar Nova Lista</h4>
-                  <p className="text-sm text-muted-foreground">Dê um nome para sua nova lista.</p>
+                  <h4 className="font-medium leading-none">{t('sidebar.createListPopover.title')}</h4>
+                  <p className="text-sm text-muted-foreground">{t('sidebar.createListPopover.description')}</p>
                 </div>
                 <div className="grid gap-2">
-                  <Label htmlFor="new-list-name">Nome da Lista</Label>
+                  <Label htmlFor="new-list-name">{t('sidebar.createListPopover.label')}</Label>
                   <Input
                     id="new-list-name"
                     value={newListName}
                     onChange={(e) => setNewListName(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && handleCreate()}
-                    placeholder="Ex: Estudos"
+                    placeholder={t('sidebar.createListPopover.placeholder')}
                   />
                 </div>
                 <div className="flex justify-end gap-2">
-                  <Button variant="ghost" onClick={() => setIsCreateOpen(false)}>Cancelar</Button>
-                  <Button onClick={handleCreate}>Criar</Button>
+                  <Button variant="ghost" onClick={() => setIsCreateOpen(false)}>{t('sidebar.createListPopover.cancel')}</Button>
+                  <Button onClick={handleCreate}>{t('sidebar.createListPopover.create')}</Button>
                 </div>
               </div>
             </PopoverContent>
@@ -110,13 +112,13 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
                     <PopoverContent className="w-60 mr-4">
                       <div className="grid gap-4">
                         <div className="space-y-1">
-                          <h4 className="font-medium leading-none">Confirmar Exclusão</h4>
+                          <h4 className="font-medium leading-none">{t('sidebar.deleteListPopover.title')}</h4>
                           <p className="text-sm text-muted-foreground">
-                            Excluir a lista "{list.name}"?
+                            {t('sidebar.deleteListPopover.description', { listName: list.name })}
                           </p>
                         </div>
                         <Button variant="destructive" className="w-full" onClick={() => onDeleteList(list.id)}>
-                          Sim, Excluir
+                          {t('sidebar.deleteListPopover.confirm')}
                         </Button>
                       </div>
                     </PopoverContent>
@@ -131,7 +133,7 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
       {/* Footer */}
       <div className="p-4 border-t">
         <Link to="/" className="text-xl font-bold text-foreground px-2">
-          Pomodoro
+          {t('sidebar.footerLink')}
         </Link>
       </div>
     </aside>
