@@ -6,6 +6,7 @@ import { TodoList } from '@/components/pomodoro/TodoList';
 import { ActiveListHeader } from '@/components/pomodoro/ActiveListHeader';
 import { SettingsProvider, useSettings } from '@/context/SettingsContext';
 import { KanbanView } from '@/components/project/KanbanView';
+import { TableView } from '@/components/project/TableView';
 
 const ProjectPageContent = () => {
   const {
@@ -58,6 +59,7 @@ const ProjectPageContent = () => {
               <TabsList>
                 <TabsTrigger value="list">Tarefas</TabsTrigger>
                 <TabsTrigger value="kanban">Kanban</TabsTrigger>
+                <TabsTrigger value="table">Tabela</TabsTrigger>
                 <TabsTrigger value="gantt" disabled>Gantt (em breve)</TabsTrigger>
               </TabsList>
               <TabsContent value="list">
@@ -72,6 +74,9 @@ const ProjectPageContent = () => {
               </TabsContent>
               <TabsContent value="kanban" className="pt-4">
                 <KanbanView list={activeList} onUpdateTask={handleUpdateTask} />
+              </TabsContent>
+              <TabsContent value="table" className="pt-4">
+                <TableView list={activeList} onToggleTask={handleToggleTask} onUpdateTask={handleUpdateTask} />
               </TabsContent>
             </Tabs>
           </CardContent>

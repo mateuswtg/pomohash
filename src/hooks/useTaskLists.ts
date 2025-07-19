@@ -112,7 +112,7 @@ export function useTaskLists() {
       const { error } = await supabase.from('tasks').insert({ list_id: activeListId, text: taskText });
       if (error) showError(`Erro ao adicionar tarefa: ${error.message}`);
     } else {
-      const newTask: Task = { id: crypto.randomUUID(), list_id: activeListId, text: taskText, completed: false };
+      const newTask: Task = { id: crypto.randomUUID(), list_id: activeListId, text: taskText, completed: false, status: 'todo' };
       const updatedLists = lists.map(list => 
         list.id === activeListId ? { ...list, tasks: [...list.tasks, newTask] } : list
       );
