@@ -227,5 +227,59 @@
   },
   "focusListSelector": {
     "placeholder": "Selecione uma lista para focar..."
+  },
+  "login": {
+    "title": "Bem-vindo de volta",
+    "description": "Não tem uma conta?",
+    "signupLink": "Cadastre-se",
+    "identifierLabel": "E-mail ou Nome de Usuário",
+    "identifierPlaceholder": "voce@exemplo.com",
+    "identifierRequired": "E-mail ou nome de usuário é obrigatório.",
+    "passwordLabel": "Senha",
+    "passwordRequired": "Senha é obrigatória.",
+    "forgotPasswordLink": "Esqueceu a senha?",
+    "submitButton": "Entrar",
+    "submitButtonLoading": "Entrando...",
+    "invalidCredentialsError": "Credenciais inválidas. Por favor, verifique seu e-mail/nome de usuário e senha.",
+    "successMessage": "Bem-vindo de volta!"
+  },
+  "signup": {
+    "title": "Criar uma Conta",
+    "description": "Já tem uma conta?",
+    "loginLink": "Faça login",
+    "fullNameLabel": "Nome Completo",
+    "fullNameMinChars": "O nome completo deve ter pelo menos 3 caracteres.",
+    "usernameLabel": "Nome de Usuário",
+    "usernameMinChars": "O nome de usuário deve ter pelo menos 3 caracteres.",
+    "emailLabel": "E-mail",
+    "invalidEmail": "Endereço de e-mail inválido.",
+    "passwordLabel": "Senha",
+    "passwordMinChars": "A senha deve ter pelo menos 6 caracteres.",
+    "dobLabel": "Data de Nascimento",
+    "invalidDob": "Data de nascimento inválida.",
+    "referralLabel": "Como você nos conheceu?",
+    "referralPlaceholder": "Selecione uma opção",
+    "referralRequired": "Por favor, selecione uma opção.",
+    "referralOptions": {
+      "social_media": "Redes Sociais",
+      "friends": "Amigos/Família",
+      "google": "Pesquisa Google",
+      "other": "Outro"
+    },
+    "submitButton": "Cadastrar",
+    "submitButtonLoading": "Cadastrando...",
+    "successMessage": "Conta criada! Por favor, verifique seu e-mail para confirmar."
+  },
+  "forgotPassword": {
+    "title": "Esqueceu a Senha",
+    "description": "Digite seu e-mail para receber um link de redefinição de senha.",
+    "emailLabel": "E-mail",
+    "emailPlaceholder": "voce@exemplo.com",
+    "invalidEmail": "Endereço de e-mail inválido.",
+    "submitButton": "Enviar Link de Redefinição",
+    "submitButtonLoading": "Enviando...",
+    "successMessage": "Link de redefinição de senha enviado! Verifique seu e-mail.",
+    "backToLogin": "Lembrou sua senha?",
+    "loginLink": "Faça login"
   }
 }

@@ -56,7 +56,7 @@ const UpdatePassword = () => {
         <Card className="bg-card/80 border-border/50 backdrop-blur-lg shadow-2xl">
           <CardHeader>
             <div className="text-center mb-4">
-              <Link to="/" className="text-3xl font-bold text-primary">
+              <Link to="/" className="text-3xl font-bold text-primary uppercase" style={{ fontFamily: 'Impact, sans-serif' }}>
                 Pomo#
               </Link>
             </div>
