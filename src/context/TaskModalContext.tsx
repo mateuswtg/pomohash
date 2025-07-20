@@ -1,6 +1,7 @@
-import { createContext, useContext, useState, ReactNode } from 'react';
+import { createContext, useContext, useState, ReactNode, useMemo } from 'react';
 import { Task } from '@/components/pomodoro/TaskItem';
 import { TaskDetailsModal } from '@/components/pomodoro/TaskDetailsModal';
+import { TaskList } from '@/components/pomodoro/TodoList';
 
 interface TaskModalContextType {
   openModal: (task: Task) => void;
@@ -20,9 +21,10 @@ interface TaskModalProviderProps {
   children: ReactNode;
   onSaveTask: (taskId: string, updates: Partial<Task>) => void;
   onTagsUpdate: () => void;
+  activeList: TaskList | null;
 }
 
-export const TaskModalProvider = ({ children, onSaveTask, onTagsUpdate }: TaskModalProviderProps) => {
+export const TaskModalProvider = ({ children, onSaveTask, onTagsUpdate, activeList }: TaskModalProviderProps) => {
   const [editingTask, setEditingTask] = useState<Task | null>(null);
 
   const openModal = (task: Task) => {
@@ -32,6 +34,17 @@ export const TaskModalProvider = ({ children, onSaveTask, onTagsUpdate }: TaskMo
   const closeModal = () => {
     setEditingTask(null);
   };
+
+  const allCategories = useMemo(() => {
+    if (!activeList) return [];
+    const categories = new Set<string>();
+    activeList.tasks.forEach(task => {
+      if (task.category) {
+        categories.add(task.category);
+      }
+    });
+    return Array.from(categories).sort();
+  }, [activeList]);
 
   const value = { openModal };
 
@@ -45,6 +58,7 @@ export const TaskModalProvider = ({ children, onSaveTask, onTagsUpdate }: TaskMo
           task={editingTask}
           onSave={onSaveTask}
           onTagsUpdate={onTagsUpdate}
+          allCategories={allCategories}
         >
           <></>
         </TaskDetailsModal>

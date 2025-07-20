@@ -77,9 +77,9 @@ const AppWithLayout = () => {
 };
 
 const AppRoutes = () => {
-  const { handleUpdateTask, fetchLists } = useTaskList();
+  const { handleUpdateTask, fetchLists, activeList } = useTaskList();
   return (
-    <TaskModalProvider onSaveTask={handleUpdateTask} onTagsUpdate={fetchLists}>
+    <TaskModalProvider onSaveTask={handleUpdateTask} onTagsUpdate={fetchLists} activeList={activeList}>
       <Suspense fallback={<PageLoader />}>
         <Routes>
           {/* Public Routes without layout */}

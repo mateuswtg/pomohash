@@ -19,6 +19,7 @@ import { Separator } from '../ui/separator';
 import { AssigneeSelector } from '../project/AssigneeSelector';
 import { useState, useEffect, useMemo } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { CategorySelector } from './CategorySelector';
 
 interface TaskDetailsModalProps {
   task: Task;
@@ -27,9 +28,10 @@ interface TaskDetailsModalProps {
   onSave: (taskId: string, updates: Partial<Task> & { assignee_id?: string | null }) => void;
   onTagsUpdate?: () => void;
   children: React.ReactNode;
+  allCategories: string[];
 }
 
-export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpdate, children }: TaskDetailsModalProps) {
+export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpdate, children, allCategories }: TaskDetailsModalProps) {
   const { t } = useTranslation();
   const [members, setMembers] = useState<Assignee[]>([]);
 
@@ -107,7 +109,17 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
           <div className="grid grid-cols-2 gap-4">
             <div className="grid gap-2">
               <Label htmlFor="category">Categoria</Label>
-              <Input id="category" {...register('category')} placeholder="Ex: Trabalho, Estudo..." />
+              <Controller
+                control={control}
+                name="category"
+                render={({ field }) => (
+                  <CategorySelector
+                    allCategories={allCategories}
+                    value={field.value || ''}
+                    onChange={field.onChange}
+                  />
+                )}
+              />
             </div>
             <div className="grid gap-2">
               <Label>{t('taskDetails.priorityLabel')}</Label>

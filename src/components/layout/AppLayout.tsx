@@ -10,6 +10,8 @@ import { GlobalMusicPlayer } from './GlobalMusicPlayer';
 import { useView } from '@/context/ViewContext';
 import { PomodoroTimer } from '../pomodoro/PomodoroTimer';
 import { FocusListSelector } from './FocusListSelector';
+import { useTheme } from '@/context/ThemeProvider';
+import { hslToHex, parseHslString } from '@/lib/utils';
 
 interface AppLayoutProps {
   children: React.ReactNode;
@@ -27,6 +29,7 @@ export function AppLayout({ children, lists, activeListId, onSelectList, onCreat
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const { time, mode, formatTime, toggleTimer } = usePomodoro();
   const { viewMode } = useView();
+  const { theme } = useTheme();
 
   useEffect(() => {
     document.title = `${formatTime(time)} - ${mode === 'pomodoro' ? 'Foco' : 'Pausa'}`;
@@ -42,6 +45,24 @@ export function AppLayout({ children, lists, activeListId, onSelectList, onCreat
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [toggleTimer]);
+
+  useEffect(() => {
+    const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    if (!favicon) return;
+
+    const hslParts = parseHslString(theme.primary);
+    if (!hslParts) return;
+
+    const hexColor = hslToHex(hslParts.h, hslParts.s, hslParts.l);
+
+    const svgTemplate = `<svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="20" fill="${hexColor}"/><text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" font-family="Impact, sans-serif" font-size="70" fill="white" dy=".05em">P</text></svg>`;
+
+    const newFaviconHref = `data:image/svg+xml;base64,${btoa(svgTemplate)}`;
+    
+    if (favicon.href !== newFaviconHref) {
+      favicon.href = newFaviconHref;
+    }
+  }, [theme]);
 
   const sidebarContent = (
     <Sidebar
