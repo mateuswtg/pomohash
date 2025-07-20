@@ -59,7 +59,7 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
   };
 
   return (
-    <aside className={cn("h-full grid grid-rows-[auto_auto_1fr_auto] bg-background/80 backdrop-blur-xl", className)}>
+    <aside className={cn("h-full flex flex-col bg-background/80 backdrop-blur-xl", className)}>
       {/* Header */}
       <div className="p-4 pb-2">
         <div className="flex justify-between items-center">
@@ -128,7 +128,7 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
       )}
       
       {/* Scrollable List */}
-      <div className="overflow-y-auto px-4 pt-2">
+      <div className="flex-grow overflow-y-auto px-4 pt-2">
         <nav className="grid items-start gap-1">
           {isLoading ? (
             <div className="space-y-2 pt-2">
