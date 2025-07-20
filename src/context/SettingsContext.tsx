@@ -1,6 +1,14 @@
 import { createContext, useContext, ReactNode } from 'react';
 import useLocalStorage from '@/hooks/useLocalStorage';
-import { PomodoroSettings } from '@/components/pomodoro/SettingsDialog';
+
+export interface PomodoroSettings {
+  pomodoro: number;
+  shortBreak: number;
+  longBreak: number;
+  cycleMode: 'auto' | 'confirm' | 'single';
+  soundEnabled: boolean;
+  browserNotificationsEnabled: boolean;
+}
 
 interface SettingsContextType {
   settings: PomodoroSettings;

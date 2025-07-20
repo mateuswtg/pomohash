@@ -12,7 +12,7 @@ import { DragEndEvent } from '@dnd-kit/core';
 import { KanbanStageManager } from '@/components/project/KanbanStageManager';
 import { Button } from '@/components/ui/button';
 import { ReportView } from '@/components/project/ReportView';
-import { PomodoroSettings } from '../pomodoro/SettingsDialog';
+import { PomodoroSettings } from '@/context/SettingsContext';
 import { Task } from '../pomodoro/TaskItem';
 import { useTranslation } from 'react-i18next';
 import { FilterBar } from './FilterBar';

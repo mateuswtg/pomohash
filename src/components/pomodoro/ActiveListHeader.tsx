@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { TaskList } from './TodoList';
-import { PomodoroSettings } from './SettingsDialog';
+import { PomodoroSettings } from '@/context/SettingsContext';
 import { EditableText } from '@/components/ui/EditableText';
 import { Button } from '@/components/ui/button';
 import { Share2, Users, Settings, Archive } from 'lucide-react';

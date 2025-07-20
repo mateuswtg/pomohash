@@ -5,7 +5,7 @@ import { Label } from "@/components/ui/label";
 import { TaskList } from './TodoList';
 import { supabase } from '@/integrations/supabase/client';
 import { showError, showSuccess } from '@/utils/toast';
-import { PomodoroSettings } from './SettingsDialog';
+import { PomodoroSettings } from '@/context/SettingsContext';
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
 import { useTranslation } from 'react-i18next';
 

@@ -12,7 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { LogOut, User as UserIcon, Menu } from 'lucide-react';
+import { LogOut, User as UserIcon, Menu, Settings } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Notifications } from './Notifications';
 import { ThemeCustomizer } from './ThemeCustomizer';
@@ -100,6 +100,10 @@ export function Header({ showInfo = false, onMenuClick, lists }: HeaderProps) {
               <DropdownMenuItem onClick={() => navigate('/profile')} className="cursor-pointer" data-gtm-id="navigate-profile">
                 <UserIcon className="mr-2 h-4 w-4" />
                 <span>{t('header.profile')}</span>
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => navigate('/settings')} className="cursor-pointer" data-gtm-id="navigate-settings">
+                <Settings className="mr-2 h-4 w-4" />
+                <span>{t('header.settings', 'Configurações')}</span>
               </DropdownMenuItem>
               <DropdownMenuItem onClick={handleLogout} className="cursor-pointer" data-gtm-id="logout">
                 <LogOut className="mr-2 h-4 w-4" />
