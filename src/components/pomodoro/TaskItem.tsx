@@ -6,6 +6,8 @@ import { cn } from "@/lib/utils";
 import { TaskDetailsDialog } from './TaskDetailsDialog';
 import { format, isPast, isToday } from 'date-fns';
 import { Badge } from '@/components/ui/badge';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
 export interface Tag {
   id: string;
@@ -49,6 +51,8 @@ interface TaskItemProps {
 
 export function TaskItem({ task, onToggleComplete, onDeleteTask, onUpdateTask, onTagsUpdate }: TaskItemProps) {
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
+
+  const getInitials = (name: string) => name ? name.split(' ').map(n => n[0]).join('').toUpperCase() : '';
 
   const DateRange = () => {
     if (!task.start_date && !task.end_date) return null;
@@ -100,16 +104,32 @@ export function TaskItem({ task, onToggleComplete, onDeleteTask, onUpdateTask, o
           >
             {task.text}
           </label>
-          <div className="flex items-center gap-2">
-            <DateRange />
-            {task.tags && task.tags.length > 0 && (
-              <div className="flex items-center gap-1">
-                {task.tags.map(tag => (
-                  <Badge key={tag.id} style={{ backgroundColor: tag.color, color: '#fff' }} className="px-1.5 py-0 text-xs">
-                    {tag.name}
-                  </Badge>
-                ))}
-              </div>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <DateRange />
+              {task.tags && task.tags.length > 0 && (
+                <div className="flex items-center gap-1">
+                  {task.tags.map(tag => (
+                    <Badge key={tag.id} style={{ backgroundColor: tag.color, color: '#fff' }} className="px-1.5 py-0 text-xs">
+                      {tag.name}
+                    </Badge>
+                  ))}
+                </div>
+              )}
+            </div>
+            {task.assignee && (
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger>
+                    <Avatar className="h-5 w-5">
+                      <AvatarFallback>{getInitials(task.assignee.full_name)}</AvatarFallback>
+                    </Avatar>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>{task.assignee.full_name}</p>
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
             )}
           </div>
         </div>

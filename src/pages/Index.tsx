@@ -4,15 +4,17 @@ import { AppLayout } from '@/components/layout/AppLayout';
 import { useTaskLists } from '@/hooks/useTaskLists';
 import { SettingsProvider, useSettings } from '@/context/SettingsContext';
 import { PomodoroSettings } from '@/components/pomodoro/SettingsDialog';
-import ProjectPage from './ProjectPage';
+import { ProjectView } from '@/components/project/ProjectView';
 
-const PomodoroPageContent = () => {
+const IndexContent = () => {
   const {
     lists,
+    setLists,
     activeList,
     activeListId,
     loading,
     setActiveListId,
+    fetchLists,
     handleCreateList,
     handleDeleteList,
     handleAddTask,
@@ -20,7 +22,6 @@ const PomodoroPageContent = () => {
     handleDeleteTask,
     handleUpdateTask,
     handleRenameList,
-    fetchLists,
   } = useTaskLists();
 
   const { settings, setSettings } = useSettings();
@@ -29,42 +30,54 @@ const PomodoroPageContent = () => {
     setSettings(newSettings);
   };
 
-  if (activeList?.list_type === 'project') {
-    return <ProjectPage />;
-  }
-
   return (
-    <GridBackground>
-      <AppLayout
-        lists={lists}
-        activeListId={activeListId}
-        onSelectList={setActiveListId}
-        onCreateList={handleCreateList}
-        onDeleteList={handleDeleteList}
-        isLoading={loading}
-        showInfo
-      >
-        <PomodoroApp 
-          key={activeListId} // Re-mount component when list changes
+    <AppLayout
+      lists={lists}
+      activeListId={activeListId}
+      onSelectList={setActiveListId}
+      onCreateList={handleCreateList}
+      onDeleteList={handleDeleteList}
+      isLoading={loading}
+      showInfo={activeList?.list_type !== 'project'}
+    >
+      {activeList?.list_type === 'project' ? (
+        <ProjectView
+          key={activeListId}
+          lists={lists}
+          setLists={setLists}
           activeList={activeList}
-          onAddTask={handleAddTask}
-          onToggleTask={handleToggleTask}
-          onDeleteTask={handleDeleteTask}
-          onUpdateTask={handleUpdateTask}
-          onRenameList={handleRenameList}
-          onListSettingsChange={fetchLists}
           settings={settings}
-          onSaveSettings={handleSaveSettings}
+          fetchLists={fetchLists}
+          handleAddTask={handleAddTask}
+          handleToggleTask={handleToggleTask}
+          handleDeleteTask={handleDeleteTask}
+          handleUpdateTask={handleUpdateTask}
+          handleRenameList={handleRenameList}
         />
-      </AppLayout>
-    </GridBackground>
+      ) : (
+        <GridBackground>
+          <PomodoroApp 
+            key={activeListId}
+            activeList={activeList}
+            onAddTask={handleAddTask}
+            onToggleTask={handleToggleTask}
+            onDeleteTask={handleDeleteTask}
+            onUpdateTask={handleUpdateTask}
+            onRenameList={handleRenameList}
+            onListSettingsChange={fetchLists}
+            settings={settings}
+            onSaveSettings={handleSaveSettings}
+          />
+        </GridBackground>
+      )}
+    </AppLayout>
   );
 }
 
 const Index = () => {
   return (
     <SettingsProvider>
-      <PomodoroPageContent />
+      <IndexContent />
     </SettingsProvider>
   );
 };
