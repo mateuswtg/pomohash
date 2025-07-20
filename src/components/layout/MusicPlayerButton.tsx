@@ -7,10 +7,10 @@ interface MusicPlayerButtonProps {
 }
 
 export function MusicPlayerButton({ onClick }: MusicPlayerButtonProps) {
-  const { setIsPlayerVisible } = useMusic();
+  const { openPlayer } = useMusic();
 
   const handleClick = () => {
-    setIsPlayerVisible(true);
+    openPlayer();
     onClick?.();
   };
 
