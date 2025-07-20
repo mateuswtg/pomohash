@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import useLocalStorage from '@/hooks/useLocalStorage';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/context/AuthContext';
-import { showError } from '@/utils/toast';
+import { showError, showSuccess } from '@/utils/toast';
 import type { TaskList } from '@/components/pomodoro/TodoList';
 import type { Task } from '@/components/pomodoro/TaskItem';
 
@@ -179,6 +179,27 @@ export function useTaskLists() {
     }
   };
 
+  const handleArchiveCompleted = async () => {
+    if (!activeListId) return;
+    if (user) {
+      const { error } = await supabase.rpc('archive_completed_tasks', { p_list_id: activeListId });
+      if (error) {
+        showError(`Erro ao arquivar tarefas: ${error.message}`);
+      } else {
+        showSuccess('Tarefas concluídas foram arquivadas.');
+        fetchLists();
+      }
+    } else {
+      const updatedLists = lists.map(list => 
+        list.id === activeListId 
+          ? { ...list, tasks: list.tasks.filter(t => !t.completed) } 
+          : list
+      );
+      setLists(updatedLists);
+      showSuccess('Tarefas concluídas foram removidas.');
+    }
+  };
+
   return {
     lists,
     setLists,
@@ -194,5 +215,6 @@ export function useTaskLists() {
     handleDeleteTask,
     handleUpdateTask,
     handleRenameList,
+    handleArchiveCompleted,
   };
 }

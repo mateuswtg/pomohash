@@ -29,6 +29,7 @@ interface PomodoroAppProps {
   onListSettingsChange: () => void;
   settings: PomodoroSettings;
   onSaveSettings: (newSettings: PomodoroSettings) => void;
+  onArchiveCompleted: () => void;
 }
 
 export function PomodoroApp({
@@ -41,6 +42,7 @@ export function PomodoroApp({
   onListSettingsChange,
   settings,
   onSaveSettings,
+  onArchiveCompleted,
 }: PomodoroAppProps) {
   const { t } = useTranslation();
   const { user } = useAuth();
@@ -67,6 +69,22 @@ export function PomodoroApp({
     document.title = `${formatTime(currentTime)} - ${currentMode === 'pomodoro' ? 'Foco' : 'Pausa'}`;
   }, [currentTime, currentMode, formatTime]);
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        toggleTimer();
+      }
+      if (e.key.toLowerCase() === 'n') {
+        e.preventDefault();
+        const input = document.getElementById('add-task-input');
+        input?.focus();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [toggleTimer]);
+
   const handleSyncToggle = (isSynced: boolean) => {
     if (!activeList) return;
     setSyncPrefs(prev => ({
@@ -76,6 +94,10 @@ export function PomodoroApp({
   };
 
   const timeString = formatTime(currentTime);
+  const totalDuration = settings[currentMode] * 60;
+  const progress = (totalDuration - currentTime) / totalDuration;
+  const circumference = 2 * Math.PI * 140;
+  const strokeDashoffset = circumference * (1 - progress);
 
   if (!activeList) {
     return (
@@ -109,17 +131,25 @@ export function PomodoroApp({
             </div>
           )}
           
-          <div className="relative w-64 h-64 md:w-72 md:h-72 flex items-center justify-center">
-            <motion.div 
-              key={currentMode} 
-              initial={{ opacity: 0, scale: 0.95 }} 
-              animate={{ opacity: 0.1, scale: 1 }} 
-              transition={{ duration: 0.5, ease: 'easeOut' }}
-              className={`absolute w-full h-full rounded-full ${
-                currentMode === 'pomodoro' ? 'bg-primary' :
-                currentMode === 'shortBreak' ? 'bg-secondary' : 'bg-accent'
-              }`} 
-            />
+          <div className="relative w-72 h-72 flex items-center justify-center">
+            <svg className="absolute w-full h-full" viewBox="0 0 300 300">
+              <circle cx="150" cy="150" r="140" stroke="hsl(var(--muted))" strokeWidth="10" fill="transparent" />
+              <motion.circle
+                cx="150"
+                cy="150"
+                r="140"
+                stroke="hsl(var(--primary))"
+                strokeWidth="10"
+                fill="transparent"
+                strokeLinecap="round"
+                strokeDasharray={circumference}
+                strokeDashoffset={strokeDashoffset}
+                transform="rotate(-90 150 150)"
+                initial={{ strokeDashoffset: circumference }}
+                animate={{ strokeDashoffset }}
+                transition={{ duration: 1, ease: "linear" }}
+              />
+            </svg>
             <div className="absolute w-full h-full flex items-center justify-center text-7xl md:text-8xl font-bold tracking-tighter text-foreground tabular-nums">
               {timeString.split('').map((char, index) => char === ':' ? <span key={index}>:</span> : <AnimatedDigit key={index} digit={char} />)}
             </div>
@@ -141,6 +171,7 @@ export function PomodoroApp({
               pomodoroSettings={settings}
               onRenameList={onRenameList}
               onListSettingsChange={onListSettingsChange}
+              onArchiveCompleted={onArchiveCompleted}
             />
             <TodoList list={activeList} onAddTask={onAddTask} onToggleTask={onToggleTask} onDeleteTask={onDeleteTask} onUpdateTask={onUpdateTask} />
             {!user && (

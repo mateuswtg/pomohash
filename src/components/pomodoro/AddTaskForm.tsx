@@ -23,6 +23,7 @@ export function AddTaskForm({ onAddTask }: AddTaskFormProps) {
   return (
     <form onSubmit={handleSubmit} className="flex w-full items-center space-x-2">
       <Input
+        id="add-task-input"
         type="text"
         placeholder={t('addTaskForm.placeholder')}
         value={taskText}

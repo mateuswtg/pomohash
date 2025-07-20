@@ -179,10 +179,10 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
       </div>
 
       {/* Footer */}
-      <div className="p-4 border-t">
-        <Link to="/" className="text-xl font-bold text-foreground px-2">
-          {t('sidebar.footerLink')}
-        </Link>
+      <div className="p-4 border-t text-center text-xs text-muted-foreground">
+        Ferramenta feita por <a href="https://perhash.com.br" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Perhash</a>.
+        <br />
+        Construa a sua hoje.
       </div>
     </aside>
   );

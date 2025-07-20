@@ -30,6 +30,7 @@ interface ProjectViewProps {
   handleDeleteTask: (taskId: string) => void;
   handleUpdateTask: (taskId: string, updates: Partial<Task>) => void;
   handleRenameList: (newName: string) => void;
+  handleArchiveCompleted: () => void;
 }
 
 export function ProjectView({
@@ -43,6 +44,7 @@ export function ProjectView({
   handleDeleteTask,
   handleUpdateTask,
   handleRenameList,
+  handleArchiveCompleted,
 }: ProjectViewProps) {
   const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState('list');
@@ -134,6 +136,7 @@ export function ProjectView({
                   pomodoroSettings={settings}
                   onRenameList={handleRenameList}
                   onListSettingsChange={fetchLists}
+                  onArchiveCompleted={handleArchiveCompleted}
                 />
               </div>
               <MiniPomodoro settings={settings} activeList={activeList} />
@@ -142,7 +145,7 @@ export function ProjectView({
           <CardContent>
             <Tabs defaultValue="list" value={activeTab} onValueChange={setActiveTab} className="w-full">
               <div className="flex justify-between items-center border-b">
-                <TabsList className="border-b-0 p-0">
+                <TabsList className="border-b-0 p-0 bg-transparent overflow-x-auto">
                   <TabsTrigger value="list">{t('projectView.tabTasks')}</TabsTrigger>
                   <TabsTrigger value="kanban">{t('projectView.tabKanban')}</TabsTrigger>
                   <TabsTrigger value="table">{t('projectView.tabTable')}</TabsTrigger>

@@ -22,6 +22,7 @@ const IndexContent = () => {
     handleDeleteTask,
     handleUpdateTask,
     handleRenameList,
+    handleArchiveCompleted,
   } = useTaskLists();
 
   const { settings, setSettings } = useSettings();
@@ -53,6 +54,7 @@ const IndexContent = () => {
           handleDeleteTask={handleDeleteTask}
           handleUpdateTask={handleUpdateTask}
           handleRenameList={handleRenameList}
+          handleArchiveCompleted={handleArchiveCompleted}
         />
       ) : (
         <GridBackground>
@@ -62,11 +64,12 @@ const IndexContent = () => {
             onAddTask={handleAddTask}
             onToggleTask={handleToggleTask}
             onDeleteTask={handleDeleteTask}
-            onUpdateTask={handleUpdateTask}
+            onUpdateTask={onUpdateTask}
             onRenameList={handleRenameList}
             onListSettingsChange={fetchLists}
             settings={settings}
             onSaveSettings={handleSaveSettings}
+            onArchiveCompleted={handleArchiveCompleted}
           />
         </GridBackground>
       )}
