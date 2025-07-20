@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import type { PomodoroSettings } from '@/components/pomodoro/SettingsDialog';
-import type { TaskList, Task } from '@/components/pomodoro/TodoList';
+import type { TaskList } from '@/components/pomodoro/TodoList';
 import { showError } from '@/utils/toast';
 import { useAuth } from '@/context/AuthContext';
 import { pushToDataLayer } from '@/lib/gtm';
@@ -23,8 +23,7 @@ const NOTIFICATION_SOUND_URL = 'https://cdn.freesound.org/previews/220/220170_41
 export function usePomodoroTimer(
   settings: PomodoroSettings,
   activeList: TaskList | null,
-  syncPreference: SyncPreference,
-  activeTask: Task | null
+  syncPreference: SyncPreference
 ) {
   const { user } = useAuth();
   
@@ -49,18 +48,6 @@ export function usePomodoroTimer(
       default: return settings.pomodoro * 60;
     }
   }, [settings]);
-
-  const formatTime = useCallback((seconds: number) => {
-    const mins = Math.floor(seconds / 60);
-    const secs = seconds % 60;
-    return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-  }, []);
-
-  useEffect(() => {
-    const modeText = mode === 'pomodoro' ? 'Foco' : 'Pausa';
-    const taskText = activeTask && mode === 'pomodoro' ? `${activeTask.text} - ` : '';
-    document.title = `${formatTime(time)} - ${taskText}${modeText}`;
-  }, [time, mode, activeTask, formatTime]);
 
   // Effect to subscribe to and sync FROM the database
   useEffect(() => {
@@ -233,6 +220,12 @@ export function usePomodoroTimer(
       setTime(getDuration(selectedMode));
     }
     setIsNextActionDialogOpen(false);
+  };
+
+  const formatTime = (seconds: number) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
   };
 
   return {

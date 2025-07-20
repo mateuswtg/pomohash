@@ -1,25 +1,13 @@
 import { useState } from 'react';
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
-import { Trash2, Calendar, ChevronDown, ChevronUp, Equal, PlayCircle } from 'lucide-react';
+import { Trash2, Calendar, ChevronDown, ChevronUp, Equal } from 'lucide-react';
 import { cn } from "@/lib/utils";
 import { TaskDetailsModal } from './TaskDetailsModal';
 import { format, isPast, isToday } from 'date-fns';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
-import { useTranslation } from 'react-i18next';
 
 export interface Tag {
   id: string;
@@ -56,11 +44,9 @@ export interface Task {
 
 interface TaskItemProps {
   task: Task;
-  isActive: boolean;
   onToggleComplete: (id: string) => void;
   onDeleteTask: (id: string) => void;
   onUpdateTask: (taskId: string, updates: Partial<Task>) => void;
-  onSetActive: (id: string | null) => void;
   onTagsUpdate?: () => void;
 }
 
@@ -70,8 +56,7 @@ const priorityIcons = {
   high: <ChevronUp className="h-4 w-4 text-red-500" />,
 };
 
-export function TaskItem({ task, isActive, onToggleComplete, onDeleteTask, onUpdateTask, onSetActive, onTagsUpdate }: TaskItemProps) {
-  const { t } = useTranslation();
+export function TaskItem({ task, onToggleComplete, onDeleteTask, onUpdateTask, onTagsUpdate }: TaskItemProps) {
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
 
   const getInitials = (name: string) => name ? name.split(' ').map(n => n[0]).join('').toUpperCase() : '';
@@ -103,7 +88,7 @@ export function TaskItem({ task, isActive, onToggleComplete, onDeleteTask, onUpd
   };
 
   return (
-    <div className={cn("flex items-center space-x-2 p-2 rounded-md hover:bg-accent group transition-all", task.completed && "opacity-50", isActive && "bg-primary/10")}>
+    <div className={cn("flex items-center space-x-4 p-2 rounded-md hover:bg-accent group transition-opacity", task.completed && "opacity-50")}>
       <Checkbox
         id={`task-${task.id}`}
         checked={task.completed}
@@ -116,7 +101,7 @@ export function TaskItem({ task, isActive, onToggleComplete, onDeleteTask, onUpd
         onSave={onUpdateTask}
         onTagsUpdate={onTagsUpdate}
       >
-        <div className="flex-1 cursor-pointer space-y-1" onClick={() => setIsDetailsOpen(true)}>
+        <div className="flex-1 cursor-pointer space-y-1">
           <div className="flex items-center gap-2">
             {task.priority && priorityIcons[task.priority]}
             <label
@@ -159,41 +144,9 @@ export function TaskItem({ task, isActive, onToggleComplete, onDeleteTask, onUpd
           </div>
         </div>
       </TaskDetailsModal>
-      <div className="flex items-center opacity-0 group-hover:opacity-100 transition-opacity">
-        <TooltipProvider>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" onClick={() => onSetActive(isActive ? null : task.id)}>
-                <PlayCircle className={cn("h-4 w-4 text-muted-foreground", isActive && "text-primary")} />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>
-              <p>{isActive ? t('taskItem.unsetActive') : t('taskItem.setActive')}</p>
-            </TooltipContent>
-          </Tooltip>
-        </TooltipProvider>
-        <AlertDialog>
-          <AlertDialogTrigger asChild>
-            <Button variant="ghost" size="icon">
-              <Trash2 className="h-4 w-4 text-muted-foreground" />
-            </Button>
-          </AlertDialogTrigger>
-          <AlertDialogContent>
-            <AlertDialogHeader>
-              <AlertDialogTitle>{t('taskItem.deleteDialog.title')}</AlertDialogTitle>
-              <AlertDialogDescription>
-                {t('taskItem.deleteDialog.description')}
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>{t('taskItem.deleteDialog.cancel')}</AlertDialogCancel>
-              <AlertDialogAction onClick={() => onDeleteTask(task.id)} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
-                {t('taskItem.deleteDialog.confirm')}
-              </AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
-      </div>
+      <Button variant="ghost" size="icon" onClick={() => onDeleteTask(task.id)} className="opacity-0 group-hover:opacity-100 transition-opacity">
+        <Trash2 className="h-4 w-4 text-muted-foreground" />
+      </Button>
     </div>
   );
 }

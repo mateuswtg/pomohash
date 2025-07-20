@@ -144,21 +144,10 @@
     "saveButton": "Salvar Alterações",
     "emptyTaskError": "O nome da tarefa não pode estar vazio."
   },
-  "taskItem": {
-    "setActive": "Marcar como ativa",
-    "unsetActive": "Desmarcar como ativa",
-    "deleteDialog": {
-      "title": "Excluir Tarefa?",
-      "description": "Esta ação não pode ser desfeita. A tarefa será removida permanentemente.",
-      "cancel": "Cancelar",
-      "confirm": "Excluir"
-    }
-  },
   "myDay": {
     "title": "Meu Dia",
     "description": "Suas tarefas agendadas para hoje.",
-    "emptyTitle": "Nenhuma tarefa para hoje",
-    "emptyDescription": "Agende tarefas em seus projetos para vê-las aqui."
+    "empty": "Nenhuma tarefa para hoje. Aproveite!"
   },
   "projectView": {
     "tabTasks": "Tarefas",
