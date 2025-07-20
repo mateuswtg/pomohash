@@ -59,15 +59,6 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
     }
   }, [user, setLists, activeListId, setActiveListId, hasInitialized]);
 
-  const broadcastUpdate = useCallback((listId: string) => {
-    const channel = supabase.channel('realtime-app');
-    channel.send({
-      type: 'broadcast',
-      event: `update-list-${listId}`,
-      payload: { message: 'list has been updated' },
-    });
-  }, []);
-
   const handleCreateList = useCallback(async (listName: string, templateId?: string) => {
     const template = listTemplates.find(t => t.id === templateId);
     const initialTasks = template ? template.tasks : [];
@@ -126,15 +117,13 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
         if (error) {
           showError(`Erro ao atualizar tarefa: ${error.message}`);
           fetchLists();
-        } else {
-          broadcastUpdate(activeList.id);
         }
       } catch (error: any) {
         showError(`Erro ao atualizar tarefa: ${error.message}`);
         fetchLists();
       }
     }
-  }, [activeList, activeListId, optimisticUpdate, user, fetchLists, broadcastUpdate]);
+  }, [activeList, activeListId, optimisticUpdate, user, fetchLists]);
 
   useEffect(() => {
     if (user && !hasInitialized) {
@@ -168,7 +157,6 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
         const { error } = await supabase.from('task_lists').delete().eq('id', listId);
         if (error) throw error;
         showSuccess(`Lista "${listToDelete.name}" excluída.`);
-        broadcastUpdate(listId);
       } catch (error: any) {
         showError(`Erro ao excluir lista: ${error.message}`);
         optimisticUpdate(() => oldLists);
@@ -177,7 +165,7 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
     } else {
       showSuccess(`Lista "${listToDelete.name}" excluída.`);
     }
-  }, [lists, activeListId, user, optimisticUpdate, setActiveListId, broadcastUpdate]);
+  }, [lists, activeListId, user, optimisticUpdate, setActiveListId]);
 
   const handleAddTask = useCallback(async (taskData: Partial<Task> & { text: string }) => {
     if (!activeListId) return;
@@ -189,15 +177,13 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
         if (error) {
           showError(`Erro ao adicionar tarefa: ${error.message}`);
           fetchLists();
-        } else {
-          broadcastUpdate(activeListId);
         }
       } catch (error: any) {
         showError(`Erro ao adicionar tarefa: ${error.message}`);
         fetchLists();
       }
     }
-  }, [activeListId, optimisticUpdate, user, fetchLists, broadcastUpdate]);
+  }, [activeListId, optimisticUpdate, user, fetchLists]);
 
   const handleDeleteTask = useCallback(async (taskId: string) => {
     if (!activeListId) return;
@@ -208,15 +194,13 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
         if (error) {
           showError(`Erro ao deletar tarefa: ${error.message}`);
           fetchLists();
-        } else {
-          broadcastUpdate(activeListId);
         }
       } catch (error: any) {
         showError(`Erro ao deletar tarefa: ${error.message}`);
         fetchLists();
       }
     }
-  }, [activeListId, optimisticUpdate, user, fetchLists, broadcastUpdate]);
+  }, [activeListId, optimisticUpdate, user, fetchLists]);
 
   const handleArchiveTask = useCallback(async (taskId: string) => {
     if (!activeListId) return;
@@ -229,14 +213,13 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
           fetchLists();
         } else {
           showSuccess('Tarefa arquivada.');
-          broadcastUpdate(activeListId);
         }
       } catch (error: any) {
         showError(`Erro ao arquivar tarefa: ${error.message}`);
         fetchLists();
       }
     }
-  }, [activeListId, optimisticUpdate, user, fetchLists, broadcastUpdate]);
+  }, [activeListId, optimisticUpdate, user, fetchLists]);
 
   const handleUpdateTask = useCallback(async (taskId: string, updates: Partial<Task> & { assignee_ids?: string[] }) => {
     if (!activeListId) return;
@@ -278,13 +261,12 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
             if (insertError) throw insertError;
           }
         }
-        broadcastUpdate(activeListId);
       } catch (error: any) {
         showError(`Erro ao atualizar tarefa: ${error.message}`);
         fetchLists();
       }
     }
-  }, [activeListId, optimisticUpdate, user, fetchLists, broadcastUpdate]);
+  }, [activeListId, optimisticUpdate, user, fetchLists]);
 
   const handleRenameList = useCallback(async (newName: string) => {
     if (!activeListId) return;
@@ -295,15 +277,13 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
         if (error) {
           showError(`Erro ao renomear lista: ${error.message}`);
           fetchLists();
-        } else {
-          broadcastUpdate(activeListId);
         }
       } catch (error: any) {
         showError(`Erro ao renomear lista: ${error.message}`);
         fetchLists();
       }
     }
-  }, [activeListId, optimisticUpdate, user, fetchLists, broadcastUpdate]);
+  }, [activeListId, optimisticUpdate, user, fetchLists]);
 
   const handleArchiveCompleted = useCallback(async () => {
     if (!activeListId) return;
@@ -312,7 +292,6 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
         const { error } = await supabase.rpc('archive_completed_tasks', { p_list_id: activeListId });
         if (error) throw error;
         showSuccess('Tarefas concluídas foram arquivadas.');
-        broadcastUpdate(activeListId);
       } catch (error: any) {
         showError(`Erro ao arquivar tarefas: ${error.message}`);
       }
@@ -320,35 +299,35 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
       optimisticUpdate(lists => lists.map(list => list.id === activeListId ? { ...list, tasks: list.tasks.filter(t => !t.completed) } : list));
       showSuccess('Tarefas concluídas foram removidas.');
     }
-  }, [activeListId, user, optimisticUpdate, fetchLists, broadcastUpdate]);
+  }, [activeListId, user, optimisticUpdate, fetchLists]);
 
   useEffect(() => {
     if (user && hasInitialized) {
-      const channel = supabase.channel('realtime-app');
-      
-      lists.forEach(list => {
-        channel.on('broadcast', { event: `update-list-${list.id}` }, (payload) => {
-          console.log(`Broadcast update received for list ${list.id}!`, payload);
-          fetchLists();
+      const channel = supabase
+        .channel('realtime-all-public-schema')
+        .on(
+          'postgres_changes',
+          { event: '*', schema: 'public' },
+          (payload) => {
+            console.log('Realtime change received, refetching lists:', payload);
+            fetchLists();
+          }
+        )
+        .subscribe((status, err) => {
+          if (status === 'SUBSCRIBED') {
+            console.log('Realtime channel subscribed to all public tables!');
+          }
+          if (status === 'CHANNEL_ERROR') {
+            console.error('Realtime channel error:', err);
+          }
         });
-      });
-
-      channel.on('broadcast', { event: 'refetch-all' }, () => {
-        console.log('Broadcast refetch-all received!');
-        fetchLists();
-      });
-
-      channel.subscribe(status => {
-        if (status === 'SUBSCRIBED') {
-          console.log('Realtime channel subscribed!');
-        }
-      });
 
       return () => {
+        console.log('Cleaning up realtime subscription to all public tables');
         supabase.removeChannel(channel);
       };
     }
-  }, [user, hasInitialized, lists, fetchLists]);
+  }, [user, hasInitialized, fetchLists]);
 
   const value = useMemo(() => ({
     lists, setLists, activeList, activeListId, loading, setActiveListId, fetchLists,
