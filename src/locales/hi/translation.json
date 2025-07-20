@@ -174,5 +174,15 @@
   "viewModes": {
     "timerOnly": "टाइमर फोकस",
     "focus": "फोकस मोड"
+  },
+  "updatePassword": {
+    "title": "पासवर्ड अपडेट करें",
+    "passwordLabel": "नया पासवर्ड",
+    "passwordMinChars": "पासवर्ड कम से कम 6 अक्षर का होना चाहिए।",
+    "confirmPasswordLabel": "नए पासवर्ड की पुष्टि करें",
+    "passwordsDoNotMatch": "पासवर्ड मेल नहीं खाते।",
+    "submitButton": "पासवर्ड अपडेट करें",
+    "submitButtonLoading": "अपडेट हो रहा है...",
+    "successMessage": "आपका पासवर्ड सफलतापूर्वक अपडेट हो गया है।"
   }
 }

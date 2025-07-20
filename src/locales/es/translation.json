@@ -174,5 +174,15 @@
   "viewModes": {
     "timerOnly": "Temporizador en Foco",
     "focus": "Modo de Enfoque"
+  },
+  "updatePassword": {
+    "title": "Actualizar Contraseña",
+    "passwordLabel": "Nueva Contraseña",
+    "passwordMinChars": "La contraseña debe tener al menos 6 caracteres.",
+    "confirmPasswordLabel": "Confirmar Nueva Contraseña",
+    "passwordsDoNotMatch": "Las contraseñas no coinciden.",
+    "submitButton": "Actualizar Contraseña",
+    "submitButtonLoading": "Actualizando...",
+    "successMessage": "Tu contraseña ha sido actualizada con éxito."
   }
 }

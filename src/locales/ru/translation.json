@@ -174,5 +174,15 @@
   "viewModes": {
     "timerOnly": "Фокус на таймере",
     "focus": "Режим концентрации"
+  },
+  "updatePassword": {
+    "title": "Обновить пароль",
+    "passwordLabel": "Новый пароль",
+    "passwordMinChars": "Пароль должен содержать не менее 6 символов.",
+    "confirmPasswordLabel": "Подтвердите новый пароль",
+    "passwordsDoNotMatch": "Пароли не совпадают.",
+    "submitButton": "Обновить пароль",
+    "submitButtonLoading": "Обновление...",
+    "successMessage": "Ваш пароль успешно обновлен."
   }
 }

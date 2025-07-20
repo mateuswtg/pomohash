@@ -174,5 +174,15 @@
   "viewModes": {
     "timerOnly": "Timer em Foco",
     "focus": "Modo Foco"
+  },
+  "updatePassword": {
+    "title": "Atualizar Senha",
+    "passwordLabel": "Nova Senha",
+    "passwordMinChars": "A senha deve ter pelo menos 6 caracteres.",
+    "confirmPasswordLabel": "Confirmar Nova Senha",
+    "passwordsDoNotMatch": "As senhas não coincidem.",
+    "submitButton": "Atualizar Senha",
+    "submitButtonLoading": "Atualizando...",
+    "successMessage": "Sua senha foi atualizada com sucesso."
   }
 }

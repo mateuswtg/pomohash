@@ -20,6 +20,10 @@ const UpdatePassword = () => {
 
   const updatePasswordSchema = z.object({
     password: z.string().min(6, t('updatePassword.passwordMinChars')),
+    confirmPassword: z.string().min(6, t('updatePassword.passwordMinChars')),
+  }).refine((data) => data.password === data.confirmPassword, {
+    message: t('updatePassword.passwordsDoNotMatch'),
+    path: ["confirmPassword"],
   });
 
   type UpdatePasswordFormValues = z.infer<typeof updatePasswordSchema>;
@@ -64,6 +68,11 @@ const UpdatePassword = () => {
                 <Label htmlFor="password">{t('updatePassword.passwordLabel')}</Label>
                 <Input id="password" type="password" {...register('password')} />
                 {errors.password && <p className="text-sm text-red-500">{errors.password.message}</p>}
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="confirmPassword">{t('updatePassword.confirmPasswordLabel')}</Label>
+                <Input id="confirmPassword" type="password" {...register('confirmPassword')} />
+                {errors.confirmPassword && <p className="text-sm text-red-500">{errors.confirmPassword.message}</p>}
               </div>
               <Button type="submit" className="w-full" disabled={loading}>
                 {loading ? t('updatePassword.submitButtonLoading') : t('updatePassword.submitButton')}

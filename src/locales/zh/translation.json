@@ -174,5 +174,15 @@
   "viewModes": {
     "timerOnly": "计时器专注",
     "focus": "专注模式"
+  },
+  "updatePassword": {
+    "title": "更新密码",
+    "passwordLabel": "新密码",
+    "passwordMinChars": "密码必须至少包含6个字符。",
+    "confirmPasswordLabel": "确认新密码",
+    "passwordsDoNotMatch": "密码不匹配。",
+    "submitButton": "更新密码",
+    "submitButtonLoading": "更新中...",
+    "successMessage": "您的密码已成功更新。"
   }
 }

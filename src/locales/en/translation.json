@@ -174,5 +174,15 @@
   "viewModes": {
     "timerOnly": "Timer Focus",
     "focus": "Focus Mode"
+  },
+  "updatePassword": {
+    "title": "Update Password",
+    "passwordLabel": "New Password",
+    "passwordMinChars": "Password must be at least 6 characters.",
+    "confirmPasswordLabel": "Confirm New Password",
+    "passwordsDoNotMatch": "Passwords do not match.",
+    "submitButton": "Update Password",
+    "submitButtonLoading": "Updating...",
+    "successMessage": "Your password has been updated successfully."
   }
 }

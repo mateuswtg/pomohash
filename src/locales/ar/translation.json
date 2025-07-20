@@ -174,5 +174,15 @@
   "viewModes": {
     "timerOnly": "تركيز المؤقت",
     "focus": "وضع التركيز"
+  },
+  "updatePassword": {
+    "title": "تحديث كلمة المرور",
+    "passwordLabel": "كلمة المرور الجديدة",
+    "passwordMinChars": "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.",
+    "confirmPasswordLabel": "تأكيد كلمة المرور الجديدة",
+    "passwordsDoNotMatch": "كلمتا المرور غير متطابقتين.",
+    "submitButton": "تحديث كلمة المرور",
+    "submitButtonLoading": "جارٍ التحديث...",
+    "successMessage": "تم تحديث كلمة المرور بنجاح."
   }
 }
