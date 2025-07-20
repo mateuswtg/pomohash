@@ -12,25 +12,33 @@ export const musicLibrary: MusicCategory[] = [
   {
     name: 'Lofi Brasileiro',
     tracks: [
-      { title: 'Manhã de Outono', videoId: 'f8nL5D2H4uk' },
-      { title: 'Café e Chuva', videoId: 'fEVJ6g-DIyY' },
+      { title: 'Manhãs de Outono', videoId: 'f8nL5D2H4uk' },
+      { title: 'Noite Chuvosa em SP', videoId: 'lTRiu-s5-2E' },
       { title: 'Pôr do Sol em Floripa', videoId: 'V-Z_b_dE7mE' },
     ],
   },
   {
-    name: 'Meditação',
+    name: 'Músicas Calmas',
     tracks: [
-      { title: 'Ondas Calmas', videoId: 't_i6nSNEo2c' },
-      { title: 'Floresta Encantada', videoId: 'tAU1Xo9-VbY' },
-      { title: 'Paz Interior', videoId: 'a5_o_tY5G-M' },
+      { title: 'Música para Aliviar o Estresse', videoId: 'l7sP2e6xUas' },
+      { title: 'Música de Foco Profundo', videoId: 'X3s_q-aD2vY' },
+      { title: 'Piano Relaxante', videoId: '4o0rJJqsgSg' },
     ],
   },
   {
-    name: 'Ambiente',
+    name: 'Sons da Natureza',
     tracks: [
-      { title: 'Frequências de Foco', videoId: 'sjkrrmBnpGE' },
-      { title: 'Som de Lareira', videoId: 'K0-G8A14g_I' },
-      { title: 'Viagem Espacial', videoId: 'qYCE6rf2o2A' },
+      { title: 'Chuva na Floresta', videoId: 'eKFTSSKCzWA' },
+      { title: 'Ondas do Mar', videoId: 'f77SKdyn-1Y' },
+      { title: 'Pássaros na Manhã', videoId: '3G2z_3e2j1s' },
+    ],
+  },
+  {
+    name: 'Ruído Branco',
+    tracks: [
+      { title: 'Ruído Branco Clássico', videoId: 'wzjA9o2VShA' },
+      { title: 'Som de Ventilador', videoId: 'RA_h-T4p_L4' },
+      { title: 'Som de Cabine de Avião', videoId: 'co7jS213g1s' },
     ],
   },
 ];

@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button';
 import { ReportView } from '@/components/project/ReportView';
 import { PomodoroSettings } from '../pomodoro/SettingsDialog';
 import { Task } from '../pomodoro/TaskItem';
+import { MiniPomodoro } from './MiniPomodoro';
 
 interface ProjectViewProps {
   lists: ITaskList[];
@@ -72,12 +73,17 @@ export function ProjectView({
     <div className="container mx-auto p-4 sm:p-6 lg:p-8">
       <Card>
         <CardHeader>
-          <ActiveListHeader 
-            activeList={activeList}
-            pomodoroSettings={settings}
-            onRenameList={handleRenameList}
-            onListSettingsChange={fetchLists}
-          />
+          <div className="flex justify-between items-start gap-4">
+            <div className="flex-grow">
+              <ActiveListHeader 
+                activeList={activeList}
+                pomodoroSettings={settings}
+                onRenameList={handleRenameList}
+                onListSettingsChange={fetchLists}
+              />
+            </div>
+            <MiniPomodoro settings={settings} activeList={activeList} />
+          </div>
         </CardHeader>
         <CardContent>
           <Tabs defaultValue="list" value={activeTab} onValueChange={setActiveTab} className="w-full">

@@ -40,10 +40,11 @@ export function MusicPlayer() {
             </p>
           </div>
           <Tabs value={activeCategory} onValueChange={handleCategoryChange} className="w-full">
-            <TabsList className="grid w-full grid-cols-3">
+            <TabsList className="grid w-full grid-cols-4">
               <TabsTrigger value="Lofi Brasileiro" className="text-xs px-1">{t('musicPlayer.categoryLofi')}</TabsTrigger>
-              <TabsTrigger value="Meditação" className="text-xs px-1">{t('musicPlayer.categoryMeditation')}</TabsTrigger>
-              <TabsTrigger value="Ambiente" className="text-xs px-1">{t('musicPlayer.categoryAmbient')}</TabsTrigger>
+              <TabsTrigger value="Músicas Calmas" className="text-xs px-1">{t('musicPlayer.categoryCalm')}</TabsTrigger>
+              <TabsTrigger value="Sons da Natureza" className="text-xs px-1">{t('musicPlayer.categoryNature')}</TabsTrigger>
+              <TabsTrigger value="Ruído Branco" className="text-xs px-1">{t('musicPlayer.categoryWhiteNoise')}</TabsTrigger>
             </TabsList>
             <div className="pt-4">
               {currentTrack ? (
