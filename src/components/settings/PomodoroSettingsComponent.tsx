@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { useSettings, PomodoroSettings } from '@/context/SettingsContext';
 import { showSuccess } from '@/utils/toast';
 import { timerSounds } from '@/lib/sounds';
+import { Play } from "lucide-react";
 
 export function PomodoroSettingsComponent() {
   const { t } = useTranslation();
@@ -22,6 +23,13 @@ export function PomodoroSettingsComponent() {
   const handleSave = () => {
     setSettings(currentSettings);
     showSuccess(t('pomodoroSettings.saveSuccess'));
+  };
+
+  const playSound = () => {
+    if (currentSettings.timerSound) {
+      const audio = new Audio(currentSettings.timerSound);
+      audio.play().catch(e => console.error("Error playing sound:", e));
+    }
   };
 
   return (
@@ -57,19 +65,30 @@ export function PomodoroSettingsComponent() {
           <Switch id="soundEnabled" checked={currentSettings.soundEnabled} onCheckedChange={(checked) => setCurrentSettings({ ...currentSettings, soundEnabled: checked })} />
         </div>
         <div className="grid gap-2">
-          <Label htmlFor="timerSound">Som do Alarme</Label>
-          <Select
-            value={currentSettings.timerSound}
-            onValueChange={(value) => setCurrentSettings({ ...currentSettings, timerSound: value })}
-            disabled={!currentSettings.soundEnabled}
-          >
-            <SelectTrigger><SelectValue /></SelectTrigger>
-            <SelectContent>
-              {timerSounds.map(sound => (
-                <SelectItem key={sound.id} value={sound.url}>{sound.name}</SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <Label htmlFor="timerSound">{t('pomodoroSettings.alarmSoundLabel', 'Alarm Sound')}</Label>
+          <div className="flex items-center gap-2">
+            <Select
+              value={currentSettings.timerSound}
+              onValueChange={(value) => setCurrentSettings({ ...currentSettings, timerSound: value })}
+              disabled={!currentSettings.soundEnabled}
+            >
+              <SelectTrigger className="flex-1"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                {timerSounds.map(sound => (
+                  <SelectItem key={sound.id} value={sound.url}>{sound.name}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Button 
+              type="button" 
+              variant="outline" 
+              size="icon" 
+              disabled={!currentSettings.soundEnabled}
+              onClick={playSound}
+            >
+              <Play className="h-4 w-4" />
+            </Button>
+          </div>
         </div>
       </div>
       <div className="flex items-center justify-between pt-6 border-t">

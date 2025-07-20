@@ -126,7 +126,8 @@
     "soundLabel": "ध्वनि सूचनाएं",
     "browserNotificationLabel": "ब्राउज़र सूचनाएं",
     "saveButton": "सेटिंग्स सहेजें",
-    "saveSuccess": "सेटिंग्स सफलतापूर्वक सहेजी गईं!"
+    "saveSuccess": "सेटिंग्स सफलतापूर्वक सहेजी गईं!",
+    "alarmSoundLabel": "अलार्म ध्वनि"
   },
   "themeSettings": {
     "darkModeLabel": "डार्क मोड",

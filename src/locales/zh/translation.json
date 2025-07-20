@@ -126,7 +126,8 @@
     "soundLabel": "声音通知",
     "browserNotificationLabel": "浏览器通知",
     "saveButton": "保存设置",
-    "saveSuccess": "设置已成功保存！"
+    "saveSuccess": "设置已成功保存！",
+    "alarmSoundLabel": "闹钟声音"
   },
   "themeSettings": {
     "darkModeLabel": "深色模式",

@@ -126,7 +126,8 @@
     "soundLabel": "Notificaciones Sonoras",
     "browserNotificationLabel": "Notificaciones del Navegador",
     "saveButton": "Guardar Ajustes",
-    "saveSuccess": "¡Ajustes guardados con éxito!"
+    "saveSuccess": "¡Ajustes guardados con éxito!",
+    "alarmSoundLabel": "Sonido de Alarma"
   },
   "themeSettings": {
     "darkModeLabel": "Modo Oscuro",

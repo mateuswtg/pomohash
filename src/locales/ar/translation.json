@@ -126,7 +126,8 @@
     "soundLabel": "إشعارات صوتية",
     "browserNotificationLabel": "إشعارات المتصفح",
     "saveButton": "حفظ الإعدادات",
-    "saveSuccess": "تم حفظ الإعدادات بنجاح!"
+    "saveSuccess": "تم حفظ الإعدادات بنجاح!",
+    "alarmSoundLabel": "صوت المنبه"
   },
   "themeSettings": {
     "darkModeLabel": "الوضع الداكن",
