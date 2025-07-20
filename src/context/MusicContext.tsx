@@ -1,18 +1,20 @@
 import { createContext, useContext, useState, ReactNode } from 'react';
 
+type PlayerMode = 'hidden' | 'modal' | 'pip';
+
 interface MusicContextType {
-  isPlayerVisible: boolean;
-  setIsPlayerVisible: (isVisible: boolean) => void;
+  playerMode: PlayerMode;
+  setPlayerMode: (mode: PlayerMode) => void;
 }
 
 const MusicContext = createContext<MusicContextType | undefined>(undefined);
 
 export function MusicProvider({ children }: { children: ReactNode }) {
-  const [isPlayerVisible, setIsPlayerVisible] = useState(false);
+  const [playerMode, setPlayerMode] = useState<PlayerMode>('hidden');
 
   const value = {
-    isPlayerVisible,
-    setIsPlayerVisible,
+    playerMode,
+    setPlayerMode,
   };
 
   return (
