@@ -8,9 +8,10 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 interface CalendarViewProps {
   list: TaskList;
+  onTaskClick: (task: Task) => void;
 }
 
-export function CalendarView({ list }: CalendarViewProps) {
+export function CalendarView({ list, onTaskClick }: CalendarViewProps) {
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
 
   const tasksByDate = useMemo(() => {
@@ -67,7 +68,11 @@ export function CalendarView({ list }: CalendarViewProps) {
           <CardContent className="space-y-2 max-h-96 overflow-y-auto">
             {tasksForSelectedDate.length > 0 ? (
               tasksForSelectedDate.map(task => (
-                <div key={task.id} className="text-sm p-2 rounded-md bg-muted/50">
+                <div
+                  key={task.id}
+                  className="text-sm p-2 rounded-md bg-muted/50 cursor-pointer hover:bg-muted"
+                  onClick={() => onTaskClick(task)}
+                >
                   <p className={task.completed ? 'line-through text-muted-foreground' : ''}>{task.text}</p>
                   {task.tags && task.tags.length > 0 && (
                      <div className="flex flex-wrap gap-1 mt-1">

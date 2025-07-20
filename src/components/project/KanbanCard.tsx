@@ -8,9 +8,10 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 
 interface KanbanCardProps {
   task: Task;
+  onTaskClick: (task: Task) => void;
 }
 
-export function KanbanCard({ task }: KanbanCardProps) {
+export function KanbanCard({ task, onTaskClick }: KanbanCardProps) {
   const { attributes, listeners, setNodeRef, transform, transition } = useSortable({ id: task.id });
 
   const style = {
@@ -21,8 +22,15 @@ export function KanbanCard({ task }: KanbanCardProps) {
   const getInitials = (name: string) => name.split(' ').map(n => n[0]).join('').toUpperCase();
 
   return (
-    <div ref={setNodeRef} style={style} {...attributes} {...listeners}>
-      <Card className="mb-4 bg-muted/50">
+    <div
+      ref={setNodeRef}
+      style={style}
+      {...attributes}
+      {...listeners}
+      onClick={() => onTaskClick(task)}
+      className="cursor-pointer"
+    >
+      <Card className="mb-4 bg-muted/50 pointer-events-none">
         <CardHeader className="p-3 pb-2">
           <CardTitle className="text-sm font-medium">{task.text}</CardTitle>
         </CardHeader>

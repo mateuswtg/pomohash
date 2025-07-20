@@ -14,6 +14,8 @@ interface TableViewProps {
   list: TaskList;
   onToggleTask: (taskId: string) => void;
   onUpdateTask: (taskId: string, updates: Partial<Task>) => void;
+  onTaskClick: (task: Task) => void;
+  onTagsUpdate?: () => void;
 }
 
 type SortableColumn = 'text' | 'stage' | 'start_date' | 'end_date' | 'assignee';
@@ -24,7 +26,7 @@ interface SortDescriptor {
   direction: SortDirection;
 }
 
-export function TableView({ list, onToggleTask }: TableViewProps) {
+export function TableView({ list, onToggleTask, onTaskClick }: TableViewProps) {
   const [sortDescriptor, setSortDescriptor] = useState<SortDescriptor>({ column: 'text', direction: 'asc' });
 
   const sortedTasks = useMemo(() => {
@@ -89,8 +91,8 @@ export function TableView({ list, onToggleTask }: TableViewProps) {
         </TableHeader>
         <TableBody>
           {sortedTasks.map(task => (
-            <TableRow key={task.id} className={cn(task.completed && "bg-muted/50")}>
-              <TableCell>
+            <TableRow key={task.id} className={cn("cursor-pointer", task.completed && "bg-muted/50")} onClick={() => onTaskClick(task)}>
+              <TableCell onClick={(e) => e.stopPropagation()}>
                 <Checkbox checked={task.completed} onCheckedChange={() => onToggleTask(task.id)} />
               </TableCell>
               <TableCell className={cn("font-medium", task.completed && "line-through text-muted-foreground")}>

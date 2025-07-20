@@ -7,9 +7,10 @@ interface KanbanColumnProps {
   id: string;
   title: string;
   tasks: Task[];
+  onTaskClick: (task: Task) => void;
 }
 
-export function KanbanColumn({ id, title, tasks }: KanbanColumnProps) {
+export function KanbanColumn({ id, title, tasks, onTaskClick }: KanbanColumnProps) {
   const { setNodeRef } = useDroppable({ id });
 
   return (
@@ -18,7 +19,7 @@ export function KanbanColumn({ id, title, tasks }: KanbanColumnProps) {
       <div ref={setNodeRef} className="bg-background/50 rounded-lg p-4 min-h-[400px]">
         <SortableContext items={tasks.map(t => t.id)} strategy={verticalListSortingStrategy}>
           {tasks.map(task => (
-            <KanbanCard key={task.id} task={task} />
+            <KanbanCard key={task.id} task={task} onTaskClick={onTaskClick} />
           ))}
         </SortableContext>
       </div>

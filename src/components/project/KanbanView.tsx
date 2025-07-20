@@ -7,9 +7,10 @@ import { KanbanColumn } from './KanbanColumn';
 interface KanbanViewProps {
   list: TaskList;
   onDragEnd: (event: DragEndEvent) => void;
+  onTaskClick: (task: Task) => void;
 }
 
-export function KanbanView({ list, onDragEnd }: KanbanViewProps) {
+export function KanbanView({ list, onDragEnd, onTaskClick }: KanbanViewProps) {
   const sensors = useSensors(
     useSensor(PointerSensor, {
       activationConstraint: {
@@ -42,6 +43,7 @@ export function KanbanView({ list, onDragEnd }: KanbanViewProps) {
             id={stage.id}
             title={stage.name}
             tasks={tasksByStage[stage.id] || []}
+            onTaskClick={onTaskClick}
           />
         ))}
       </div>
