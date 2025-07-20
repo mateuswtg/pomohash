@@ -16,6 +16,7 @@ import { ActiveListHeader } from './ActiveListHeader';
 import useLocalStorage from '@/hooks/useLocalStorage';
 import { SyncToggle } from './SyncToggle';
 import { useTranslation, Trans } from 'react-i18next';
+import { cn } from '@/lib/utils';
 
 type SyncPreference = 'synced' | 'local';
 
@@ -99,6 +100,12 @@ export function PomodoroApp({
   const circumference = 2 * Math.PI * 140;
   const strokeDashoffset = circumference * (1 - progress);
 
+  const timerColorClass = {
+    pomodoro: 'stroke-primary',
+    shortBreak: 'stroke-blue-500',
+    longBreak: 'stroke-purple-500',
+  }[currentMode];
+
   if (!activeList) {
     return (
       <div className="flex items-center justify-center h-full">
@@ -138,7 +145,7 @@ export function PomodoroApp({
                 cx="150"
                 cy="150"
                 r="140"
-                stroke="hsl(var(--primary))"
+                className={cn("transition-colors duration-500", timerColorClass)}
                 strokeWidth="10"
                 fill="transparent"
                 strokeLinecap="round"

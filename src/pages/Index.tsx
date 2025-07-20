@@ -1,10 +1,10 @@
-import { PomodoroApp } from "@/components/pomodoro/PomodoroApp";
 import { GridBackground } from "@/components/layout/GridBackground";
 import { AppLayout } from '@/components/layout/AppLayout';
 import { useTaskLists } from '@/hooks/useTaskLists';
 import { SettingsProvider, useSettings } from '@/context/SettingsContext';
 import { PomodoroSettings } from '@/components/pomodoro/SettingsDialog';
 import { ProjectView } from '@/components/project/ProjectView';
+import { PomodoroView } from '@/components/pomodoro/PomodoroView';
 
 const IndexContent = () => {
   const {
@@ -41,24 +41,24 @@ const IndexContent = () => {
       isLoading={loading}
       showInfo={activeList?.list_type !== 'project'}
     >
-      {activeList?.list_type === 'project' ? (
-        <ProjectView
-          key={activeListId}
-          lists={lists}
-          setLists={setLists}
-          activeList={activeList}
-          settings={settings}
-          fetchLists={fetchLists}
-          handleAddTask={handleAddTask}
-          handleToggleTask={handleToggleTask}
-          handleDeleteTask={handleDeleteTask}
-          handleUpdateTask={handleUpdateTask}
-          handleRenameList={handleRenameList}
-          handleArchiveCompleted={handleArchiveCompleted}
-        />
-      ) : (
-        <GridBackground>
-          <PomodoroApp 
+      {activeList ? (
+        activeList.list_type === 'project' ? (
+          <ProjectView
+            key={activeListId}
+            lists={lists}
+            setLists={setLists}
+            activeList={activeList}
+            settings={settings}
+            fetchLists={fetchLists}
+            handleAddTask={handleAddTask}
+            handleToggleTask={handleToggleTask}
+            handleDeleteTask={handleDeleteTask}
+            handleUpdateTask={handleUpdateTask}
+            handleRenameList={handleRenameList}
+            handleArchiveCompleted={handleArchiveCompleted}
+          />
+        ) : (
+          <PomodoroView
             key={activeListId}
             activeList={activeList}
             onAddTask={handleAddTask}
@@ -71,6 +71,10 @@ const IndexContent = () => {
             onSaveSettings={handleSaveSettings}
             onArchiveCompleted={handleArchiveCompleted}
           />
+        )
+      ) : (
+        <GridBackground>
+          {/* Você pode adicionar um estado de boas-vindas ou de carregamento aqui, se necessário */}
         </GridBackground>
       )}
     </AppLayout>
