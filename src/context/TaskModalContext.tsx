@@ -19,7 +19,7 @@ export const useTaskModal = () => {
 
 interface TaskModalProviderProps {
   children: ReactNode;
-  onSaveTask: (taskId: string, updates: Partial<Task>) => void;
+  onSaveTask: (taskId: string, updates: Partial<Task> & { assignee_ids?: string[] }) => void;
   onTagsUpdate: () => void;
   activeList: TaskList | null;
 }

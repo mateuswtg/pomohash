@@ -33,11 +33,21 @@ export function AssigneeBarChart({ list }: AssigneeBarChartProps) {
     const assigneeMap: Record<string, { name: string; tasks: number }> = {};
 
     list.tasks.forEach(task => {
-      const assigneeName = task.assignee?.full_name || t('assigneeSelector.unassigned');
-      if (!assigneeMap[assigneeName]) {
-        assigneeMap[assigneeName] = { name: assigneeName, tasks: 0 };
+      if (task.assignees && task.assignees.length > 0) {
+        task.assignees.forEach(assignee => {
+          const assigneeName = assignee.full_name;
+          if (!assigneeMap[assigneeName]) {
+            assigneeMap[assigneeName] = { name: assigneeName, tasks: 0 };
+          }
+          assigneeMap[assigneeName].tasks += 1;
+        });
+      } else {
+        const assigneeName = t('assigneeSelector.unassigned');
+        if (!assigneeMap[assigneeName]) {
+          assigneeMap[assigneeName] = { name: assigneeName, tasks: 0 };
+        }
+        assigneeMap[assigneeName].tasks += 1;
       }
-      assigneeMap[assigneeName].tasks += 1;
     });
 
     return Object.values(assigneeMap).sort((a, b) => b.tasks - a.tasks);

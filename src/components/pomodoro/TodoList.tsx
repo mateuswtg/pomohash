@@ -41,9 +41,11 @@ export function TodoList({ list, onAddTask, onToggleTask, onDeleteTask, onArchiv
   const uniqueAssignees = useMemo(() => {
     const assignees = new Map<string, Assignee>();
     list.tasks.forEach(task => {
-      if (task.assignee && !assignees.has(task.assignee.id)) {
-        assignees.set(task.assignee.id, task.assignee);
-      }
+      task.assignees?.forEach(assignee => {
+        if (!assignees.has(assignee.id)) {
+          assignees.set(assignee.id, assignee);
+        }
+      });
     });
     return Array.from(assignees.values());
   }, [list.tasks]);
@@ -56,7 +58,7 @@ export function TodoList({ list, onAddTask, onToggleTask, onDeleteTask, onArchiv
       tasks = tasks.filter(task => task.completed === (statusFilter === 'completed'));
     }
     if (assigneeFilter !== 'all') {
-      tasks = tasks.filter(task => task.assignee?.id === assigneeFilter);
+      tasks = tasks.filter(task => task.assignees?.some(a => a.id === assigneeFilter));
     }
 
     // Sorting

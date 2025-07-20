@@ -22,7 +22,7 @@ interface TaskListContextType {
   handleToggleTask: (taskId: string) => Promise<void>;
   handleDeleteTask: (taskId: string) => Promise<void>;
   handleArchiveTask: (taskId: string) => Promise<void>;
-  handleUpdateTask: (taskId: string, updates: Partial<Task>) => Promise<void>;
+  handleUpdateTask: (taskId: string, updates: Partial<Task> & { assignee_ids?: string[] }) => Promise<void>;
   handleRenameList: (newName: string) => Promise<void>;
   handleArchiveCompleted: () => Promise<void>;
 }
@@ -217,12 +217,30 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
     }
   }, [activeListId, optimisticUpdate, user, fetchLists]);
 
-  const handleUpdateTask = useCallback(async (taskId: string, updates: Partial<Task>) => {
-    optimisticUpdate(lists => lists.map(list => list.id === activeListId ? { ...list, tasks: list.tasks.map(t => t.id === taskId ? { ...t, ...updates } : t) } : list));
+  const handleUpdateTask = useCallback(async (taskId: string, updates: Partial<Task> & { assignee_ids?: string[] }) => {
+    const { assignee_ids, ...taskUpdates } = updates;
+
+    if (Object.keys(taskUpdates).length > 0) {
+      optimisticUpdate(lists => lists.map(list => list.id === activeListId ? { ...list, tasks: list.tasks.map(t => t.id === taskId ? { ...t, ...taskUpdates } : t) } : list));
+    }
+
     if (user) {
       try {
-        const { error } = await supabase.from('tasks').update(updates).eq('id', taskId);
-        if (error) throw error;
+        if (Object.keys(taskUpdates).length > 0) {
+          const { error } = await supabase.from('tasks').update(taskUpdates).eq('id', taskId);
+          if (error) throw error;
+        }
+        if (assignee_ids !== undefined) {
+          const { error: deleteError } = await supabase.from('task_assignees').delete().eq('task_id', taskId);
+          if (deleteError) throw deleteError;
+
+          if (assignee_ids.length > 0) {
+            const newAssignees = assignee_ids.map(userId => ({ task_id: taskId, user_id: userId }));
+            const { error: insertError } = await supabase.from('task_assignees').insert(newAssignees);
+            if (insertError) throw insertError;
+          }
+          fetchLists();
+        }
       } catch (error: any) {
         showError(`Erro ao atualizar tarefa: ${error.message}`);
         fetchLists();

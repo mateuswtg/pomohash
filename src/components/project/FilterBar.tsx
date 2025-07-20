@@ -47,9 +47,11 @@ export function FilterBar({
   const allAssignees = useMemo(() => {
     const assignees = new Map<string, { id: string; full_name: string }>();
     list.tasks.forEach(task => {
-      if (task.assignee && !assignees.has(task.assignee.id)) {
-        assignees.set(task.assignee.id, { id: task.assignee.id, full_name: task.assignee.full_name });
-      }
+      task.assignees?.forEach(assignee => {
+        if (!assignees.has(assignee.id)) {
+          assignees.set(assignee.id, { id: assignee.id, full_name: assignee.full_name });
+        }
+      });
     });
     return Array.from(assignees.values());
   }, [list.tasks]);

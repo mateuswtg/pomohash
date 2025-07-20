@@ -9,6 +9,7 @@ import { ArrowUp, ArrowDown } from 'lucide-react';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../ui/tooltip';
 
 interface TableViewProps {
   list: TaskList;
@@ -37,8 +38,8 @@ export function TableView({ list, onToggleTask, onTaskClick }: TableViewProps) {
       let first: any, second: any;
 
       if (column === 'assignee') {
-        first = a.assignee?.full_name;
-        second = b.assignee?.full_name;
+        first = a.assignees?.[0]?.full_name;
+        second = b.assignees?.[0]?.full_name;
       } else if (column === 'stage') {
         first = a.stage?.name;
         second = b.stage?.name;
@@ -100,12 +101,22 @@ export function TableView({ list, onToggleTask, onTaskClick }: TableViewProps) {
               </TableCell>
               <TableCell>{task.stage?.name || '-'}</TableCell>
               <TableCell>
-                {task.assignee ? (
-                  <div className="flex items-center gap-2">
-                    <Avatar className="h-6 w-6">
-                      <AvatarFallback>{getInitials(task.assignee.full_name)}</AvatarFallback>
-                    </Avatar>
-                    <span className="text-sm">{task.assignee.full_name}</span>
+                {task.assignees && task.assignees.length > 0 ? (
+                  <div className="flex items-center -space-x-2">
+                    {task.assignees.map(assignee => (
+                      <TooltipProvider key={assignee.id}>
+                        <Tooltip>
+                          <TooltipTrigger>
+                            <Avatar className="h-6 w-6 border-2 border-background">
+                              <AvatarFallback>{getInitials(assignee.full_name)}</AvatarFallback>
+                            </Avatar>
+                          </TooltipTrigger>
+                          <TooltipContent>
+                            <p>{assignee.full_name}</p>
+                          </TooltipContent>
+                        </Tooltip>
+                      </TooltipProvider>
+                    ))}
                   </div>
                 ) : (
                   <span className="text-muted-foreground text-sm">-</span>

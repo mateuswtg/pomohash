@@ -17,7 +17,7 @@ import { useTranslation } from 'react-i18next';
 import { TagManager } from './TagManager';
 import { Separator } from '../ui/separator';
 import { AssigneeSelector } from '../project/AssigneeSelector';
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { CategorySelector } from './CategorySelector';
 
@@ -25,7 +25,7 @@ interface TaskDetailsModalProps {
   task: Task;
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
-  onSave: (taskId: string, updates: Partial<Task> & { assignee_id?: string | null }) => void;
+  onSave: (taskId: string, updates: Partial<Task> & { assignee_ids?: string[] }) => void;
   onTagsUpdate?: () => void;
   children: React.ReactNode;
   allCategories: string[];
@@ -41,13 +41,13 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
     category: z.string().optional(),
     start_date: z.date().optional().nullable(),
     end_date: z.date().optional().nullable(),
-    assignee_id: z.string().optional().nullable(),
+    assignee_ids: z.array(z.string()).optional(),
     priority: z.enum(['urgent', 'high', 'medium', 'low', 'none']).optional().nullable(),
   });
   
   type TaskDetailsFormValues = z.infer<typeof taskDetailsSchema>;
 
-  const { register, handleSubmit, watch, control, formState: { errors } } = useForm<TaskDetailsFormValues>({
+  const { register, handleSubmit, control, formState: { errors } } = useForm<TaskDetailsFormValues>({
     resolver: zodResolver(taskDetailsSchema),
     defaultValues: {
       text: task.text,
@@ -55,7 +55,7 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
       category: task.category || '',
       start_date: task.start_date ? new Date(task.start_date) : null,
       end_date: task.end_date ? new Date(task.end_date) : null,
-      assignee_id: task.assignee?.id,
+      assignee_ids: task.assignees?.map(a => a.id) || [],
       priority: task.priority,
     },
   });
@@ -71,11 +71,6 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
       fetchMembers();
     }
   }, [task.list_id, isOpen]);
-
-  const assigneeId = watch('assignee_id');
-  const selectedAssignee = useMemo(() => {
-    return members.find(m => m.id === assigneeId) || null;
-  }, [assigneeId, members]);
 
   const onSubmit = (values: TaskDetailsFormValues) => {
     onSave(task.id, {
@@ -148,12 +143,12 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
               <Label>{t('taskDetails.assigneeLabel')}</Label>
               <Controller
                 control={control}
-                name="assignee_id"
+                name="assignee_ids"
                 render={({ field }) => (
                   <AssigneeSelector
                     members={members}
-                    currentAssignee={selectedAssignee}
-                    onSelectAssignee={(assigneeId) => field.onChange(assigneeId)}
+                    selectedIds={field.value || []}
+                    onSelectionChange={field.onChange}
                   />
                 )}
               />

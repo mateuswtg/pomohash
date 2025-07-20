@@ -42,19 +42,23 @@ export function KanbanCard({ task, onTaskClick }: KanbanCardProps) {
               </Badge>
             ))}
           </div>
-          {task.assignee && (
-            <TooltipProvider>
-              <Tooltip>
-                <TooltipTrigger>
-                  <Avatar className="h-6 w-6">
-                    <AvatarFallback>{getInitials(task.assignee.full_name)}</AvatarFallback>
-                  </Avatar>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>{task.assignee.full_name}</p>
-                </TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
+          {task.assignees && task.assignees.length > 0 && (
+            <div className="flex -space-x-2">
+              {task.assignees.map(assignee => (
+                <TooltipProvider key={assignee.id}>
+                  <Tooltip>
+                    <TooltipTrigger>
+                      <Avatar className="h-6 w-6 border-2 border-background">
+                        <AvatarFallback>{getInitials(assignee.full_name)}</AvatarFallback>
+                      </Avatar>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>{assignee.full_name}</p>
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
+              ))}
+            </div>
           )}
         </CardContent>
       </Card>
