@@ -170,5 +170,9 @@
     "resetTitle": "Reset Statistics?",
     "resetDescription": "This will reset your Pomodoro counts and focus time. This action cannot be undone.",
     "resetConfirm": "Yes, reset"
+  },
+  "viewModes": {
+    "timerOnly": "Timer Focus",
+    "focus": "Focus Mode"
   }
 }

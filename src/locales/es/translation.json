@@ -170,5 +170,9 @@
     "resetTitle": "¿Reiniciar Estadísticas?",
     "resetDescription": "Esto restablecerá tus conteos de Pomodoros y tiempo de enfoque. Esta acción no se puede deshacer.",
     "resetConfirm": "Sí, reiniciar"
+  },
+  "viewModes": {
+    "timerOnly": "Temporizador en Foco",
+    "focus": "Modo de Enfoque"
   }
 }

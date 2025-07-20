@@ -17,6 +17,7 @@ import { TaskModalProvider } from "./context/TaskModalContext";
 import { TaskListProvider, useTaskList } from "./context/TaskListContext";
 import { AppLayout } from "./components/layout/AppLayout";
 import { Skeleton } from "./components/ui/skeleton";
+import { ViewProvider } from "./context/ViewContext";
 
 // Lazy loading das páginas
 const Index = lazy(() => import("./pages/Index"));
@@ -123,11 +124,13 @@ const App = () => {
                 <SettingsProvider>
                   <PomodoroProvider>
                     <MusicProvider>
-                      <TaskListProvider>
-                        <AuthHandler>
-                          <AppRoutes />
-                        </AuthHandler>
-                      </TaskListProvider>
+                      <ViewProvider>
+                        <TaskListProvider>
+                          <AuthHandler>
+                            <AppRoutes />
+                          </AuthHandler>
+                        </TaskListProvider>
+                      </ViewProvider>
                     </MusicProvider>
                   </PomodoroProvider>
                 </SettingsProvider>

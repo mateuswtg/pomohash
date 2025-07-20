@@ -170,5 +170,9 @@
     "resetTitle": "Réinitialiser les statistiques ?",
     "resetDescription": "Cela réinitialisera vos comptes Pomodoro et votre temps de concentration. Cette action est irréversible.",
     "resetConfirm": "Oui, réinitialiser"
+  },
+  "viewModes": {
+    "timerOnly": "Minuteur en Focus",
+    "focus": "Mode Focus"
   }
 }

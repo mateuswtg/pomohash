@@ -7,6 +7,8 @@ import { TaskList } from '../pomodoro/TodoList';
 import { GridBackground } from './GridBackground';
 import { usePomodoro } from '@/context/PomodoroContext';
 import { GlobalMusicPlayer } from './GlobalMusicPlayer';
+import { useView } from '@/context/ViewContext';
+import { PomodoroTimer } from '../pomodoro/PomodoroTimer';
 
 interface AppLayoutProps {
   children: React.ReactNode;
@@ -23,6 +25,7 @@ export function AppLayout({ children, lists, activeListId, onSelectList, onCreat
   const isMobile = useIsMobile();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const { time, mode, formatTime, toggleTimer } = usePomodoro();
+  const { viewMode } = useView();
 
   useEffect(() => {
     document.title = `${formatTime(time)} - ${mode === 'pomodoro' ? 'Foco' : 'Pausa'}`;
@@ -53,6 +56,33 @@ export function AppLayout({ children, lists, activeListId, onSelectList, onCreat
       onNavigate={isMobile ? () => setIsSidebarOpen(false) : undefined}
     />
   );
+
+  if (viewMode === 'timerOnly') {
+    return (
+      <GridBackground>
+        <div className="flex items-center justify-center min-h-screen w-full p-4">
+          <div className="w-full max-w-2xl">
+            <PomodoroTimer />
+          </div>
+        </div>
+      </GridBackground>
+    );
+  }
+
+  if (viewMode === 'focus') {
+    return (
+      <GridBackground>
+        <div className="flex flex-col items-center justify-center min-h-screen w-full gap-8 p-4 sm:p-6 lg:p-8">
+          <div className="w-full max-w-2xl">
+            <PomodoroTimer />
+          </div>
+          <div className="w-full max-w-4xl">
+            {children}
+          </div>
+        </div>
+      </GridBackground>
+    );
+  }
 
   const mainLayout = (
     <GridBackground>

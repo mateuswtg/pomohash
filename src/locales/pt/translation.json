@@ -170,5 +170,9 @@
     "resetTitle": "Zerar Estatísticas?",
     "resetDescription": "Isso irá zerar suas contagens de Pomodoros e tempo de foco. Esta ação não pode ser desfeita.",
     "resetConfirm": "Sim, zerar"
+  },
+  "viewModes": {
+    "timerOnly": "Timer em Foco",
+    "focus": "Modo Foco"
   }
 }

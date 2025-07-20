@@ -1,6 +1,6 @@
 import { usePomodoro } from '@/context/PomodoroContext';
 import { Button } from '../ui/button';
-import { Play, Pause, RotateCcw, BarChart3 } from 'lucide-react';
+import { Play, Pause, RotateCcw, BarChart3, Maximize, Minimize } from 'lucide-react';
 import { Tabs, TabsList, TabsTrigger } from '../ui/tabs';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
@@ -17,6 +17,8 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { useView } from '@/context/ViewContext';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../ui/dropdown-menu';
 
 export function PomodoroTimer() {
   const { t } = useTranslation();
@@ -32,6 +34,7 @@ export function PomodoroTimer() {
     resetStats,
     formatTime,
   } = usePomodoro();
+  const { viewMode, setViewMode } = useView();
 
   const timeString = formatTime(time);
   const [minutes, seconds] = timeString.split(':');
@@ -87,57 +90,80 @@ export function PomodoroTimer() {
             </>
           )}
         </Button>
-        <Popover>
-          <PopoverTrigger asChild>
-            <Button size="icon" variant="ghost" className="h-12 w-12">
-              <BarChart3 className="h-6 w-6" />
+        <div className="flex items-center">
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button size="icon" variant="ghost" className="h-12 w-12">
+                <BarChart3 className="h-6 w-6" />
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-64" align="end">
+              <div className="space-y-3">
+                <div className="flex justify-between items-center">
+                  <h4 className="font-semibold text-sm">{t('stats.title')}</h4>
+                  <AlertDialog>
+                    <AlertDialogTrigger asChild>
+                      <Button variant="ghost" size="icon" className="h-6 w-6">
+                        <RotateCcw className="h-4 w-4 text-muted-foreground" />
+                      </Button>
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                      <AlertDialogHeader>
+                        <AlertDialogTitle>{t('stats.resetTitle')}</AlertDialogTitle>
+                        <AlertDialogDescription>{t('stats.resetDescription')}</AlertDialogDescription>
+                      </AlertDialogHeader>
+                      <AlertDialogFooter>
+                        <AlertDialogCancel>{t('sidebar.deleteListDialog.cancel')}</AlertDialogCancel>
+                        <AlertDialogAction onClick={resetStats} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+                          {t('stats.resetConfirm')}
+                        </AlertDialogAction>
+                      </AlertDialogFooter>
+                    </AlertDialogContent>
+                  </AlertDialog>
+                </div>
+                <div className="grid grid-cols-2 gap-3 text-sm">
+                  <div className="text-center p-2 bg-muted/50 rounded">
+                    <div className="font-bold text-lg text-primary">{pomodoros}</div>
+                    <div className="text-xs text-muted-foreground">{t('stats.today')}</div>
+                  </div>
+                  <div className="text-center p-2 bg-muted/50 rounded">
+                    <div className="font-bold text-lg text-green-600">{stats.streak}</div>
+                    <div className="text-xs text-muted-foreground">{t('stats.streak')}</div>
+                  </div>
+                  <div className="text-center p-2 bg-muted/50 rounded">
+                    <div className="font-bold text-lg text-blue-600">{stats.totalPomodoros}</div>
+                    <div className="text-xs text-muted-foreground">{t('stats.total')}</div>
+                  </div>
+                  <div className="text-center p-2 bg-muted/50 rounded">
+                    <div className="font-bold text-lg text-purple-600">{formatFocusTime(stats.totalFocusTime)}</div>
+                    <div className="text-xs text-muted-foreground">{t('stats.focus')}</div>
+                  </div>
+                </div>
+              </div>
+            </PopoverContent>
+          </Popover>
+          {viewMode === 'default' ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button size="icon" variant="ghost" className="h-12 w-12">
+                  <Maximize className="h-6 w-6" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem onSelect={() => setViewMode('timerOnly')}>
+                  {t('viewModes.timerOnly', 'Timer em Foco')}
+                </DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => setViewMode('focus')}>
+                  {t('viewModes.focus', 'Modo Foco')}
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <Button size="icon" variant="ghost" className="h-12 w-12" onClick={() => setViewMode('default')}>
+              <Minimize className="h-6 w-6" />
             </Button>
-          </PopoverTrigger>
-          <PopoverContent className="w-64" align="end">
-            <div className="space-y-3">
-              <div className="flex justify-between items-center">
-                <h4 className="font-semibold text-sm">{t('stats.title')}</h4>
-                <AlertDialog>
-                  <AlertDialogTrigger asChild>
-                    <Button variant="ghost" size="icon" className="h-6 w-6">
-                      <RotateCcw className="h-4 w-4 text-muted-foreground" />
-                    </Button>
-                  </AlertDialogTrigger>
-                  <AlertDialogContent>
-                    <AlertDialogHeader>
-                      <AlertDialogTitle>{t('stats.resetTitle')}</AlertDialogTitle>
-                      <AlertDialogDescription>{t('stats.resetDescription')}</AlertDialogDescription>
-                    </AlertDialogHeader>
-                    <AlertDialogFooter>
-                      <AlertDialogCancel>{t('sidebar.deleteListDialog.cancel')}</AlertDialogCancel>
-                      <AlertDialogAction onClick={resetStats} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
-                        {t('stats.resetConfirm')}
-                      </AlertDialogAction>
-                    </AlertDialogFooter>
-                  </AlertDialogContent>
-                </AlertDialog>
-              </div>
-              <div className="grid grid-cols-2 gap-3 text-sm">
-                <div className="text-center p-2 bg-muted/50 rounded">
-                  <div className="font-bold text-lg text-primary">{pomodoros}</div>
-                  <div className="text-xs text-muted-foreground">{t('stats.today')}</div>
-                </div>
-                <div className="text-center p-2 bg-muted/50 rounded">
-                  <div className="font-bold text-lg text-green-600">{stats.streak}</div>
-                  <div className="text-xs text-muted-foreground">{t('stats.streak')}</div>
-                </div>
-                <div className="text-center p-2 bg-muted/50 rounded">
-                  <div className="font-bold text-lg text-blue-600">{stats.totalPomodoros}</div>
-                  <div className="text-xs text-muted-foreground">{t('stats.total')}</div>
-                </div>
-                <div className="text-center p-2 bg-muted/50 rounded">
-                  <div className="font-bold text-lg text-purple-600">{formatFocusTime(stats.totalFocusTime)}</div>
-                  <div className="text-xs text-muted-foreground">{t('stats.focus')}</div>
-                </div>
-              </div>
-            </div>
-          </PopoverContent>
-        </Popover>
+          )}
+        </div>
       </div>
     </motion.div>
   );

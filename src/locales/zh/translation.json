@@ -170,5 +170,9 @@
     "resetTitle": "重置统计数据？",
     "resetDescription": "这将重置您的番茄钟计数和专注时间。此操作无法撤销。",
     "resetConfirm": "是的，重置"
+  },
+  "viewModes": {
+    "timerOnly": "计时器专注",
+    "focus": "专注模式"
   }
 }
