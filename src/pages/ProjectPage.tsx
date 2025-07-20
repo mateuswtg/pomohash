@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { useTaskLists } from '@/hooks/useTaskLists';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
@@ -12,6 +13,8 @@ import { ProjectChartsView } from '@/components/project/ProjectChartsView';
 import { GanttChartView } from '@/components/project/GanttChartView';
 import { DragEndEvent } from '@dnd-kit/core';
 import { Task } from '@/components/pomodoro/TaskItem';
+import { KanbanStageManager } from '@/components/project/KanbanStageManager';
+import { Button } from '@/components/ui/button';
 
 const ProjectPageContent = () => {
   const {
@@ -32,6 +35,7 @@ const ProjectPageContent = () => {
   } = useTaskLists();
 
   const { settings } = useSettings();
+  const [activeTab, setActiveTab] = useState('list');
 
   const handleDragEnd = (event: DragEndEvent) => {
     const { active, over } = event;
@@ -43,7 +47,6 @@ const ProjectPageContent = () => {
     const activeTask = activeList.tasks.find(t => t.id === activeId);
 
     if (activeTask && newStageId && activeTask.stage_id !== newStageId) {
-      // Optimistic Update
       const updatedLists = lists.map(list => {
         if (list.id === activeList.id) {
           return {
@@ -56,8 +59,6 @@ const ProjectPageContent = () => {
         return list;
       });
       setLists(updatedLists as ITaskList[]);
-
-      // Actual DB Update
       handleUpdateTask(activeId, { stage_id: newStageId as string });
     }
   };
@@ -90,16 +91,23 @@ const ProjectPageContent = () => {
             />
           </CardHeader>
           <CardContent>
-            <Tabs defaultValue="list" className="w-full">
-              <TabsList>
-                <TabsTrigger value="list">Tarefas</TabsTrigger>
-                <TabsTrigger value="kanban">Kanban</TabsTrigger>
-                <TabsTrigger value="table">Tabela</TabsTrigger>
-                <TabsTrigger value="calendar">Calendário</TabsTrigger>
-                <TabsTrigger value="charts">Gráficos</TabsTrigger>
-                <TabsTrigger value="gantt">Gantt</TabsTrigger>
-              </TabsList>
-              <TabsContent value="list">
+            <Tabs defaultValue="list" value={activeTab} onValueChange={setActiveTab} className="w-full">
+              <div className="flex justify-between items-center border-b">
+                <TabsList className="border-b-0 p-0">
+                  <TabsTrigger value="list">Tarefas</TabsTrigger>
+                  <TabsTrigger value="kanban">Kanban</TabsTrigger>
+                  <TabsTrigger value="table">Tabela</TabsTrigger>
+                  <TabsTrigger value="calendar">Calendário</TabsTrigger>
+                  <TabsTrigger value="charts">Gráficos</TabsTrigger>
+                  <TabsTrigger value="gantt">Gantt</TabsTrigger>
+                </TabsList>
+                {activeTab === 'kanban' && (
+                  <KanbanStageManager list={activeList} onUpdate={fetchLists}>
+                    <Button variant="outline" size="sm">Gerenciar Etapas</Button>
+                  </KanbanStageManager>
+                )}
+              </div>
+              <TabsContent value="list" className="pt-4">
                 <TodoList 
                   list={activeList} 
                   onAddTask={handleAddTask} 

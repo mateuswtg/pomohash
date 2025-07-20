@@ -3,21 +3,23 @@ import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 
 interface EditableTextProps {
+  tag?: 'h1' | 'h2' | 'h3' | 'h4' | 'p' | 'div';
   initialValue: string;
   onSave: (newValue: string) => void;
   className?: string;
   inputClassName?: string;
-  tag?: 'h3' | 'p' | 'span';
 }
 
-export function EditableText({ initialValue, onSave, className, inputClassName, tag: Tag = 'span' }: EditableTextProps) {
+export function EditableText({
+  tag: Tag = 'div',
+  initialValue,
+  onSave,
+  className,
+  inputClassName,
+}: EditableTextProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState(initialValue);
   const inputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    setValue(initialValue);
-  }, [initialValue]);
 
   useEffect(() => {
     if (isEditing) {
@@ -27,19 +29,18 @@ export function EditableText({ initialValue, onSave, className, inputClassName, 
   }, [isEditing]);
 
   const handleBlur = () => {
-    setIsEditing(false);
-    if (value.trim() === '') {
-      setValue(initialValue);
+    if (value.trim() && value.trim() !== initialValue) {
+      onSave(value.trim());
     } else {
-      onSave(value);
+      setValue(initialValue);
     }
+    setIsEditing(false);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
       handleBlur();
-    }
-    if (e.key === 'Escape') {
+    } else if (e.key === 'Escape') {
       setValue(initialValue);
       setIsEditing(false);
     }
@@ -53,14 +54,14 @@ export function EditableText({ initialValue, onSave, className, inputClassName, 
         onChange={(e) => setValue(e.target.value)}
         onBlur={handleBlur}
         onKeyDown={handleKeyDown}
-        className={cn("h-auto p-0 border-none focus-visible:ring-0 bg-transparent", className, inputClassName)}
+        className={cn(inputClassName, className)}
       />
     );
   }
 
   return (
-    <Tag onClick={() => setIsEditing(true)} className={cn("cursor-pointer", className)}>
-      {value}
+    <Tag onClick={() => setIsEditing(true)} className={cn('cursor-pointer', className)}>
+      {initialValue}
     </Tag>
   );
 }
