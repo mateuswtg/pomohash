@@ -7,6 +7,7 @@ import { TaskList } from '../pomodoro/TodoList';
 import { GridBackground } from './GridBackground';
 import { GlobalTimer } from './GlobalTimer';
 import { usePomodoro } from '@/context/PomodoroContext';
+import { GlobalMusicPlayer } from './GlobalMusicPlayer';
 
 interface AppLayoutProps {
   children: React.ReactNode;
@@ -50,38 +51,41 @@ export function AppLayout({ children, lists, activeListId, onSelectList, onCreat
       onCreateList={onCreateList}
       onDeleteList={onDeleteList}
       isLoading={isLoading}
+      onNavigate={isMobile ? () => setIsSidebarOpen(false) : undefined}
     />
   );
 
-  if (isMobile) {
-    return (
-      <GridBackground>
-        <div className="min-h-screen w-full">
-          <Header onMenuClick={() => setIsSidebarOpen(true)} showInfo={showInfo} lists={lists} />
-          <Sheet open={isSidebarOpen} onOpenChange={setIsSidebarOpen}>
-            <SheetContent side="left" className="p-0 w-72 bg-background/80 backdrop-blur-xl border-r">
-              {sidebarContent}
-            </SheetContent>
-          </Sheet>
-          <main className="pt-16">{children}</main>
-          <GlobalTimer />
-        </div>
-      </GridBackground>
-    );
-  }
-
-  return (
+  const mainLayout = (
     <GridBackground>
-      <div className="min-h-screen w-full grid grid-cols-[280px_1fr]">
-        <div className="border-r">
-          {sidebarContent}
-        </div>
-        <div className="relative">
-          <Header showInfo={showInfo} lists={lists} />
-          <main className="pt-20">{children}</main>
-          <GlobalTimer />
-        </div>
+      <div className="min-h-screen w-full">
+        {isMobile ? (
+          <>
+            <Header onMenuClick={() => setIsSidebarOpen(true)} showInfo={showInfo} lists={lists} />
+            <Sheet open={isSidebarOpen} onOpenChange={setIsSidebarOpen}>
+              <SheetContent side="left" className="p-0 w-72 bg-background/80 backdrop-blur-xl border-r">
+                {sidebarContent}
+              </SheetContent>
+            </Sheet>
+            <main className="pt-16">{children}</main>
+          </>
+        ) : (
+          <div className="grid grid-cols-[280px_1fr]">
+            <div className="border-r">{sidebarContent}</div>
+            <div className="relative">
+              <Header showInfo={showInfo} lists={lists} />
+              <main className="pt-20">{children}</main>
+            </div>
+          </div>
+        )}
       </div>
     </GridBackground>
+  );
+
+  return (
+    <>
+      {mainLayout}
+      <GlobalTimer />
+      <GlobalMusicPlayer />
+    </>
   );
 }

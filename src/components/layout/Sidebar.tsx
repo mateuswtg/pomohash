@@ -37,10 +37,11 @@ interface SidebarProps {
   onCreateList: (listName: string, listType: 'standard' | 'project') => void;
   onDeleteList: (listId: string) => void;
   isLoading: boolean;
+  onNavigate?: () => void;
   className?: string;
 }
 
-export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDeleteList, isLoading, className }: SidebarProps) {
+export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDeleteList, isLoading, onNavigate, className }: SidebarProps) {
   const { t } = useTranslation();
   const location = useLocation();
   const isMobile = useIsMobile();
@@ -118,8 +119,8 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
           <div className="flex items-center justify-around bg-muted/50 p-1 rounded-md">
             <FeedbackButton />
             <LanguageSelector />
-            <MusicPlayerButton />
-            <ThemeCustomizer />
+            <MusicPlayerButton onClick={onNavigate} />
+            <ThemeCustomizer onClick={onNavigate} />
             <MyDayPopover lists={lists} />
             <Notifications />
           </div>

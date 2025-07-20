@@ -1,12 +1,21 @@
-import { useNavigate } from 'react-router-dom';
+import { useMusic } from '@/context/MusicContext';
 import { Button } from '@/components/ui/button';
 import { Music } from 'lucide-react';
 
-export function MusicPlayerButton() {
-  const navigate = useNavigate();
+interface MusicPlayerButtonProps {
+  onClick?: () => void;
+}
+
+export function MusicPlayerButton({ onClick }: MusicPlayerButtonProps) {
+  const { setIsPlayerVisible } = useMusic();
+
+  const handleClick = () => {
+    setIsPlayerVisible(true);
+    onClick?.();
+  };
 
   return (
-    <Button variant="ghost" size="icon" onClick={() => navigate('/music')}>
+    <Button variant="ghost" size="icon" onClick={handleClick}>
       <Music className="h-5 w-5" />
     </Button>
   );

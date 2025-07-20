@@ -2,6 +2,7 @@ import { PomodoroApp } from "@/components/pomodoro/PomodoroApp";
 import { useTaskLists } from '@/hooks/useTaskLists';
 import { ProjectView } from '@/components/project/ProjectView';
 import { useSettings } from "@/context/SettingsContext";
+import { cn } from "@/lib/utils";
 
 const Index = () => {
   const {
@@ -20,37 +21,42 @@ const Index = () => {
 
   const { settings } = useSettings();
 
+  const content = activeList?.list_type === 'project' ? (
+    <ProjectView
+      key={activeListId}
+      lists={lists}
+      setLists={setLists}
+      activeList={activeList}
+      settings={settings}
+      fetchLists={fetchLists}
+      handleAddTask={handleAddTask}
+      handleToggleTask={handleToggleTask}
+      handleDeleteTask={handleDeleteTask}
+      handleUpdateTask={handleUpdateTask}
+      handleRenameList={handleRenameList}
+      handleArchiveCompleted={handleArchiveCompleted}
+    />
+  ) : (
+    <PomodoroApp 
+      key={activeListId}
+      activeList={activeList}
+      onAddTask={handleAddTask}
+      onToggleTask={handleToggleTask}
+      onDeleteTask={handleDeleteTask}
+      onUpdateTask={handleUpdateTask}
+      onRenameList={handleRenameList}
+      onListSettingsChange={fetchLists}
+      onArchiveCompleted={handleArchiveCompleted}
+    />
+  );
+
   return (
-    <div className="flex gap-6 items-start justify-center px-4 sm:px-6 lg:px-8">
-      <div className="flex-grow">
-        {activeList?.list_type === 'project' ? (
-          <ProjectView
-            key={activeListId}
-            lists={lists}
-            setLists={setLists}
-            activeList={activeList}
-            settings={settings}
-            fetchLists={fetchLists}
-            handleAddTask={handleAddTask}
-            handleToggleTask={handleToggleTask}
-            handleDeleteTask={handleDeleteTask}
-            handleUpdateTask={handleUpdateTask}
-            handleRenameList={handleRenameList}
-            handleArchiveCompleted={handleArchiveCompleted}
-          />
-        ) : (
-          <PomodoroApp 
-            key={activeListId}
-            activeList={activeList}
-            onAddTask={handleAddTask}
-            onToggleTask={handleToggleTask}
-            onDeleteTask={handleDeleteTask}
-            onUpdateTask={handleUpdateTask}
-            onRenameList={handleRenameList}
-            onListSettingsChange={fetchLists}
-            onArchiveCompleted={handleArchiveCompleted}
-          />
-        )}
+    <div className="flex items-start justify-center px-4 sm:px-6 lg:px-8">
+      <div className={cn(
+        "w-full",
+        activeList?.list_type !== 'project' && "max-w-2xl"
+      )}>
+        {content}
       </div>
     </div>
   );

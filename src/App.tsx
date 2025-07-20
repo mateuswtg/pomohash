@@ -12,7 +12,6 @@ import ForgotPassword from "./pages/ForgotPassword";
 import UpdatePassword from "./pages/UpdatePassword";
 import Profile from "./pages/Profile";
 import SettingsPage from "./pages/Settings";
-import MusicPage from "./pages/Music";
 import { AuthProvider } from "./context/AuthContext";
 import { AuthHandler } from "@/components/auth/AuthHandler";
 import { ProtectedRoute } from "./components/auth/ProtectedRoute";
@@ -70,7 +69,6 @@ const AppRoutes = () => {
           <Route element={<ProtectedRoute />}>
             <Route path="/profile" element={<Profile />} />
             <Route path="/settings" element={<SettingsPage />} />
-            <Route path="/music" element={<MusicPage />} />
           </Route>
         </Route>
 

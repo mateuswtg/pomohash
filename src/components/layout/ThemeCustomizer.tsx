@@ -2,11 +2,16 @@ import { Button } from '@/components/ui/button';
 import { Palette } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
-export function ThemeCustomizer() {
+interface ThemeCustomizerProps {
+  onClick?: () => void;
+}
+
+export function ThemeCustomizer({ onClick }: ThemeCustomizerProps) {
   const navigate = useNavigate();
 
   const handleClick = () => {
     navigate('/settings', { state: { defaultTab: 'appearance' } });
+    onClick?.();
   };
 
   return (
