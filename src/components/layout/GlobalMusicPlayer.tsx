@@ -23,7 +23,7 @@ export function GlobalMusicPlayer() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setPlayerMode('hidden')}
+            onClick={() => setPlayerMode('pip')}
           />
         )}
       </AnimatePresence>

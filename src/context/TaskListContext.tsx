@@ -21,6 +21,7 @@ interface TaskListContextType {
   handleAddTask: (taskData: Partial<Task> & { text: string }) => Promise<void>;
   handleToggleTask: (taskId: string) => Promise<void>;
   handleDeleteTask: (taskId: string) => Promise<void>;
+  handleArchiveTask: (taskId: string) => Promise<void>;
   handleUpdateTask: (taskId: string, updates: Partial<Task>) => Promise<void>;
   handleRenameList: (newName: string) => Promise<void>;
   handleArchiveCompleted: () => Promise<void>;
@@ -202,6 +203,20 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
     }
   }, [activeListId, optimisticUpdate, user, fetchLists]);
 
+  const handleArchiveTask = useCallback(async (taskId: string) => {
+    optimisticUpdate(lists => lists.map(list => list.id === activeListId ? { ...list, tasks: list.tasks.filter(t => t.id !== taskId) } : list));
+    if (user) {
+      try {
+        const { error } = await supabase.from('tasks').update({ archived: true }).eq('id', taskId);
+        if (error) throw error;
+        showSuccess('Tarefa arquivada.');
+      } catch (error: any) {
+        showError(`Erro ao arquivar tarefa: ${error.message}`);
+        fetchLists();
+      }
+    }
+  }, [activeListId, optimisticUpdate, user, fetchLists]);
+
   const handleUpdateTask = useCallback(async (taskId: string, updates: Partial<Task>) => {
     optimisticUpdate(lists => lists.map(list => list.id === activeListId ? { ...list, tasks: list.tasks.map(t => t.id === taskId ? { ...t, ...updates } : t) } : list));
     if (user) {
@@ -265,11 +280,11 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
   const value = useMemo(() => ({
     lists, setLists, activeList, activeListId, loading, setActiveListId, fetchLists,
     handleCreateList, handleDeleteList, handleAddTask, handleToggleTask, handleDeleteTask,
-    handleUpdateTask, handleRenameList, handleArchiveCompleted,
+    handleArchiveTask, handleUpdateTask, handleRenameList, handleArchiveCompleted,
   }), [
     lists, setLists, activeList, activeListId, loading, setActiveListId, fetchLists,
     handleCreateList, handleDeleteList, handleAddTask, handleToggleTask, handleDeleteTask,
-    handleUpdateTask, handleRenameList, handleArchiveCompleted,
+    handleArchiveTask, handleUpdateTask, handleRenameList, handleArchiveCompleted,
   ]);
 
   return (

@@ -15,6 +15,7 @@ const Index = () => {
     handleAddTask,
     handleToggleTask,
     handleDeleteTask,
+    handleArchiveTask,
     handleUpdateTask,
     handleRenameList,
     handleArchiveCompleted,
@@ -31,6 +32,7 @@ const Index = () => {
       onAddTask={handleAddTask}
       onToggleTask={handleToggleTask}
       onDeleteTask={handleDeleteTask}
+      onArchiveTask={handleArchiveTask}
       onUpdateTask={handleUpdateTask}
       onRenameList={handleRenameList}
       onListSettingsChange={fetchLists}

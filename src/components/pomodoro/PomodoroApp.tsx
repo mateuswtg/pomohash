@@ -16,6 +16,7 @@ interface PomodoroAppProps {
   onAddTask: (taskData: Partial<Task> & { text: string; }) => void;
   onToggleTask: (taskId: string) => void;
   onDeleteTask: (taskId: string) => void;
+  onArchiveTask: (taskId: string) => void;
   onUpdateTask: (taskId: string, updates: Partial<Task>) => void;
   onRenameList: (newName: string) => void;
   onListSettingsChange: () => void;
@@ -28,6 +29,7 @@ export function PomodoroApp({
   onAddTask,
   onToggleTask,
   onDeleteTask,
+  onArchiveTask,
   onUpdateTask,
   onRenameList,
   onListSettingsChange,
@@ -77,7 +79,14 @@ export function PomodoroApp({
               onArchiveCompleted={onArchiveCompleted}
               onTasksUpdate={onTasksUpdate}
             />
-            <TodoList list={activeList} onAddTask={onAddTask} onToggleTask={onToggleTask} onDeleteTask={onDeleteTask} onUpdateTask={onUpdateTask} />
+            <TodoList 
+              list={activeList} 
+              onAddTask={onAddTask} 
+              onToggleTask={onToggleTask} 
+              onDeleteTask={onDeleteTask} 
+              onArchiveTask={onArchiveTask}
+              onUpdateTask={onUpdateTask} 
+            />
             {!user && (
                <div className="text-center text-muted-foreground text-sm pt-6 border-t mt-4">
                 <p className="mb-2">

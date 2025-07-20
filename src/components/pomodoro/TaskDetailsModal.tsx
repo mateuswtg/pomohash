@@ -36,6 +36,7 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
   const taskDetailsSchema = z.object({
     text: z.string().min(1, t('taskDetails.emptyTaskError')),
     notes: z.string().optional(),
+    category: z.string().optional(),
     start_date: z.date().optional().nullable(),
     end_date: z.date().optional().nullable(),
     assignee_id: z.string().optional().nullable(),
@@ -49,6 +50,7 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
     defaultValues: {
       text: task.text,
       notes: task.notes || '',
+      category: task.category || '',
       start_date: task.start_date ? new Date(task.start_date) : null,
       end_date: task.end_date ? new Date(task.end_date) : null,
       assignee_id: task.assignee?.id,
@@ -104,18 +106,8 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="grid gap-2">
-              <Label>{t('taskDetails.assigneeLabel')}</Label>
-              <Controller
-                control={control}
-                name="assignee_id"
-                render={({ field }) => (
-                  <AssigneeSelector
-                    members={members}
-                    currentAssignee={selectedAssignee}
-                    onSelectAssignee={(assigneeId) => field.onChange(assigneeId)}
-                  />
-                )}
-              />
+              <Label htmlFor="category">Categoria</Label>
+              <Input id="category" {...register('category')} placeholder="Ex: Trabalho, Estudo..." />
             </div>
             <div className="grid gap-2">
               <Label>{t('taskDetails.priorityLabel')}</Label>
@@ -139,6 +131,20 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="grid gap-2">
+              <Label>{t('taskDetails.assigneeLabel')}</Label>
+              <Controller
+                control={control}
+                name="assignee_id"
+                render={({ field }) => (
+                  <AssigneeSelector
+                    members={members}
+                    currentAssignee={selectedAssignee}
+                    onSelectAssignee={(assigneeId) => field.onChange(assigneeId)}
+                  />
+                )}
+              />
+            </div>
+            <div className="grid gap-2">
               <Label>{t('taskDetails.startDateLabel')}</Label>
               <Controller
                 control={control}
@@ -156,7 +162,9 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
                 )}
               />
             </div>
-            <div className="grid gap-2">
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            <div className="grid gap-2 col-start-2">
               <Label>{t('taskDetails.endDateLabel')}</Label>
               <Controller
                 control={control}

@@ -1,6 +1,6 @@
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
-import { Trash2, Calendar, ChevronDown, ChevronUp, Equal } from 'lucide-react';
+import { Trash2, Calendar, ChevronDown, ChevronUp, Equal, Archive } from 'lucide-react';
 import { cn } from "@/lib/utils";
 import { format, isPast, isToday } from 'date-fns';
 import { Badge } from '@/components/ui/badge';
@@ -40,12 +40,14 @@ export interface Task {
   end_date?: string | null;
   tags?: Tag[];
   assignee?: Assignee | null;
+  category?: string | null;
 }
 
 interface TaskItemProps {
   task: Task;
   onToggleComplete: (id: string) => void;
   onDeleteTask: (id: string) => void;
+  onArchiveTask: (id: string) => void;
   onUpdateTask: (taskId: string, updates: Partial<Task>) => void;
   onTagsUpdate?: () => void;
 }
@@ -56,7 +58,7 @@ const priorityIcons = {
   high: <ChevronUp className="h-4 w-4 text-red-500" />,
 };
 
-export function TaskItem({ task, onToggleComplete, onDeleteTask }: TaskItemProps) {
+export function TaskItem({ task, onToggleComplete, onDeleteTask, onArchiveTask }: TaskItemProps) {
   const { openModal } = useTaskModal();
 
   const getInitials = (name: string) => name ? name.split(' ').map(n => n[0]).join('').toUpperCase() : '';
@@ -135,9 +137,14 @@ export function TaskItem({ task, onToggleComplete, onDeleteTask }: TaskItemProps
           )}
         </div>
       </div>
-      <Button variant="ghost" size="icon" onClick={() => onDeleteTask(task.id)} className="opacity-0 group-hover:opacity-100 transition-opacity">
-        <Trash2 className="h-4 w-4 text-muted-foreground" />
-      </Button>
+      <div className="flex opacity-0 group-hover:opacity-100 transition-opacity">
+        <Button variant="ghost" size="icon" onClick={() => onArchiveTask(task.id)}>
+          <Archive className="h-4 w-4 text-muted-foreground" />
+        </Button>
+        <Button variant="ghost" size="icon" onClick={() => onDeleteTask(task.id)}>
+          <Trash2 className="h-4 w-4 text-muted-foreground" />
+        </Button>
+      </div>
     </div>
   );
 }

@@ -3,7 +3,7 @@ import { TaskList } from './TodoList';
 import { PomodoroSettings } from '@/context/SettingsContext';
 import { EditableText } from '@/components/ui/EditableText';
 import { Button } from '@/components/ui/button';
-import { Share2, Users, Settings, Archive } from 'lucide-react';
+import { Share2, Users, Settings, Archive, ArchiveX } from 'lucide-react';
 import { ShareListDialog } from './ShareListDialog';
 import { ListSettingsDialog } from './ListSettingsDialog';
 import { useAuth } from '@/context/AuthContext';
@@ -36,6 +36,11 @@ export function ActiveListHeader({ activeList, pomodoroSettings, onRenameList, o
         inputClassName="text-xl"
       />
       <div className="flex items-center gap-1">
+        {hasCompletedTasks && (
+          <Button variant="ghost" size="icon" onClick={onArchiveCompleted}>
+            <ArchiveX className="h-5 w-5 text-muted-foreground" />
+          </Button>
+        )}
         <ArchivedTasksDialog listId={activeList.id} onUpdate={onTasksUpdate}>
           <Button variant="ghost" size="icon">
             <Archive className="h-5 w-5 text-muted-foreground" />
@@ -65,7 +70,7 @@ export function ActiveListHeader({ activeList, pomodoroSettings, onRenameList, o
                   <Button variant="ghost" size="icon">
                     <Share2 className="h-5 w-5 text-muted-foreground" />
                   </Button>
-                </ShareListDialog>
+                </ListSettingsDialog>
               </>
             )}
           </>
