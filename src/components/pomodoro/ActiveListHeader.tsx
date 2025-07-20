@@ -70,7 +70,7 @@ export function ActiveListHeader({ activeList, pomodoroSettings, onRenameList, o
                   <Button variant="ghost" size="icon">
                     <Share2 className="h-5 w-5 text-muted-foreground" />
                   </Button>
-                </ListSettingsDialog>
+                </ShareListDialog>
               </>
             )}
           </>
