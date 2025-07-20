@@ -28,7 +28,8 @@
     },
     "footer": {
       "text": "Outil créé par <1>Perhash</1>. Créez le vôtre aujourd'hui."
-    }
+    },
+    "readyMadeTemplates": "Modèles prêts à l'emploi"
   },
   "pomodoro": {
     "tabs": {

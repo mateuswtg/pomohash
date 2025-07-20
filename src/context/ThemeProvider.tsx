@@ -30,7 +30,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     if (primaryHsl) {
       const { h, s } = primaryHsl;
       if (mode === 'light') {
-        root.style.setProperty('--background-values', `${h} ${Math.min(s, 15)}% 98%`);
+        root.style.setProperty('--background-values', `${h} ${Math.min(s, 10)}% 98%`);
         root.style.setProperty('--card', `hsl(${h} ${Math.min(s, 25)}% 99%)`);
         root.style.setProperty('--popover', `hsl(${h} ${Math.min(s, 25)}% 99%)`);
         root.style.setProperty('--muted', `hsl(${h} ${Math.min(s, 25)}% 96%)`);

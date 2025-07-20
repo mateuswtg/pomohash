@@ -1,6 +1,6 @@
 import { usePomodoro } from '@/context/PomodoroContext';
 import { Button } from '../ui/button';
-import { Play, Pause, RotateCcw, BarChart3, Maximize, Minimize } from 'lucide-react';
+import { Play, Pause, RotateCcw, BarChart3, Maximize, Minimize, Settings } from 'lucide-react';
 import { Tabs, TabsList, TabsTrigger } from '../ui/tabs';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
@@ -19,9 +19,11 @@ import {
 } from "@/components/ui/alert-dialog";
 import { useView } from '@/context/ViewContext';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../ui/dropdown-menu';
+import { useNavigate } from 'react-router-dom';
 
 export function PomodoroTimer() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const {
     time,
     mode,
@@ -60,6 +62,10 @@ export function PomodoroTimer() {
     }
   };
 
+  const handleGoToSettings = () => {
+    navigate('/settings', { state: { defaultTab: 'pomodoro' } });
+  };
+
   return (
     <motion.div 
       className="flex flex-col items-center gap-6 p-6 border rounded-xl bg-background/80 backdrop-blur-sm shadow-lg w-full"
@@ -67,19 +73,24 @@ export function PomodoroTimer() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
     >
-      <Tabs value={mode} onValueChange={(value) => switchMode(value as any)} className="w-full max-w-xs">
-        <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="pomodoro" className="data-[state=active]:text-red-500" data-gtm-id="select-mode-pomodoro">
-            {t('pomodoro.tabs.pomodoro')}
-          </TabsTrigger>
-          <TabsTrigger value="shortBreak" className="data-[state=active]:text-green-500" data-gtm-id="select-mode-shortBreak">
-            {t('pomodoro.tabs.shortBreak')}
-          </TabsTrigger>
-          <TabsTrigger value="longBreak" className="data-[state=active]:text-blue-500" data-gtm-id="select-mode-longBreak">
-            {t('pomodoro.tabs.longBreak')}
-          </TabsTrigger>
-        </TabsList>
-      </Tabs>
+      <div className="w-full max-w-xs flex items-center gap-2">
+        <Tabs value={mode} onValueChange={(value) => switchMode(value as any)} className="w-full">
+          <TabsList className="grid w-full grid-cols-3">
+            <TabsTrigger value="pomodoro" className="data-[state=active]:text-red-500" data-gtm-id="select-mode-pomodoro">
+              {t('pomodoro.tabs.pomodoro')}
+            </TabsTrigger>
+            <TabsTrigger value="shortBreak" className="data-[state=active]:text-green-500" data-gtm-id="select-mode-shortBreak">
+              {t('pomodoro.tabs.shortBreak')}
+            </TabsTrigger>
+            <TabsTrigger value="longBreak" className="data-[state=active]:text-blue-500" data-gtm-id="select-mode-longBreak">
+              {t('pomodoro.tabs.longBreak')}
+            </TabsTrigger>
+          </TabsList>
+        </Tabs>
+        <Button variant="ghost" size="icon" onClick={handleGoToSettings} data-gtm-id="click-timer-settings">
+          <Settings className="h-5 w-5" />
+        </Button>
+      </div>
       
       <div className={`font-sans text-7xl sm:text-8xl font-bold tracking-tight transition-colors ${getModeColor(mode)}`}>
         <AnimatedDigit digit={minutes[0]} />

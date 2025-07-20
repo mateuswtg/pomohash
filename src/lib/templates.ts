@@ -85,7 +85,7 @@ export const listTemplates: ListTemplate[] = [
     tasks: [
       'Duna - Frank Herbert',
       'O Guia do Mochileiro das Galáxias - Douglas Adams',
-      '1984 - George Orwell',
+      'China, socialismo do século XXI - Elias Jabbour',
       'Cem Anos de Solidão - Gabriel García Márquez',
       'O Senhor dos Anéis - J.R.R. Tolkien',
     ],

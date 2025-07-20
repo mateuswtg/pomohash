@@ -28,7 +28,8 @@
     },
     "footer": {
       "text": "由 <1>Perhash</1> 制作的工具。今天就构建您的工具。"
-    }
+    },
+    "readyMadeTemplates": "现成模板"
   },
   "pomodoro": {
     "tabs": {

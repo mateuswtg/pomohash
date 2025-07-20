@@ -28,7 +28,8 @@
     },
     "footer": {
       "text": "Инструмент создан <1>Perhash</1>. Создайте свой сегодня."
-    }
+    },
+    "readyMadeTemplates": "Готовые шаблоны"
   },
   "pomodoro": {
     "tabs": {

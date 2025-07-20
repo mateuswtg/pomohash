@@ -28,7 +28,8 @@
     },
     "footer": {
       "text": "Herramienta creada por <1>Perhash</1>. Construye la tuya hoy."
-    }
+    },
+    "readyMadeTemplates": "Plantillas listas"
   },
   "pomodoro": {
     "tabs": {

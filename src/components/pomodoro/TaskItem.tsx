@@ -39,7 +39,7 @@ export interface Task {
   start_date?: string | null;
   end_date?: string | null;
   tags?: Tag[];
-  assignee?: Assignee | null;
+  assignees?: Assignee[];
   category?: string | null;
 }
 
@@ -100,7 +100,7 @@ export function TaskItem({ task, onToggleComplete, onDeleteTask, onArchiveTask }
         data-gtm-id={`toggle-task-complete-${task.id}`}
       />
       <div className="flex-1 cursor-pointer space-y-1" onClick={() => openModal(task)} data-gtm-id={`open-taskdetails-${task.id}`}>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
           {task.priority && priorityIcons[task.priority]}
           <span
             className={cn(
@@ -110,33 +110,35 @@ export function TaskItem({ task, onToggleComplete, onDeleteTask, onArchiveTask }
           >
             {task.text}
           </span>
+          {task.tags && task.tags.length > 0 && (
+            <div className="flex items-center gap-1">
+              {task.tags.map(tag => (
+                <Badge key={tag.id} style={{ backgroundColor: tag.color, color: '#fff' }} className="px-1.5 py-0 text-xs">
+                  {tag.name}
+                </Badge>
+              ))}
+            </div>
+          )}
         </div>
         <div className="flex items-center justify-between pl-6">
-          <div className="flex items-center gap-2">
-            <DateRange />
-            {task.tags && task.tags.length > 0 && (
-              <div className="flex items-center gap-1">
-                {task.tags.map(tag => (
-                  <Badge key={tag.id} style={{ backgroundColor: tag.color, color: '#fff' }} className="px-1.5 py-0 text-xs">
-                    {tag.name}
-                  </Badge>
-                ))}
-              </div>
-            )}
-          </div>
-          {task.assignee && (
-            <TooltipProvider>
-              <Tooltip>
-                <TooltipTrigger>
-                  <Avatar className="h-5 w-5">
-                    <AvatarFallback>{getInitials(task.assignee.full_name)}</AvatarFallback>
-                  </Avatar>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>{task.assignee.full_name}</p>
-                </TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
+          <DateRange />
+          {task.assignees && task.assignees.length > 0 && (
+            <div className="flex -space-x-2">
+              {task.assignees.map(assignee => (
+                <TooltipProvider key={assignee.id}>
+                  <Tooltip>
+                    <TooltipTrigger>
+                      <Avatar className="h-5 w-5 border-2 border-background">
+                        <AvatarFallback>{getInitials(assignee.full_name)}</AvatarFallback>
+                      </Avatar>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>{assignee.full_name}</p>
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
+              ))}
+            </div>
           )}
         </div>
       </div>

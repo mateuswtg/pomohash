@@ -139,13 +139,16 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
                         <Button variant="outline" onClick={() => onCreateList(t('sidebar.newListDefault', 'Nova Lista'))} data-gtm-id="click-createlist-blank">
                           <Plus className="mr-2 h-4 w-4" /> {t('sidebar.blankList', 'Lista em Branco')}
                         </Button>
-                        <div className="grid grid-cols-2 gap-2">
-                          {listTemplates.map(template => (
-                            <Button key={template.id} variant="ghost" className="h-auto p-3 flex flex-col gap-2 items-center justify-center" onClick={() => handleSelectTemplate(template)} data-gtm-id={`click-createlist-template-${template.id}`}>
-                              <span className="text-2xl">{template.icon}</span>
-                              <span className="text-xs text-center">{template.name}</span>
-                            </Button>
-                          ))}
+                        <div className="space-y-2 pt-2">
+                          <h5 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">{t('sidebar.readyMadeTemplates')}</h5>
+                          <div className="grid grid-cols-2 gap-2">
+                            {listTemplates.map(template => (
+                              <Button key={template.id} variant="ghost" className="h-auto p-3 flex flex-col gap-2 items-center justify-center" onClick={() => handleSelectTemplate(template)} data-gtm-id={`click-createlist-template-${template.id}`}>
+                                <span className="text-2xl">{template.icon}</span>
+                                <span className="text-xs text-center">{template.name}</span>
+                              </Button>
+                            ))}
+                          </div>
                         </div>
                       </div>
                     )}
@@ -203,13 +206,16 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
                       <Button variant="outline" onClick={() => onCreateList(t('sidebar.newListDefault', 'Nova Lista'))} data-gtm-id="click-createlist-blank-mobile">
                         <Plus className="mr-2 h-4 w-4" /> {t('sidebar.blankList', 'Lista em Branco')}
                       </Button>
-                      <div className="grid grid-cols-2 gap-2">
-                        {listTemplates.map(template => (
-                          <Button key={template.id} variant="ghost" className="h-auto p-3 flex flex-col gap-2 items-center justify-center" onClick={() => handleSelectTemplate(template)} data-gtm-id={`click-createlist-template-${template.id}-mobile`}>
-                            <span className="text-2xl">{template.icon}</span>
-                            <span className="text-xs text-center">{template.name}</span>
-                          </Button>
-                        ))}
+                      <div className="space-y-2 pt-2">
+                        <h5 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">{t('sidebar.readyMadeTemplates')}</h5>
+                        <div className="grid grid-cols-2 gap-2">
+                          {listTemplates.map(template => (
+                            <Button key={template.id} variant="ghost" className="h-auto p-3 flex flex-col gap-2 items-center justify-center" onClick={() => handleSelectTemplate(template)} data-gtm-id={`click-createlist-template-${template.id}-mobile`}>
+                              <span className="text-2xl">{template.icon}</span>
+                              <span className="text-xs text-center">{template.name}</span>
+                            </Button>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   )}
