@@ -227,5 +227,67 @@
   },
   "focusListSelector": {
     "placeholder": "اختر قائمة للتركيز عليها..."
+  },
+  "login": {
+    "title": "مرحبًا بعودتك",
+    "description": "ليس لديك حساب؟",
+    "signupLink": "اشترك",
+    "identifierLabel": "البريد الإلكتروني أو اسم المستخدم",
+    "identifierPlaceholder": "you@example.com",
+    "identifierRequired": "البريد الإلكتروني أو اسم المستخدم مطلوب.",
+    "passwordLabel": "كلمة المرور",
+    "passwordRequired": "كلمة المرور مطلوبة.",
+    "forgotPasswordLink": "هل نسيت كلمة المرور؟",
+    "submitButton": "تسجيل الدخول",
+    "submitButtonLoading": "جارٍ تسجيل الدخول...",
+    "invalidCredentialsError": "بيانات الاعتماد غير صالحة. يرجى التحقق من بريدك الإلكتروني/اسم المستخدم وكلمة المرور.",
+    "successMessage": "مرحبًا بعودتك!"
+  },
+  "signup": {
+    "title": "إنشاء حساب",
+    "description": "هل لديك حساب بالفعل؟",
+    "loginLink": "تسجيل الدخول",
+    "fullNameLabel": "الاسم الكامل",
+    "fullNameMinChars": "يجب أن يتكون الاسم الكامل من 3 أحرف على الأقل.",
+    "usernameLabel": "اسم المستخدم",
+    "usernameMinChars": "يجب أن يتكون اسم المستخدم من 3 أحرف على الأقل.",
+    "emailLabel": "البريد الإلكتروني",
+    "invalidEmail": "عنوان بريد إلكتروني غير صالح.",
+    "passwordLabel": "كلمة المرور",
+    "passwordMinChars": "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.",
+    "dobLabel": "تاريخ الميلاد",
+    "invalidDob": "تاريخ ميلاد غير صالح.",
+    "referralLabel": "كيف سمعت عنا؟",
+    "referralPlaceholder": "اختر خيارًا",
+    "referralRequired": "يرجى اختيار خيار.",
+    "referralOptions": {
+      "social_media": "وسائل التواصل الاجتماعي",
+      "friends": "الأصدقاء/العائلة",
+      "google": "بحث جوجل",
+      "other": "آخر"
+    },
+    "submitButton": "اشترك",
+    "submitButtonLoading": "جارٍ الاشتراك...",
+    "successMessage": "تم إنشاء الحساب! يرجى التحقق من بريدك الإلكتروني للتأكيد."
+  },
+  "forgotPassword": {
+    "title": "هل نسيت كلمة المرور",
+    "description": "أدخل بريدك الإلكتروني لتلقي رابط إعادة تعيين كلمة المرور.",
+    "emailLabel": "البريد الإلكتروني",
+    "emailPlaceholder": "you@example.com",
+    "invalidEmail": "عنوان بريد إلكتروني غير صالح.",
+    "submitButton": "إرسال رابط إعادة التعيين",
+    "submitButtonLoading": "جارٍ الإرسال...",
+    "successMessage": "تم إرسال رابط إعادة تعيين كلمة المرور! تحقق من بريدك الإلكتروني.",
+    "backToLogin": "هل تذكرت كلمة المرور؟",
+    "loginLink": "تسجيل الدخول"
+  },
+  "listMembersManager": {
+    "errorFetchMembers": "خطأ في جلب أعضاء القائمة.",
+    "errorRemoveMember": "خطأ في إزالة العضو: {{message}}",
+    "successRemoveMember": "تمت إزالة العضو بنجاح.",
+    "errorLeaveList": "خطأ في مغادرة القائمة.",
+    "successLeaveList": "لقد غادرت القائمة بنجاح.",
+    "leaveListButton": "مغادرة القائمة"
   }
 }

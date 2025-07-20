@@ -227,5 +227,67 @@
   },
   "focusListSelector": {
     "placeholder": "Sélectionnez une liste sur laquelle vous concentrer..."
+  },
+  "login": {
+    "title": "Content de vous revoir",
+    "description": "Vous n'avez pas de compte ?",
+    "signupLink": "Inscrivez-vous",
+    "identifierLabel": "E-mail ou nom d'utilisateur",
+    "identifierPlaceholder": "vous@exemple.com",
+    "identifierRequired": "L'e-mail ou le nom d'utilisateur est requis.",
+    "passwordLabel": "Mot de passe",
+    "passwordRequired": "Le mot de passe est requis.",
+    "forgotPasswordLink": "Mot de passe oublié ?",
+    "submitButton": "Connexion",
+    "submitButtonLoading": "Connexion en cours...",
+    "invalidCredentialsError": "Identifiants invalides. Veuillez vérifier votre e-mail/nom d'utilisateur et votre mot de passe.",
+    "successMessage": "Content de vous revoir !"
+  },
+  "signup": {
+    "title": "Créer un Compte",
+    "description": "Vous avez déjà un compte ?",
+    "loginLink": "Connectez-vous",
+    "fullNameLabel": "Nom Complet",
+    "fullNameMinChars": "Le nom complet doit comporter au moins 3 caractères.",
+    "usernameLabel": "Nom d'utilisateur",
+    "usernameMinChars": "Le nom d'utilisateur doit comporter au moins 3 caractères.",
+    "emailLabel": "E-mail",
+    "invalidEmail": "Adresse e-mail invalide.",
+    "passwordLabel": "Mot de passe",
+    "passwordMinChars": "Le mot de passe doit comporter au moins 6 caractères.",
+    "dobLabel": "Date de Naissance",
+    "invalidDob": "Date de naissance invalide.",
+    "referralLabel": "Comment nous avez-vous connus ?",
+    "referralPlaceholder": "Sélectionnez une option",
+    "referralRequired": "Veuillez sélectionner une option.",
+    "referralOptions": {
+      "social_media": "Réseaux Sociaux",
+      "friends": "Amis/Famille",
+      "google": "Recherche Google",
+      "other": "Autre"
+    },
+    "submitButton": "S'inscrire",
+    "submitButtonLoading": "Inscription en cours...",
+    "successMessage": "Compte créé ! Veuillez vérifier votre e-mail pour confirmer."
+  },
+  "forgotPassword": {
+    "title": "Mot de passe oublié",
+    "description": "Entrez votre e-mail pour recevoir un lien de réinitialisation de mot de passe.",
+    "emailLabel": "E-mail",
+    "emailPlaceholder": "vous@exemple.com",
+    "invalidEmail": "Adresse e-mail invalide.",
+    "submitButton": "Envoyer le lien de réinitialisation",
+    "submitButtonLoading": "Envoi en cours...",
+    "successMessage": "Lien de réinitialisation de mot de passe envoyé ! Vérifiez votre e-mail.",
+    "backToLogin": "Vous vous souvenez de votre mot de passe ?",
+    "loginLink": "Connectez-vous"
+  },
+  "listMembersManager": {
+    "errorFetchMembers": "Erreur lors de la récupération des membres de la liste.",
+    "errorRemoveMember": "Erreur lors de la suppression du membre : {{message}}",
+    "successRemoveMember": "Membre supprimé avec succès.",
+    "errorLeaveList": "Erreur en quittant la liste.",
+    "successLeaveList": "Vous avez quitté la liste avec succès.",
+    "leaveListButton": "Quitter la liste"
   }
 }

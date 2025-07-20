@@ -18,9 +18,10 @@ interface Member {
 interface ListMembersManagerProps {
   list: TaskList;
   onClose: () => void;
+  onListUpdate: () => void;
 }
 
-export function ListMembersManager({ list, onClose }: ListMembersManagerProps) {
+export function ListMembersManager({ list, onClose, onListUpdate }: ListMembersManagerProps) {
   const { t } = useTranslation();
   const { user: currentUser } = useAuth();
   const [members, setMembers] = useState<Member[]>([]);
@@ -67,6 +68,7 @@ export function ListMembersManager({ list, onClose }: ListMembersManagerProps) {
       showError(t('listMembersManager.errorLeaveList'));
     } else {
       showSuccess(t('listMembersManager.successLeaveList'));
+      onListUpdate();
       onClose();
     }
   };

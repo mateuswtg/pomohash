@@ -227,5 +227,67 @@
   },
   "focusListSelector": {
     "placeholder": "Selecciona una lista en la que centrarte..."
+  },
+  "login": {
+    "title": "Bienvenido de nuevo",
+    "description": "¿No tienes una cuenta?",
+    "signupLink": "Regístrate",
+    "identifierLabel": "Correo electrónico o Nombre de usuario",
+    "identifierPlaceholder": "tu@ejemplo.com",
+    "identifierRequired": "Se requiere correo electrónico o nombre de usuario.",
+    "passwordLabel": "Contraseña",
+    "passwordRequired": "Se requiere contraseña.",
+    "forgotPasswordLink": "¿Olvidaste la contraseña?",
+    "submitButton": "Iniciar sesión",
+    "submitButtonLoading": "Iniciando sesión...",
+    "invalidCredentialsError": "Credenciales inválidas. Por favor, verifica tu correo electrónico/nombre de usuario y contraseña.",
+    "successMessage": "¡Bienvenido de nuevo!"
+  },
+  "signup": {
+    "title": "Crear una Cuenta",
+    "description": "¿Ya tienes una cuenta?",
+    "loginLink": "Inicia sesión",
+    "fullNameLabel": "Nombre Completo",
+    "fullNameMinChars": "El nombre completo debe tener al menos 3 caracteres.",
+    "usernameLabel": "Nombre de Usuario",
+    "usernameMinChars": "El nombre de usuario debe tener al menos 3 caracteres.",
+    "emailLabel": "Correo Electrónico",
+    "invalidEmail": "Dirección de correo electrónico inválida.",
+    "passwordLabel": "Contraseña",
+    "passwordMinChars": "La contraseña debe tener al menos 6 caracteres.",
+    "dobLabel": "Fecha de Nacimiento",
+    "invalidDob": "Fecha de nacimiento inválida.",
+    "referralLabel": "¿Cómo nos conociste?",
+    "referralPlaceholder": "Selecciona una opción",
+    "referralRequired": "Por favor, selecciona una opción.",
+    "referralOptions": {
+      "social_media": "Redes Sociales",
+      "friends": "Amigos/Familia",
+      "google": "Búsqueda de Google",
+      "other": "Otro"
+    },
+    "submitButton": "Registrarse",
+    "submitButtonLoading": "Registrando...",
+    "successMessage": "¡Cuenta creada! Por favor, verifica tu correo electrónico para confirmar."
+  },
+  "forgotPassword": {
+    "title": "¿Olvidaste la Contraseña?",
+    "description": "Ingresa tu correo electrónico para recibir un enlace para restablecer la contraseña.",
+    "emailLabel": "Correo Electrónico",
+    "emailPlaceholder": "tu@ejemplo.com",
+    "invalidEmail": "Dirección de correo electrónico inválida.",
+    "submitButton": "Enviar Enlace de Restablecimiento",
+    "submitButtonLoading": "Enviando...",
+    "successMessage": "¡Enlace de restablecimiento de contraseña enviado! Revisa tu correo electrónico.",
+    "backToLogin": "¿Recordaste tu contraseña?",
+    "loginLink": "Inicia sesión"
+  },
+  "listMembersManager": {
+    "errorFetchMembers": "Error al cargar los miembros de la lista.",
+    "errorRemoveMember": "Error al eliminar miembro: {{message}}",
+    "successRemoveMember": "Miembro eliminado con éxito.",
+    "errorLeaveList": "Error al salir de la lista.",
+    "successLeaveList": "Has salido de la lista con éxito.",
+    "leaveListButton": "Salir de la Lista"
   }
 }

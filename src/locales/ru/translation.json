@@ -227,5 +227,67 @@
   },
   "focusListSelector": {
     "placeholder": "Выберите список для концентрации..."
+  },
+  "login": {
+    "title": "С возвращением",
+    "description": "Нет учетной записи?",
+    "signupLink": "Зарегистрироваться",
+    "identifierLabel": "Электронная почта или имя пользователя",
+    "identifierPlaceholder": "you@example.com",
+    "identifierRequired": "Требуется электронная почта или имя пользователя.",
+    "passwordLabel": "Пароль",
+    "passwordRequired": "Требуется пароль.",
+    "forgotPasswordLink": "Забыли пароль?",
+    "submitButton": "Войти",
+    "submitButtonLoading": "Вход...",
+    "invalidCredentialsError": "Неверные учетные данные. Пожалуйста, проверьте вашу электронную почту/имя пользователя и пароль.",
+    "successMessage": "С возвращением!"
+  },
+  "signup": {
+    "title": "Создать учетную запись",
+    "description": "Уже есть учетная запись?",
+    "loginLink": "Войти",
+    "fullNameLabel": "Полное имя",
+    "fullNameMinChars": "Полное имя должно содержать не менее 3 символов.",
+    "usernameLabel": "Имя пользователя",
+    "usernameMinChars": "Имя пользователя должно содержать не менее 3 символов.",
+    "emailLabel": "Электронная почта",
+    "invalidEmail": "Неверный адрес электронной почты.",
+    "passwordLabel": "Пароль",
+    "passwordMinChars": "Пароль должен содержать не менее 6 символов.",
+    "dobLabel": "Дата рождения",
+    "invalidDob": "Неверная дата рождения.",
+    "referralLabel": "Как вы о нас узнали?",
+    "referralPlaceholder": "Выберите вариант",
+    "referralRequired": "Пожалуйста, выберите вариант.",
+    "referralOptions": {
+      "social_media": "Социальные сети",
+      "friends": "Друзья/Семья",
+      "google": "Поиск Google",
+      "other": "Другое"
+    },
+    "submitButton": "Зарегистрироваться",
+    "submitButtonLoading": "Регистрация...",
+    "successMessage": "Учетная запись создана! Пожалуйста, проверьте вашу электронную почту для подтверждения."
+  },
+  "forgotPassword": {
+    "title": "Забыли пароль",
+    "description": "Введите вашу электронную почту, чтобы получить ссылку для сброса пароля.",
+    "emailLabel": "Электронная почта",
+    "emailPlaceholder": "you@example.com",
+    "invalidEmail": "Неверный адрес электронной почты.",
+    "submitButton": "Отправить ссылку для сброса",
+    "submitButtonLoading": "Отправка...",
+    "successMessage": "Ссылка для сброса пароля отправлена! Проверьте вашу электронную почту.",
+    "backToLogin": "Вспомнили пароль?",
+    "loginLink": "Войти"
+  },
+  "listMembersManager": {
+    "errorFetchMembers": "Ошибка при загрузке участников списка.",
+    "errorRemoveMember": "Ошибка при удалении участника: {{message}}",
+    "successRemoveMember": "Участник успешно удален.",
+    "errorLeaveList": "Ошибка при выходе из списка.",
+    "successLeaveList": "Вы успешно покинули список.",
+    "leaveListButton": "Покинуть список"
   }
 }

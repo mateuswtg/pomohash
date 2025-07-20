@@ -227,5 +227,67 @@
   },
   "focusListSelector": {
     "placeholder": "Select a list to focus on..."
+  },
+  "login": {
+    "title": "Welcome Back",
+    "description": "Don't have an account?",
+    "signupLink": "Sign up",
+    "identifierLabel": "Email or Username",
+    "identifierPlaceholder": "you@example.com",
+    "identifierRequired": "Email or username is required.",
+    "passwordLabel": "Password",
+    "passwordRequired": "Password is required.",
+    "forgotPasswordLink": "Forgot password?",
+    "submitButton": "Login",
+    "submitButtonLoading": "Logging in...",
+    "invalidCredentialsError": "Invalid credentials. Please check your email/username and password.",
+    "successMessage": "Welcome back!"
+  },
+  "signup": {
+    "title": "Create an Account",
+    "description": "Already have an account?",
+    "loginLink": "Log in",
+    "fullNameLabel": "Full Name",
+    "fullNameMinChars": "Full name must be at least 3 characters.",
+    "usernameLabel": "Username",
+    "usernameMinChars": "Username must be at least 3 characters.",
+    "emailLabel": "Email",
+    "invalidEmail": "Invalid email address.",
+    "passwordLabel": "Password",
+    "passwordMinChars": "Password must be at least 6 characters.",
+    "dobLabel": "Date of Birth",
+    "invalidDob": "Invalid date of birth.",
+    "referralLabel": "How did you hear about us?",
+    "referralPlaceholder": "Select an option",
+    "referralRequired": "Please select an option.",
+    "referralOptions": {
+      "social_media": "Social Media",
+      "friends": "Friends/Family",
+      "google": "Google Search",
+      "other": "Other"
+    },
+    "submitButton": "Sign Up",
+    "submitButtonLoading": "Signing up...",
+    "successMessage": "Account created! Please check your email to confirm."
+  },
+  "forgotPassword": {
+    "title": "Forgot Password",
+    "description": "Enter your email to receive a password reset link.",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@example.com",
+    "invalidEmail": "Invalid email address.",
+    "submitButton": "Send Reset Link",
+    "submitButtonLoading": "Sending...",
+    "successMessage": "Password reset link sent! Check your email.",
+    "backToLogin": "Remembered your password?",
+    "loginLink": "Log in"
+  },
+  "listMembersManager": {
+    "errorFetchMembers": "Error fetching list members.",
+    "errorRemoveMember": "Error removing member: {{message}}",
+    "successRemoveMember": "Member removed successfully.",
+    "errorLeaveList": "Error leaving the list.",
+    "successLeaveList": "You have successfully left the list.",
+    "leaveListButton": "Leave List"
   }
 }

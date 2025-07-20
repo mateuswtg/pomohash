@@ -227,5 +227,67 @@
   },
   "focusListSelector": {
     "placeholder": "选择一个要专注的列表..."
+  },
+  "login": {
+    "title": "欢迎回来",
+    "description": "没有账户？",
+    "signupLink": "注册",
+    "identifierLabel": "电子邮件或用户名",
+    "identifierPlaceholder": "you@example.com",
+    "identifierRequired": "需要电子邮件或用户名。",
+    "passwordLabel": "密码",
+    "passwordRequired": "需要密码。",
+    "forgotPasswordLink": "忘记密码？",
+    "submitButton": "登录",
+    "submitButtonLoading": "登录中...",
+    "invalidCredentialsError": "凭据无效。请检查您的电子邮件/用户名和密码。",
+    "successMessage": "欢迎回来！"
+  },
+  "signup": {
+    "title": "创建账户",
+    "description": "已经有账户了？",
+    "loginLink": "登录",
+    "fullNameLabel": "全名",
+    "fullNameMinChars": "全名必须至少包含3个字符。",
+    "usernameLabel": "用户名",
+    "usernameMinChars": "用户名必须至少包含3个字符。",
+    "emailLabel": "电子邮件",
+    "invalidEmail": "无效的电子邮件地址。",
+    "passwordLabel": "密码",
+    "passwordMinChars": "密码必须至少包含6个字符。",
+    "dobLabel": "出生日期",
+    "invalidDob": "无效的出生日期。",
+    "referralLabel": "您是如何知道我们的？",
+    "referralPlaceholder": "选择一个选项",
+    "referralRequired": "请选择一个选项。",
+    "referralOptions": {
+      "social_media": "社交媒体",
+      "friends": "朋友/家人",
+      "google": "谷歌搜索",
+      "other": "其他"
+    },
+    "submitButton": "注册",
+    "submitButtonLoading": "注册中...",
+    "successMessage": "账户已创建！请检查您的电子邮件以确认。"
+  },
+  "forgotPassword": {
+    "title": "忘记密码",
+    "description": "输入您的电子邮件以接收密码重置链接。",
+    "emailLabel": "电子邮件",
+    "emailPlaceholder": "you@example.com",
+    "invalidEmail": "无效的电子邮件地址。",
+    "submitButton": "发送重置链接",
+    "submitButtonLoading": "发送中...",
+    "successMessage": "密码重置链接已发送！请检查您的电子邮件。",
+    "backToLogin": "记起您的密码了？",
+    "loginLink": "登录"
+  },
+  "listMembersManager": {
+    "errorFetchMembers": "获取列表成员时出错。",
+    "errorRemoveMember": "移除成员时出错：{{message}}",
+    "successRemoveMember": "成员已成功移除。",
+    "errorLeaveList": "离开列表时出错。",
+    "successLeaveList": "您已成功离开列表。",
+    "leaveListButton": "离开列表"
   }
 }

@@ -55,7 +55,11 @@ export function ActiveListHeader({ activeList, pomodoroSettings, onRenameList, o
                 </Button>
               </PopoverTrigger>
               <PopoverContent className="w-80" align="end">
-                <ListMembersManager list={activeList} onClose={() => setIsMembersOpen(false)} />
+                <ListMembersManager 
+                  list={activeList} 
+                  onClose={() => setIsMembersOpen(false)} 
+                  onListUpdate={onTasksUpdate}
+                />
               </PopoverContent>
             </Popover>
 

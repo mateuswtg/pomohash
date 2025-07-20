@@ -17,7 +17,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useTranslation, Trans } from 'react-i18next';
@@ -87,6 +87,11 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
     <aside className={cn("h-full flex flex-col bg-background/80 backdrop-blur-xl", className)}>
       {/* Header */}
       <div className="p-4 pb-2">
+        <div className="px-2 mb-4">
+          <Link to="/" className="text-2xl font-bold text-primary uppercase" style={{ fontFamily: 'Impact, sans-serif' }}>
+            POMO#
+          </Link>
+        </div>
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-lg font-semibold px-2">{t('sidebar.title')}</h2>
           {!isMobile && (

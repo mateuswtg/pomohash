@@ -281,5 +281,13 @@
     "successMessage": "Link de redefinição de senha enviado! Verifique seu e-mail.",
     "backToLogin": "Lembrou sua senha?",
     "loginLink": "Faça login"
+  },
+  "listMembersManager": {
+    "errorFetchMembers": "Erro ao buscar membros da lista.",
+    "errorRemoveMember": "Erro ao remover membro: {{message}}",
+    "successRemoveMember": "Membro removido com sucesso.",
+    "errorLeaveList": "Erro ao sair da lista.",
+    "successLeaveList": "Você saiu da lista com sucesso.",
+    "leaveListButton": "Sair da Lista"
   }
 }
