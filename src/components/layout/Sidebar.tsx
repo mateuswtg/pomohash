@@ -28,7 +28,6 @@ import { LanguageSelector } from './LanguageSelector';
 import { ThemeCustomizer } from './ThemeCustomizer';
 import { Notifications } from './Notifications';
 import { MyDayPopover } from './MyDayPopover';
-import { MusicPlayerButton } from './MusicPlayerButton';
 
 interface SidebarProps {
   lists: TaskList[];
@@ -119,7 +118,6 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
           <div className="flex items-center justify-around bg-muted/50 p-1 rounded-md">
             <FeedbackButton />
             <LanguageSelector />
-            <MusicPlayerButton onClick={onNavigate} />
             <ThemeCustomizer onClick={onNavigate} />
             <MyDayPopover lists={lists} />
             <Notifications />
