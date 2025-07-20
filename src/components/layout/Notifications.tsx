@@ -129,7 +129,7 @@ export function Notifications() {
                     inviter: inv.inviter_username || t('notifications.inviterUnknown'),
                     listName: inv.list_name || t('notifications.listDeleted')
                   }}
-                  components={[<span className="font-semibold" />, null, <span className="font-semibold" />]}
+                  components={[<span className="font-semibold" />, <></>, <span className="font-semibold" />]}
                 />
               </p>
               <div className="flex gap-2 self-end">
