@@ -11,6 +11,7 @@ import SignUp from "./pages/SignUp";
 import ForgotPassword from "./pages/ForgotPassword";
 import UpdatePassword from "./pages/UpdatePassword";
 import Profile from "./pages/Profile";
+import Today from "./pages/Today";
 import { AuthProvider } from "./context/AuthContext";
 import { AuthHandler } from "@/components/auth/AuthHandler";
 import { ProtectedRoute } from "./components/auth/ProtectedRoute";
@@ -33,6 +34,7 @@ const AppRoutes = () => {
       {/* Protected Routes */}
       <Route element={<ProtectedRoute />}>
         <Route path="/profile" element={<Profile />} />
+        <Route path="/today" element={<Today />} />
       </Route>
 
       <Route path="*" element={<NotFound />} />

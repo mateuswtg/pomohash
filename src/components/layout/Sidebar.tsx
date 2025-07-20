@@ -3,14 +3,15 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { TaskList } from '@/components/pomodoro/TodoList';
-import { Plus, Trash2 } from 'lucide-react';
+import { Plus, Trash2, CalendarCheck, List as ListIcon, KanbanSquare } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useTranslation } from 'react-i18next';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Separator } from '../ui/separator';
 
 interface SidebarProps {
   lists: TaskList[];
@@ -24,6 +25,7 @@ interface SidebarProps {
 
 export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDeleteList, isLoading, className }: SidebarProps) {
   const { t } = useTranslation();
+  const location = useLocation();
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [newListName, setNewListName] = useState('');
   const [listType, setListType] = useState<'standard' | 'project'>('standard');
@@ -49,7 +51,7 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
                 <Plus className="h-4 w-4" />
               </Button>
             </PopoverTrigger>
-            <PopoverContent className="w-72 mr-4">
+            <PopoverContent className="w-80 mr-4">
               <div className="grid gap-4">
                 <div className="space-y-1">
                   <h4 className="font-medium leading-none">{t('sidebar.createListPopover.title')}</h4>
@@ -67,9 +69,19 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
                 </div>
                 <div className="grid gap-2">
                   <Label>Tipo de Lista</Label>
-                  <RadioGroup defaultValue="standard" value={listType} onValueChange={(value) => setListType(value as 'standard' | 'project')} className="flex gap-4">
-                    <div><RadioGroupItem value="standard" id="standard" className="peer sr-only" /><Label htmlFor="standard" className="cursor-pointer rounded-md border-2 border-muted bg-popover p-2 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">Lista Padrão</Label></div>
-                    <div><RadioGroupItem value="project" id="project" className="peer sr-only" /><Label htmlFor="project" className="cursor-pointer rounded-md border-2 border-muted bg-popover p-2 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">Projeto</Label></div>
+                  <RadioGroup defaultValue="standard" value={listType} onValueChange={(value) => setListType(value as 'standard' | 'project')} className="grid grid-cols-2 gap-2">
+                    <Label htmlFor="standard" className="cursor-pointer rounded-md border-2 border-muted bg-popover p-3 flex flex-col items-center justify-center gap-2 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
+                      <RadioGroupItem value="standard" id="standard" className="sr-only" />
+                      <ListIcon className="h-6 w-6" />
+                      <span className="font-semibold">Padrão</span>
+                      <span className="text-xs text-center text-muted-foreground">Para tarefas simples e Pomodoro.</span>
+                    </Label>
+                    <Label htmlFor="project" className="cursor-pointer rounded-md border-2 border-muted bg-popover p-3 flex flex-col items-center justify-center gap-2 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
+                      <RadioGroupItem value="project" id="project" className="sr-only" />
+                      <KanbanSquare className="h-6 w-6" />
+                      <span className="font-semibold">Projeto</span>
+                      <span className="text-xs text-center text-muted-foreground">Para gestão com Kanban, Gantt e mais.</span>
+                    </Label>
                   </RadioGroup>
                 </div>
                 <div className="flex justify-end gap-2">
@@ -85,6 +97,16 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
       {/* Scrollable List */}
       <div className="overflow-y-auto px-4">
         <nav className="grid items-start gap-1">
+          <Link to="/today">
+            <Button
+              variant={location.pathname === '/today' ? 'secondary' : 'ghost'}
+              className="justify-start w-full"
+            >
+              <CalendarCheck className="mr-2 h-4 w-4" />
+              <span>Hoje</span>
+            </Button>
+          </Link>
+          <Separator className="my-1" />
           {isLoading ? (
             <div className="space-y-2 pt-2">
               <Skeleton className="h-10 w-full" />
@@ -103,7 +125,7 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
                   className="group grid grid-cols-[1fr_auto] items-center w-full rounded-lg"
                 >
                   <Button
-                    variant={activeListId === list.id ? 'secondary' : 'ghost'}
+                    variant={activeListId === list.id && location.pathname !== '/today' ? 'secondary' : 'ghost'}
                     className="justify-start overflow-hidden text-left"
                     onClick={() => onSelectList(list.id)}
                   >
