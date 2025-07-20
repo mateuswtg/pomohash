@@ -1,0 +1,64 @@
+{
+  "sidebar": {
+    "title": "My Lists",
+    "createListPopover": {
+      "title": "Create New List",
+      "description": "Start from scratch or use a template.",
+      "label": "List Name",
+      "placeholder": "E.g. Work Tasks",
+      "cancel": "Cancel",
+      "create": "Create List"
+    },
+    "listType": "List Type",
+    "listTypeStandard": "Standard",
+    "listTypeStandardDesc": "A simple to-do list.",
+    "listTypeProject": "Project",
+    "listTypeProjectDesc": "A list with Kanban boards.",
+    "onboarding": {
+      "title": "You don't have any lists yet.",
+      "button": "Create your first list"
+    },
+    "deleteListDialog": {
+      "title": "Are you sure?",
+      "description": "This action cannot be undone. This will permanently delete the \"{{listName}}\" list and all of its tasks.",
+      "cancel": "Cancel",
+      "confirm": "Delete"
+    }
+  },
+  "pomodoro": {
+    "tabs": {
+      "pomodoro": "Pomodoro",
+      "shortBreak": "Short Break",
+      "longBreak": "Long Break"
+    },
+    "startButton": "Start",
+    "pauseButton": "Pause",
+    "resetButton": "Reset"
+  },
+  "settings": {
+    "title": "Settings",
+    "backToApp": "Back to app",
+    "pomodoro": {
+      "title": "Pomodoro",
+      "description": "Adjust your focus and break times."
+    },
+    "appearance": {
+      "title": "Appearance",
+      "description": "Customize the colors and theme of the app."
+    }
+  },
+  "settingsDialog": {
+    "saveSuccess": "Settings saved successfully!",
+    "durationLabel": "Duration (minutes)",
+    "pomodoroLabel": "Pomodoro",
+    "shortBreakLabel": "Short Break",
+    "longBreakLabel": "Long Break",
+    "cycleModeLabel": "Cycle Mode",
+    "cycleModeAuto": "Start next cycle automatically",
+    "cycleModeConfirm": "Confirm before starting the next cycle",
+    "cycleModeSingle": "Only one cycle at a time",
+    "soundLabel": "Sound",
+    "browserNotificationLabel": "Browser Notifications",
+    "saveButton": "Save"
+  }
+}
