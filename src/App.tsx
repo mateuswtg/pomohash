@@ -17,26 +17,34 @@ import { ProtectedRoute } from "./components/auth/ProtectedRoute";
 import { ThemeProvider } from "./context/ThemeProvider";
 import { ProfileProvider } from "./context/ProfileContext";
 import { useTranslation } from "react-i18next";
+import { SettingsProvider } from "./context/SettingsContext";
+import { PomodoroProvider } from "./context/PomodoroContext";
+import { MusicProvider } from "./context/MusicContext";
+import { TaskModalProvider } from "./context/TaskModalContext";
+import { useTaskLists } from "./hooks/useTaskLists";
 
 const queryClient = new QueryClient();
 
 const AppRoutes = () => {
+  const { handleUpdateTask, fetchLists } = useTaskLists();
   return (
-    <Routes>
-      {/* Public Routes */}
-      <Route path="/" element={<Index />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/signup" element={<SignUp />} />
-      <Route path="/forgot-password" element={<ForgotPassword />} />
-      <Route path="/update-password" element={<UpdatePassword />} />
-      
-      {/* Protected Routes */}
-      <Route element={<ProtectedRoute />}>
-        <Route path="/profile" element={<Profile />} />
-      </Route>
+    <TaskModalProvider onSaveTask={handleUpdateTask} onTagsUpdate={fetchLists}>
+      <Routes>
+        {/* Public Routes */}
+        <Route path="/" element={<Index />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<SignUp />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/update-password" element={<UpdatePassword />} />
+        
+        {/* Protected Routes */}
+        <Route element={<ProtectedRoute />}>
+          <Route path="/profile" element={<Profile />} />
+        </Route>
 
-      <Route path="*" element={<NotFound />} />
-    </Routes>
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </TaskModalProvider>
   );
 };
 
@@ -57,9 +65,15 @@ const App = () => {
           <BrowserRouter>
             <AuthProvider>
               <ProfileProvider>
-                <AuthHandler>
-                  <AppRoutes />
-                </AuthHandler>
+                <SettingsProvider>
+                  <PomodoroProvider>
+                    <MusicProvider>
+                      <AuthHandler>
+                        <AppRoutes />
+                      </AuthHandler>
+                    </MusicProvider>
+                  </PomodoroProvider>
+                </SettingsProvider>
               </ProfileProvider>
             </AuthProvider>
           </BrowserRouter>

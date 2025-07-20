@@ -127,7 +127,7 @@ export function ProjectView({
                 onArchiveCompleted={handleArchiveCompleted}
               />
             </div>
-            <MiniPomodoro settings={settings} activeList={activeList} />
+            <MiniPomodoro />
           </div>
         </CardHeader>
         <CardContent>

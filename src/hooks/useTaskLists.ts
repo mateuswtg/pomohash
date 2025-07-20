@@ -64,7 +64,7 @@ export function useTaskLists() {
         setActiveListId(localListId);
       }
     }
-  }, [user]);
+  }, [user, lists.length, activeListId, setLists]);
 
   useEffect(() => {
     if (user) {
@@ -123,7 +123,7 @@ export function useTaskLists() {
       if (error) showError(`Erro ao adicionar tarefa: ${error.message}`);
       else fetchLists();
     } else {
-      const newTask: Task = { id: crypto.randomUUID(), list_id: activeListId, completed: false, ...taskData };
+      const newTask: Task = { id: crypto.randomUUID(), list_id: activeListId, completed: false, created_at: new Date().toISOString(), ...taskData };
       const updatedLists = lists.map(list => 
         list.id === activeListId ? { ...list, tasks: [...list.tasks, newTask] } : list
       );
@@ -136,14 +136,31 @@ export function useTaskLists() {
     const task = activeList.tasks.find(t => t.id === taskId);
     if (!task) return;
 
+    const newCompletedState = !task.completed;
+    const updates: Partial<Task> = { completed: newCompletedState };
+
+    if (user && activeList.list_type === 'project' && activeList.stages && activeList.stages.length > 0) {
+      if (newCompletedState) {
+        const completedStage = activeList.stages.find(s => s.name === 'Concluído');
+        if (completedStage) {
+          updates.stage_id = completedStage.id;
+        }
+      } else {
+        const firstStage = activeList.stages.reduce((prev, curr) => (prev.position < curr.position ? prev : curr));
+        if (firstStage) {
+          updates.stage_id = firstStage.id;
+        }
+      }
+    }
+
     if (user) {
-      const { error } = await supabase.from('tasks').update({ completed: !task.completed }).eq('id', taskId);
+      const { error } = await supabase.from('tasks').update(updates).eq('id', taskId);
       if (error) showError(`Erro ao atualizar tarefa: ${error.message}`);
       else fetchLists();
     } else {
       const updatedLists = lists.map(list => 
         list.id === activeListId 
-          ? { ...list, tasks: list.tasks.map(t => t.id === taskId ? { ...t, completed: !t.completed } : t) } 
+          ? { ...list, tasks: list.tasks.map(t => t.id === taskId ? { ...t, ...updates } : t) } 
           : list
       );
       setLists(updatedLists);

@@ -31,6 +31,7 @@ export interface Task {
   list_id: string;
   text: string;
   completed: boolean;
+  created_at?: string;
   priority?: 'low' | 'medium' | 'high' | null;
   stage_id?: string | null;
   stage?: { id: string; name: string; } | null;

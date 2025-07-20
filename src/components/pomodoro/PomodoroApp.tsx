@@ -1,23 +1,20 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TodoList, type TaskList } from './TodoList';
 import { type Task } from './TaskItem';
-import { SettingsDialog, PomodoroSettings } from './SettingsDialog';
+import { SettingsDialog } from './SettingsDialog';
 import { Settings } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useAuth } from '@/context/AuthContext';
 import { Link } from 'react-router-dom';
 import { AnimatedDigit } from './AnimatedDigit';
 import { NextActionDialog } from './NextActionDialog';
-import { usePomodoroTimer } from '@/hooks/usePomodoroTimer';
 import { ActiveListHeader } from './ActiveListHeader';
-import useLocalStorage from '@/hooks/useLocalStorage';
-import { SyncToggle } from './SyncToggle';
 import { useTranslation, Trans } from 'react-i18next';
-
-type SyncPreference = 'synced' | 'local';
+import { usePomodoro } from '@/context/PomodoroContext';
+import { useSettings } from '@/context/SettingsContext';
 
 interface PomodoroAppProps {
   activeList: TaskList | null;
@@ -27,8 +24,6 @@ interface PomodoroAppProps {
   onUpdateTask: (taskId: string, updates: Partial<Task>) => void;
   onRenameList: (newName: string) => void;
   onListSettingsChange: () => void;
-  settings: PomodoroSettings;
-  onSaveSettings: (newSettings: PomodoroSettings) => void;
   onArchiveCompleted: () => void;
 }
 
@@ -40,42 +35,35 @@ export function PomodoroApp({
   onUpdateTask,
   onRenameList,
   onListSettingsChange,
-  settings,
-  onSaveSettings,
   onArchiveCompleted,
 }: PomodoroAppProps) {
   const { t } = useTranslation();
   const { user } = useAuth();
-  const [syncPrefs, setSyncPrefs] = useLocalStorage<Record<string, SyncPreference>>('list-sync-preferences', {});
-
-  const isOwner = user && activeList && user.id === activeList.owner_id;
-  const currentSyncPref = activeList ? syncPrefs[activeList.id] ?? 'synced' : 'synced';
-
+  const { settings, setSettings } = useSettings();
   const {
-    currentTime,
-    currentMode,
-    currentIsActive,
-    currentPomodoros,
-    controlsDisabled,
+    time,
+    mode,
+    isActive,
+    pomodoros,
     isNextActionDialogOpen,
-    setIsNextActionDialogOpen,
-    switchMode,
     toggleTimer,
+    switchMode,
     handleSelectNextAction,
+    setIsNextActionDialogOpen,
     formatTime,
-  } = usePomodoroTimer(settings, activeList, currentSyncPref);
+  } = usePomodoro();
 
   useEffect(() => {
-    document.title = `${formatTime(currentTime)} - ${currentMode === 'pomodoro' ? 'Foco' : 'Pausa'}`;
-  }, [currentTime, currentMode, formatTime]);
+    document.title = `${formatTime(time)} - ${mode === 'pomodoro' ? 'Foco' : 'Pausa'}`;
+  }, [time, mode, formatTime]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.code === 'Space') {
+      if (e.code === 'Space' && e.target === document.body) {
         e.preventDefault();
         toggleTimer();
       }
-      if (e.key.toLowerCase() === 'n') {
+      if (e.key.toLowerCase() === 'n' && e.target === document.body) {
         e.preventDefault();
         const input = document.getElementById('add-task-input');
         input?.focus();
@@ -85,17 +73,9 @@ export function PomodoroApp({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [toggleTimer]);
 
-  const handleSyncToggle = (isSynced: boolean) => {
-    if (!activeList) return;
-    setSyncPrefs(prev => ({
-      ...prev,
-      [activeList.id]: isSynced ? 'synced' : 'local',
-    }));
-  };
-
-  const timeString = formatTime(currentTime);
-  const totalDuration = settings[currentMode] * 60;
-  const progress = (totalDuration - currentTime) / totalDuration;
+  const timeString = formatTime(time);
+  const totalDuration = (settings[mode] || 25) * 60;
+  const progress = (totalDuration - time) / totalDuration;
   const circumference = 2 * Math.PI * 140;
   const strokeDashoffset = circumference * (1 - progress);
 
@@ -112,24 +92,18 @@ export function PomodoroApp({
       <Card className="bg-background/50 border-border/50 backdrop-blur-lg shadow-2xl">
         <CardContent className="flex flex-col items-center gap-6 p-6">
           <div className="w-full flex justify-end items-center gap-2">
-            <SettingsDialog settings={settings} onSave={onSaveSettings}>
+            <SettingsDialog settings={settings} onSave={setSettings}>
               <Button variant="ghost" size="icon"><Settings className="h-5 w-5 text-muted-foreground hover:text-foreground transition-colors" /></Button>
             </SettingsDialog>
           </div>
           
-          <Tabs value={currentMode} onValueChange={(value) => switchMode(value as 'pomodoro' | 'shortBreak' | 'longBreak')} className="w-full">
-            <TabsList className="grid w-full grid-cols-3" style={{ pointerEvents: controlsDisabled ? 'none' : 'auto', opacity: controlsDisabled ? 0.7 : 1 }}>
+          <Tabs value={mode} onValueChange={(value) => switchMode(value as 'pomodoro' | 'shortBreak' | 'longBreak')} className="w-full">
+            <TabsList className="grid w-full grid-cols-3">
               <TabsTrigger value="pomodoro">{t('pomodoro.tabs.pomodoro')}</TabsTrigger>
               <TabsTrigger value="shortBreak">{t('pomodoro.tabs.shortBreak')}</TabsTrigger>
               <TabsTrigger value="longBreak">{t('pomodoro.tabs.longBreak')}</TabsTrigger>
             </TabsList>
           </Tabs>
-
-          {user && !isOwner && activeList.shared_timer_enabled && (
-            <div className="w-full">
-              <SyncToggle isSynced={currentSyncPref === 'synced'} onToggle={handleSyncToggle} />
-            </div>
-          )}
           
           <div className="relative w-72 h-72 flex items-center justify-center">
             <svg className="absolute w-full h-full" viewBox="0 0 300 300">
@@ -156,13 +130,13 @@ export function PomodoroApp({
           </div>
 
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="w-full">
-            <Button onClick={toggleTimer} disabled={controlsDisabled} className={`w-full text-2xl font-bold py-8 rounded-lg transition-all duration-300 ${currentIsActive ? 'bg-muted text-muted-foreground hover:bg-muted/80' : 'bg-primary text-primary-foreground hover:bg-primary/90'}`}>
-              {currentIsActive ? t('pomodoro.pauseButton') : t('pomodoro.startButton')}
+            <Button onClick={toggleTimer} className={`w-full text-2xl font-bold py-8 rounded-lg transition-all duration-300 ${isActive ? 'bg-muted text-muted-foreground hover:bg-muted/80' : 'bg-primary text-primary-foreground hover:bg-primary/90'}`}>
+              {isActive ? t('pomodoro.pauseButton') : t('pomodoro.startButton')}
             </Button>
           </motion.div>
 
           <div className="text-center text-lg font-medium text-muted-foreground tracking-wider">
-            SESSION #{currentPomodoros + 1}
+            SESSION #{pomodoros + 1}
           </div>
           
           <div className="w-full space-y-4">
@@ -190,7 +164,7 @@ export function PomodoroApp({
       <NextActionDialog 
         isOpen={isNextActionDialogOpen}
         onOpenChange={setIsNextActionDialogOpen}
-        currentMode={currentMode}
+        currentMode={mode}
         onSelectAction={handleSelectNextAction}
       />
     </motion.div>
