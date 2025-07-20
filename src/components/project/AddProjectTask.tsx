@@ -14,29 +14,31 @@ import { Calendar } from "@/components/ui/calendar";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { Task } from '@/components/pomodoro/TaskItem';
+import { TaskList } from '../pomodoro/TodoList';
 
 interface AddProjectTaskProps {
+  list: TaskList;
   onAddTask: (taskData: Partial<Task> & { text: string }) => void;
 }
 
 const addTaskSchema = z.object({
   text: z.string().min(1, "O nome da tarefa é obrigatório."),
   notes: z.string().optional(),
-  status: z.enum(['todo', 'inprogress', 'done']).default('todo'),
+  stage_id: z.string().optional(),
   start_date: z.date().optional().nullable(),
   end_date: z.date().optional().nullable(),
 });
 
 type AddTaskFormValues = z.infer<typeof addTaskSchema>;
 
-export function AddProjectTask({ onAddTask }: AddProjectTaskProps) {
+export function AddProjectTask({ list, onAddTask }: AddProjectTaskProps) {
   const [isOpen, setIsOpen] = useState(false);
   const { register, handleSubmit, control, reset, formState: { errors } } = useForm<AddTaskFormValues>({
     resolver: zodResolver(addTaskSchema),
     defaultValues: {
       text: '',
       notes: '',
-      status: 'todo',
+      stage_id: list.stages?.[0]?.id,
       start_date: null,
       end_date: null,
     },
@@ -46,7 +48,7 @@ export function AddProjectTask({ onAddTask }: AddProjectTaskProps) {
     onAddTask({
       text: values.text,
       notes: values.notes,
-      status: values.status,
+      stage_id: values.stage_id,
       start_date: values.start_date ? format(values.start_date, 'yyyy-MM-dd') : null,
       end_date: values.end_date ? format(values.end_date, 'yyyy-MM-dd') : null,
     });
@@ -80,14 +82,14 @@ export function AddProjectTask({ onAddTask }: AddProjectTaskProps) {
             <Label>Etapa Inicial</Label>
             <Controller
               control={control}
-              name="status"
+              name="stage_id"
               render={({ field }) => (
                 <Select onValueChange={field.onChange} defaultValue={field.value}>
                   <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="todo">A Fazer</SelectItem>
-                    <SelectItem value="inprogress">Em Andamento</SelectItem>
-                    <SelectItem value="done">Concluído</SelectItem>
+                    {list.stages?.map(stage => (
+                      <SelectItem key={stage.id} value={stage.id}>{stage.name}</SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               )}

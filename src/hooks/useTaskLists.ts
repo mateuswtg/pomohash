@@ -115,7 +115,7 @@ export function useTaskLists() {
         notes: taskData.notes,
         start_date: taskData.start_date,
         end_date: taskData.end_date,
-        status: taskData.status || 'todo',
+        stage_id: taskData.stage_id,
       });
       if (error) showError(`Erro ao adicionar tarefa: ${error.message}`);
     } else {
@@ -124,7 +124,7 @@ export function useTaskLists() {
         list_id: activeListId, 
         text: taskData.text, 
         completed: false, 
-        status: taskData.status || 'todo',
+        stage_id: taskData.stage_id,
         notes: taskData.notes,
         start_date: taskData.start_date,
         end_date: taskData.end_date,

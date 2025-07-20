@@ -16,15 +16,13 @@ interface TableViewProps {
   onUpdateTask: (taskId: string, updates: Partial<Task>) => void;
 }
 
-type SortableColumn = 'text' | 'status' | 'start_date' | 'end_date' | 'assignee';
+type SortableColumn = 'text' | 'stage' | 'start_date' | 'end_date' | 'assignee';
 type SortDirection = 'asc' | 'desc';
 
 interface SortDescriptor {
   column: SortableColumn;
   direction: SortDirection;
 }
-
-const statusOrder = { todo: 1, inprogress: 2, done: 3 };
 
 export function TableView({ list, onToggleTask }: TableViewProps) {
   const [sortDescriptor, setSortDescriptor] = useState<SortDescriptor>({ column: 'text', direction: 'asc' });
@@ -39,9 +37,9 @@ export function TableView({ list, onToggleTask }: TableViewProps) {
       if (column === 'assignee') {
         first = a.assignee?.full_name;
         second = b.assignee?.full_name;
-      } else if (column === 'status') {
-        first = statusOrder[a.status];
-        second = statusOrder[b.status];
+      } else if (column === 'stage') {
+        first = a.stage?.name;
+        second = b.stage?.name;
       } else {
         first = a[column as keyof Task];
         second = b[column as keyof Task];
@@ -73,20 +71,6 @@ export function TableView({ list, onToggleTask }: TableViewProps) {
     </Button>
   );
 
-  const getStatusBadge = (status: Task['status']) => {
-    const variants = {
-      todo: 'secondary',
-      inprogress: 'default',
-      done: 'outline',
-    } as const;
-    const text = {
-      todo: 'A Fazer',
-      inprogress: 'Em Andamento',
-      done: 'Concluído',
-    };
-    return <Badge variant={variants[status]}>{text[status]}</Badge>;
-  };
-
   const getInitials = (name: string) => name.split(' ').map(n => n[0]).join('').toUpperCase();
 
   return (
@@ -96,7 +80,7 @@ export function TableView({ list, onToggleTask }: TableViewProps) {
           <TableRow>
             <TableHead className="w-[50px]"></TableHead>
             <TableHead><SortableHeader column="text">Tarefa</SortableHeader></TableHead>
-            <TableHead><SortableHeader column="status">Status</SortableHeader></TableHead>
+            <TableHead><SortableHeader column="stage">Etapa</SortableHeader></TableHead>
             <TableHead><SortableHeader column="assignee">Responsável</SortableHeader></TableHead>
             <TableHead><SortableHeader column="start_date">Início</SortableHeader></TableHead>
             <TableHead><SortableHeader column="end_date">Fim</SortableHeader></TableHead>
@@ -112,7 +96,7 @@ export function TableView({ list, onToggleTask }: TableViewProps) {
               <TableCell className={cn("font-medium", task.completed && "line-through text-muted-foreground")}>
                 {task.text}
               </TableCell>
-              <TableCell>{getStatusBadge(task.status)}</TableCell>
+              <TableCell>{task.stage?.name || '-'}</TableCell>
               <TableCell>
                 {task.assignee ? (
                   <div className="flex items-center gap-2">

@@ -8,7 +8,7 @@ interface ProjectChartsViewProps {
 export function ProjectChartsView({ list }: ProjectChartsViewProps) {
   return (
     <div className="grid gap-6 md:grid-cols-2">
-      <StatusPieChart tasks={list.tasks} />
+      <StatusPieChart list={list} />
       {/* Outros gráficos podem ser adicionados aqui no futuro */}
     </div>
   );

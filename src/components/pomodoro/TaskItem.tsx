@@ -19,12 +19,19 @@ export interface Assignee {
   full_name: string;
 }
 
+export interface KanbanStage {
+  id: string;
+  name: string;
+  position: number;
+}
+
 export interface Task {
   id: string;
   list_id: string;
   text: string;
   completed: boolean;
-  status: 'todo' | 'inprogress' | 'done';
+  stage_id?: string | null;
+  stage?: { id: string; name: string; } | null;
   notes?: string | null;
   start_date?: string | null;
   end_date?: string | null;

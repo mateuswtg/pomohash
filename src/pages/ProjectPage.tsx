@@ -38,19 +38,18 @@ const ProjectPageContent = () => {
     if (!over || !activeList) return;
 
     const activeId = String(active.id);
-    const overContainerId = over.data.current?.sortable?.containerId || over.id;
+    const newStageId = over.data.current?.sortable?.containerId || over.id;
     
     const activeTask = activeList.tasks.find(t => t.id === activeId);
-    const newStatus = ['todo', 'inprogress', 'done'].find(s => s === overContainerId);
 
-    if (activeTask && newStatus && activeTask.status !== (newStatus as Task['status'])) {
+    if (activeTask && newStageId && activeTask.stage_id !== newStageId) {
       // Optimistic Update
       const updatedLists = lists.map(list => {
         if (list.id === activeList.id) {
           return {
             ...list,
             tasks: list.tasks.map(task => 
-              task.id === activeId ? { ...task, status: newStatus as Task['status'] } : task
+              task.id === activeId ? { ...task, stage_id: newStageId as string } : task
             )
           };
         }
@@ -59,7 +58,7 @@ const ProjectPageContent = () => {
       setLists(updatedLists as ITaskList[]);
 
       // Actual DB Update
-      handleUpdateTask(activeId, { status: newStatus as Task['status'] });
+      handleUpdateTask(activeId, { stage_id: newStageId as string });
     }
   };
 
@@ -111,7 +110,7 @@ const ProjectPageContent = () => {
                 />
               </TabsContent>
               <TabsContent value="kanban" className="pt-4">
-                <KanbanView list={activeList} onUpdateTask={handleUpdateTask} onDragEnd={handleDragEnd} />
+                <KanbanView list={activeList} onDragEnd={handleDragEnd} />
               </TabsContent>
               <TabsContent value="table" className="pt-4">
                 <TableView list={activeList} onToggleTask={handleToggleTask} onUpdateTask={handleUpdateTask} />

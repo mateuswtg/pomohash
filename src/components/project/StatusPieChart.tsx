@@ -1,43 +1,39 @@
 import { useMemo } from 'react';
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import { Task } from '@/components/pomodoro/TaskItem';
+import { TaskList } from '@/components/pomodoro/TodoList';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 
 interface StatusPieChartProps {
-  tasks: Task[];
+  list: TaskList;
 }
 
-const COLORS = {
-  todo: '#f97316', // orange-500
-  inprogress: '#3b82f6', // blue-500
-  done: '#22c55e', // green-500
-};
+const COLORS = [
+  '#3b82f6', '#84cc16', '#f97316', '#ec4899', '#14b8a6', '#eab308', '#6366f1'
+];
 
-const statusTranslations: Record<Task['status'], string> = {
-  todo: 'A Fazer',
-  inprogress: 'Em Andamento',
-  done: 'Concluído',
-};
-
-export function StatusPieChart({ tasks }: StatusPieChartProps) {
+export function StatusPieChart({ list }: StatusPieChartProps) {
   const chartData = useMemo(() => {
-    const counts = tasks.reduce((acc, task) => {
-      acc[task.status] = (acc[task.status] || 0) + 1;
+    if (!list.stages || list.stages.length === 0) return [];
+
+    const tasksByStage = list.tasks.reduce((acc, task) => {
+      if (task.stage_id) {
+        acc[task.stage_id] = (acc[task.stage_id] || 0) + 1;
+      }
       return acc;
-    }, {} as Record<Task['status'], number>);
+    }, {} as Record<string, number>);
 
-    return Object.entries(counts).map(([status, count]) => ({
-      name: statusTranslations[status as Task['status']],
-      value: count,
-      color: COLORS[status as Task['status']],
+    return list.stages.map((stage, index) => ({
+      name: stage.name,
+      value: tasksByStage[stage.id] || 0,
+      color: COLORS[index % COLORS.length],
     }));
-  }, [tasks]);
+  }, [list]);
 
-  if (tasks.length === 0) {
+  if (list.tasks.length === 0) {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Tarefas por Status</CardTitle>
+          <CardTitle>Tarefas por Etapa</CardTitle>
         </CardHeader>
         <CardContent className="flex items-center justify-center h-64">
           <p className="text-muted-foreground">Não há tarefas para exibir no gráfico.</p>
@@ -49,7 +45,7 @@ export function StatusPieChart({ tasks }: StatusPieChartProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Tarefas por Status</CardTitle>
+        <CardTitle>Tarefas por Etapa</CardTitle>
       </CardHeader>
       <CardContent>
         <div style={{ width: '100%', height: 300 }}>

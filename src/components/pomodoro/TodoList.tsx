@@ -1,5 +1,5 @@
 import { AddTaskForm } from './AddTaskForm';
-import { TaskItem, Task } from './TaskItem';
+import { TaskItem, Task, KanbanStage } from './TaskItem';
 import { Separator } from "@/components/ui/separator";
 import { AnimatePresence, motion } from 'framer-motion';
 import { AddProjectTask } from '../project/AddProjectTask';
@@ -9,6 +9,7 @@ export interface TaskList {
   name: string;
   owner_id: string;
   tasks: Task[];
+  stages?: KanbanStage[];
   shared_timer_enabled?: boolean;
   members_can_control_timer?: boolean;
   list_type: 'standard' | 'project';
@@ -29,7 +30,7 @@ export function TodoList({ list, onAddTask, onToggleTask, onDeleteTask, onUpdate
         <Separator className="my-4" />
         <div className="space-y-4">
             {list.list_type === 'project' 
-              ? <AddProjectTask onAddTask={onAddTask} />
+              ? <AddProjectTask list={list} onAddTask={onAddTask} />
               : <AddTaskForm onAddTask={(text) => onAddTask({ text })} />
             }
             <div className="space-y-2 pt-2">
