@@ -24,7 +24,7 @@ interface PomodoroAppProps {
   onAddTask: (taskData: Partial<Task> & { text: string; }) => void;
   onToggleTask: (taskId: string) => void;
   onDeleteTask: (taskId: string) => void;
-  onUpdateTask: (taskId: string, updates: Partial<any>) => void;
+  onUpdateTask: (taskId: string, updates: Partial<Task>) => void;
   onRenameList: (newName: string) => void;
   onListSettingsChange: () => void;
   settings: PomodoroSettings;
