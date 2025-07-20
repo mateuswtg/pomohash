@@ -21,15 +21,15 @@ export function PomodoroInfo() {
           <HelpCircle className="h-5 w-5" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-80" align="end">
+      <PopoverContent className="w-96" align="end">
         <div className="grid gap-4">
           <div className="space-y-2">
             <h4 className="font-medium leading-none">{t('pomodoroInfo.title')}</h4>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-muted-foreground break-words">
               {t('pomodoroInfo.description')}
             </p>
           </div>
-          <div className="text-sm text-muted-foreground space-y-2">
+          <div className="text-sm text-muted-foreground space-y-2 break-words">
             <p>{t('pomodoroInfo.explanation')}</p>
             <ul className="list-disc list-inside space-y-1">
               <li>{t('pomodoroInfo.step1')}</li>
@@ -40,7 +40,7 @@ export function PomodoroInfo() {
           </div>
           <div className="p-3 bg-muted/50 rounded-lg">
             <h5 className="font-semibold text-sm mb-2">{t('pomodoroInfo.recommendedTitle')}</h5>
-            <p className="text-sm text-muted-foreground mb-3">
+            <p className="text-sm text-muted-foreground mb-3 break-words">
               {t('pomodoroInfo.recommendedText')}
             </p>
             <Button onClick={handleApplySettings} className="w-full">{t('pomodoroInfo.applyButton')}</Button>

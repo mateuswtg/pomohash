@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, ReactNode } from 'react';
 import useLocalStorage from '@/hooks/useLocalStorage';
 import { Theme, themes } from '@/lib/themes';
+import { parseHslString } from '@/lib/utils';
 
 type ThemeMode = 'light' | 'dark';
 
@@ -21,12 +22,26 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     const root = window.document.documentElement;
     root.classList.remove('light', 'dark');
     root.classList.add(mode);
-  }, [mode]);
 
-  useEffect(() => {
-    document.documentElement.style.setProperty('--primary', theme.primary);
-    document.documentElement.style.setProperty('--secondary', theme.secondary);
-  }, [theme]);
+    // Set theme colors
+    root.style.setProperty('--primary', theme.primary);
+    root.style.setProperty('--secondary', theme.secondary);
+
+    // Set dynamic background color based on theme
+    const primaryHsl = parseHslString(theme.primary);
+    if (primaryHsl) {
+      const { h, s } = primaryHsl;
+      if (mode === 'light') {
+        const lightBgL = 97;
+        const lightBgS = Math.min(s, 30);
+        root.style.setProperty('--background-values', `${h} ${lightBgS}% ${lightBgL}%`);
+      } else {
+        const darkBgL = 5;
+        const darkBgS = Math.min(s, 15);
+        root.style.setProperty('--background-values', `${h} ${darkBgS}% ${darkBgL}%`);
+      }
+    }
+  }, [mode, theme]);
 
   const value = { theme, setTheme, mode, setMode };
 

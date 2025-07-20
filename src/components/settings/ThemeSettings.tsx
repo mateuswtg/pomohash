@@ -1,17 +1,26 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
 import { themes } from '@/lib/themes';
 import { useTheme } from '@/context/ThemeProvider';
-import { hexToHSL, generateSecondaryColor } from '@/lib/utils';
+import { hexToHSL, generateSecondaryColor, parseHslString, hslToHex } from '@/lib/utils';
 import { cn } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
 
 export function ThemeSettings() {
   const { t } = useTranslation();
   const { theme: currentTheme, setTheme, mode, setMode } = useTheme();
-  const [customPrimaryHex, setCustomPrimaryHex] = useState('#E53E3E');
+  
+  const [customPrimaryHex, setCustomPrimaryHex] = useState(() => {
+    const hsl = parseHslString(currentTheme.primary);
+    return hsl ? hslToHex(hsl.h, hsl.s, hsl.l) : '#22c55e';
+  });
+
+  useEffect(() => {
+    const hsl = parseHslString(currentTheme.primary);
+    setCustomPrimaryHex(hsl ? hslToHex(hsl.h, hsl.s, hsl.l) : '#22c55e');
+  }, [currentTheme]);
 
   const handleColorChange = (hex: string) => {
     setCustomPrimaryHex(hex);
