@@ -30,7 +30,7 @@ const ForgotPassword = () => {
   const onSubmit = async (values: ForgotPasswordFormValues) => {
     setLoading(true);
     const { error } = await supabase.auth.resetPasswordForEmail(values.email, {
-      redirectTo: `${window.location.origin}/update-password`,
+      redirectTo: 'https://pomodoro.perhash.com.br/update-password',
     });
     setLoading(false);
 
