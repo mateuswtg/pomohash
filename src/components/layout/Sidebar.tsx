@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { TaskList } from '@/components/pomodoro/TodoList';
-import { Plus, Trash2, List as ListIcon, KanbanSquare } from 'lucide-react';
+import { Plus, Trash2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
 import {
@@ -21,7 +21,6 @@ import { useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useTranslation } from 'react-i18next';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { FeedbackButton } from './FeedbackButton';
 import { LanguageSelector } from './LanguageSelector';
@@ -29,12 +28,13 @@ import { ThemeCustomizer } from './ThemeCustomizer';
 import { Notifications } from './Notifications';
 import { MyDayPopover } from './MyDayPopover';
 import { MusicPlayerButton } from './MusicPlayerButton';
+import { listTemplates, ListTemplate } from '@/lib/templates';
 
 interface SidebarProps {
   lists: TaskList[];
   activeListId: string | null;
   onSelectList: (listId: string) => void;
-  onCreateList: (listName: string, listType: 'standard' | 'project') => void;
+  onCreateList: (listName: string, templateId?: string) => void;
   onDeleteList: (listId: string) => void;
   isLoading: boolean;
   onNavigate?: () => void;
@@ -47,18 +47,27 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
   const isMobile = useIsMobile();
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [newListName, setNewListName] = useState('');
-  const [listType, setListType] = useState<'standard' | 'project'>('standard');
+  const [selectedTemplate, setSelectedTemplate] = useState<ListTemplate | null>(null);
+
+  const handleSelectTemplate = (template: ListTemplate) => {
+    setSelectedTemplate(template);
+    setNewListName(template.name);
+  };
 
   const handleCreate = () => {
     if (newListName.trim()) {
-      onCreateList(newListName.trim(), listType);
+      onCreateList(newListName.trim(), selectedTemplate?.id);
       setNewListName('');
-      setListType('standard');
+      setSelectedTemplate(null);
       setIsCreateOpen(false);
     }
   };
 
-  // Melhor lógica para determinar o estado de carregamento
+  const resetCreation = () => {
+    setNewListName('');
+    setSelectedTemplate(null);
+  };
+
   const showLoading = isLoading && lists.length === 0;
   const showEmptyState = !isLoading && lists.length === 0;
   const showLists = lists.length > 0;
@@ -75,44 +84,56 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
                 <Plus className="h-4 w-4" />
               </Button>
             </PopoverTrigger>
-            <PopoverContent className="w-80 mr-4">
-              <div className="grid gap-4">
-                <div className="space-y-1">
-                  <h4 className="font-medium leading-none">{t('sidebar.createListPopover.title')}</h4>
-                  <p className="text-sm text-muted-foreground">{t('sidebar.createListPopover.description')}</p>
-                </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="new-list-name">{t('sidebar.createListPopover.label')}</Label>
-                  <Input
-                    id="new-list-name"
-                    value={newListName}
-                    onChange={(e) => setNewListName(e.target.value)}
-                    onKeyDown={(e) => e.key === 'Enter' && handleCreate()}
-                    placeholder={t('sidebar.createListPopover.placeholder')}
-                  />
-                </div>
-                <div className="grid gap-2">
-                  <Label>{t('sidebar.listType')}</Label>
-                  <RadioGroup defaultValue="standard" value={listType} onValueChange={(value) => setListType(value as 'standard' | 'project')} className="grid grid-cols-2 gap-2">
-                    <Label htmlFor="standard" className="cursor-pointer rounded-md border-2 border-muted bg-popover p-3 flex flex-col items-center justify-center gap-2 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
-                      <RadioGroupItem value="standard" id="standard" className="sr-only" />
-                      <ListIcon className="h-6 w-6" />
-                      <span className="font-semibold">{t('sidebar.listTypeStandard')}</span>
-                      <span className="text-xs text-center text-muted-foreground">{t('sidebar.listTypeStandardDesc')}</span>
-                    </Label>
-                    <Label htmlFor="project" className="cursor-pointer rounded-md border-2 border-muted bg-popover p-3 flex flex-col items-center justify-center gap-2 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
-                      <RadioGroupItem value="project" id="project" className="sr-only" />
-                      <KanbanSquare className="h-6 w-6" />
-                      <span className="font-semibold">{t('sidebar.listTypeProject')}</span>
-                      <span className="text-xs text-center text-muted-foreground">{t('sidebar.listTypeProjectDesc')}</span>
-                    </Label>
-                  </RadioGroup>
-                </div>
-                <div className="flex justify-end gap-2">
-                  <Button variant="ghost" onClick={() => setIsCreateOpen(false)}>{t('sidebar.createListPopover.cancel')}</Button>
-                  <Button onClick={handleCreate}>{t('sidebar.createListPopover.create')}</Button>
-                </div>
-              </div>
+            <PopoverContent className="w-96 mr-4">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={selectedTemplate ? 'form' : 'templates'}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: 20 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  {selectedTemplate ? (
+                    <div className="grid gap-4">
+                      <div className="space-y-1">
+                        <h4 className="font-medium leading-none">Criar lista "{selectedTemplate.name}"</h4>
+                        <p className="text-sm text-muted-foreground">Dê um nome para sua nova lista.</p>
+                      </div>
+                      <div className="grid gap-2">
+                        <Label htmlFor="new-list-name">Nome da Lista</Label>
+                        <Input
+                          id="new-list-name"
+                          value={newListName}
+                          onChange={(e) => setNewListName(e.target.value)}
+                          onKeyDown={(e) => e.key === 'Enter' && handleCreate()}
+                        />
+                      </div>
+                      <div className="flex justify-end gap-2">
+                        <Button variant="ghost" onClick={resetCreation}>Voltar</Button>
+                        <Button onClick={handleCreate}>Criar Lista</Button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="grid gap-4">
+                      <div className="space-y-1">
+                        <h4 className="font-medium leading-none">Criar Nova Lista</h4>
+                        <p className="text-sm text-muted-foreground">Comece do zero ou use um modelo.</p>
+                      </div>
+                      <Button variant="outline" onClick={() => onCreateList('Nova Lista')}>
+                        <Plus className="mr-2 h-4 w-4" /> Lista em Branco
+                      </Button>
+                      <div className="grid grid-cols-2 gap-2">
+                        {listTemplates.map(template => (
+                          <Button key={template.id} variant="ghost" className="h-auto p-3 flex flex-col gap-2 items-center justify-center" onClick={() => handleSelectTemplate(template)}>
+                            <span className="text-2xl">{template.icon}</span>
+                            <span className="text-xs text-center">{template.name}</span>
+                          </Button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </motion.div>
+              </AnimatePresence>
             </PopoverContent>
           </Popover>
         </div>

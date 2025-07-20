@@ -1,5 +1,6 @@
 import { createContext, useContext, ReactNode } from 'react';
 import useLocalStorage from '@/hooks/useLocalStorage';
+import { timerSounds } from '@/lib/sounds';
 
 export interface PomodoroSettings {
   pomodoro: number;
@@ -8,6 +9,7 @@ export interface PomodoroSettings {
   cycleMode: 'auto' | 'confirm' | 'single';
   soundEnabled: boolean;
   browserNotificationsEnabled: boolean;
+  timerSound: string;
 }
 
 interface SettingsContextType {
@@ -32,6 +34,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     cycleMode: 'auto',
     soundEnabled: true,
     browserNotificationsEnabled: true,
+    timerSound: timerSounds[0].url,
   });
 
   const applyRecommendedSettings = () => {

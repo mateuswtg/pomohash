@@ -1,13 +1,12 @@
 import { PomodoroApp } from "@/components/pomodoro/PomodoroApp";
-import { ProjectView } from '@/components/project/ProjectView';
 import { useSettings } from "@/context/SettingsContext";
 import { cn } from "@/lib/utils";
 import { useTaskList } from "@/context/TaskListContext";
+import { PomodoroTimer } from "@/components/pomodoro/PomodoroTimer";
 
 const Index = () => {
   const {
     lists,
-    setLists,
     activeList,
     activeListId,
     fetchLists,
@@ -21,42 +20,23 @@ const Index = () => {
 
   const { settings } = useSettings();
 
-  const content = activeList?.list_type === 'project' ? (
-    <ProjectView
-      key={activeListId}
-      lists={lists}
-      setLists={setLists}
-      activeList={activeList}
-      settings={settings}
-      fetchLists={fetchLists}
-      handleAddTask={handleAddTask}
-      handleToggleTask={handleToggleTask}
-      handleDeleteTask={handleDeleteTask}
-      handleUpdateTask={handleUpdateTask}
-      handleRenameList={handleRenameList}
-      handleArchiveCompleted={handleArchiveCompleted}
-    />
-  ) : (
-    <PomodoroApp 
-      key={activeListId}
-      activeList={activeList}
-      onAddTask={handleAddTask}
-      onToggleTask={handleToggleTask}
-      onDeleteTask={handleDeleteTask}
-      onUpdateTask={handleUpdateTask}
-      onRenameList={handleRenameList}
-      onListSettingsChange={fetchLists}
-      onArchiveCompleted={handleArchiveCompleted}
-    />
-  );
-
   return (
-    <div className="flex items-start justify-center px-4 sm:px-6 lg:px-8">
-      <div className={cn(
-        "w-full",
-        activeList?.list_type !== 'project' && "max-w-2xl"
-      )}>
-        {content}
+    <div className="flex flex-col items-center gap-8 px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-2xl">
+        <PomodoroTimer />
+      </div>
+      <div className="w-full max-w-2xl">
+        <PomodoroApp 
+          key={activeListId}
+          activeList={activeList}
+          onAddTask={handleAddTask}
+          onToggleTask={handleToggleTask}
+          onDeleteTask={handleDeleteTask}
+          onUpdateTask={handleUpdateTask}
+          onRenameList={handleRenameList}
+          onListSettingsChange={fetchLists}
+          onArchiveCompleted={handleArchiveCompleted}
+        />
       </div>
     </div>
   );

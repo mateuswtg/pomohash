@@ -5,7 +5,6 @@ import { Sheet, SheetContent } from '@/components/ui/sheet';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { TaskList } from '../pomodoro/TodoList';
 import { GridBackground } from './GridBackground';
-import { GlobalTimer } from './GlobalTimer';
 import { usePomodoro } from '@/context/PomodoroContext';
 import { GlobalMusicPlayer } from './GlobalMusicPlayer';
 
@@ -14,7 +13,7 @@ interface AppLayoutProps {
   lists: TaskList[];
   activeListId: string | null;
   onSelectList: (listId: string) => void;
-  onCreateList: (listName: string, listType: 'standard' | 'project') => void;
+  onCreateList: (listName: string, templateId?: string) => void;
   onDeleteList: (listId: string) => void;
   isLoading: boolean;
   showInfo?: boolean;
@@ -84,7 +83,6 @@ export function AppLayout({ children, lists, activeListId, onSelectList, onCreat
   return (
     <>
       {mainLayout}
-      <GlobalTimer />
       <GlobalMusicPlayer />
     </>
   );
