@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { TaskList } from '@/components/pomodoro/TodoList';
-import { Plus, Trash2, CalendarCheck, List as ListIcon, KanbanSquare } from 'lucide-react';
+import { Plus, Trash2, List as ListIcon, KanbanSquare } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
 import {
@@ -17,12 +17,11 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useTranslation } from 'react-i18next';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Separator } from '../ui/separator';
 
 interface SidebarProps {
   lists: TaskList[];
@@ -108,18 +107,6 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
       {/* Scrollable List */}
       <div className="overflow-y-auto px-4">
         <nav className="grid items-start gap-1">
-          <Link to="/today">
-            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
-              <Button
-                variant={location.pathname === '/today' ? 'secondary' : 'ghost'}
-                className="justify-start w-full"
-              >
-                <CalendarCheck className="mr-2 h-4 w-4" />
-                <span>{t('sidebar.today')}</span>
-              </Button>
-            </motion.div>
-          </Link>
-          <Separator className="my-1" />
           {isLoading ? (
             <div className="space-y-2 pt-2">
               <Skeleton className="h-10 w-full" />

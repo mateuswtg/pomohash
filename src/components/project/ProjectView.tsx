@@ -16,8 +16,8 @@ import { PomodoroSettings } from '../pomodoro/SettingsDialog';
 import { Task } from '../pomodoro/TaskItem';
 import { MiniPomodoro } from './MiniPomodoro';
 import { useTranslation } from 'react-i18next';
-import { TaskDetailsModal } from '../pomodoro/TaskDetailsModal';
 import { FilterBar } from './FilterBar';
+import { useTaskModal } from '@/context/TaskModalContext';
 
 interface ProjectViewProps {
   lists: ITaskList[];
@@ -47,8 +47,8 @@ export function ProjectView({
   handleArchiveCompleted,
 }: ProjectViewProps) {
   const { t } = useTranslation();
+  const { openModal } = useTaskModal();
   const [activeTab, setActiveTab] = useState('list');
-  const [editingTask, setEditingTask] = useState<Task | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [selectedAssignee, setSelectedAssignee] = useState<string | null>(null);
@@ -114,94 +114,81 @@ export function ProjectView({
   if (!filteredList) return null;
 
   return (
-    <>
-      {editingTask && (
-        <TaskDetailsModal
-          isOpen={!!editingTask}
-          onOpenChange={(isOpen) => !isOpen && setEditingTask(null)}
-          task={editingTask}
-          onSave={handleUpdateTask}
-          onTagsUpdate={fetchLists}
-        >
-          <></>
-        </TaskDetailsModal>
-      )}
-      <div className="container mx-auto p-4 sm:p-6 lg:p-8">
-        <Card>
-          <CardHeader>
-            <div className="flex justify-between items-start gap-4">
-              <div className="flex-grow">
-                <ActiveListHeader 
-                  activeList={activeList}
-                  pomodoroSettings={settings}
-                  onRenameList={handleRenameList}
-                  onListSettingsChange={fetchLists}
-                  onArchiveCompleted={handleArchiveCompleted}
-                />
-              </div>
-              <MiniPomodoro settings={settings} activeList={activeList} />
-            </div>
-          </CardHeader>
-          <CardContent>
-            <Tabs defaultValue="list" value={activeTab} onValueChange={setActiveTab} className="w-full">
-              <div className="flex flex-wrap justify-between items-center gap-4 border-b">
-                <TabsList className="border-b-0 p-0 bg-transparent">
-                  <TabsTrigger value="list">{t('projectView.tabTasks')}</TabsTrigger>
-                  <TabsTrigger value="kanban">{t('projectView.tabKanban')}</TabsTrigger>
-                  <TabsTrigger value="table">{t('projectView.tabTable')}</TabsTrigger>
-                  <TabsTrigger value="calendar">{t('projectView.tabCalendar')}</TabsTrigger>
-                  <TabsTrigger value="charts">{t('projectView.tabCharts')}</TabsTrigger>
-                  <TabsTrigger value="gantt">{t('projectView.tabGantt')}</TabsTrigger>
-                  <TabsTrigger value="report">{t('projectView.tabReport')}</TabsTrigger>
-                </TabsList>
-                {activeTab === 'kanban' && (
-                  <KanbanStageManager list={activeList} onUpdate={fetchLists}>
-                    <Button variant="outline" size="sm">{t('projectView.manageStages')}</Button>
-                  </KanbanStageManager>
-                )}
-              </div>
-              <FilterBar
-                list={activeList}
-                searchTerm={searchTerm}
-                onSearchChange={setSearchTerm}
-                selectedTags={selectedTags}
-                onTagChange={setSelectedTags}
-                selectedAssignee={selectedAssignee}
-                onAssigneeChange={setSelectedAssignee}
-                onClearFilters={handleClearFilters}
+    <div className="container mx-auto p-4 sm:p-6 lg:p-8">
+      <Card>
+        <CardHeader>
+          <div className="flex justify-between items-start gap-4">
+            <div className="flex-grow">
+              <ActiveListHeader 
+                activeList={activeList}
+                pomodoroSettings={settings}
+                onRenameList={handleRenameList}
+                onListSettingsChange={fetchLists}
+                onArchiveCompleted={handleArchiveCompleted}
               />
-              <TabsContent value="list" className="pt-4">
-                <TodoList 
-                  list={filteredList} 
-                  onAddTask={handleAddTask} 
-                  onToggleTask={handleToggleTask} 
-                  onDeleteTask={handleDeleteTask} 
-                  onUpdateTask={handleUpdateTask}
-                  onTagsUpdate={fetchLists}
-                />
-              </TabsContent>
-              <TabsContent value="kanban" className="pt-4">
-                <KanbanView list={filteredList} onDragEnd={handleDragEnd} onTaskClick={setEditingTask} />
-              </TabsContent>
-              <TabsContent value="table" className="pt-4">
-                <TableView list={filteredList} onToggleTask={handleToggleTask} onUpdateTask={handleUpdateTask} onTaskClick={setEditingTask} onTagsUpdate={fetchLists} />
-              </TabsContent>
-              <TabsContent value="calendar" className="pt-4">
-                <CalendarView list={filteredList} onTaskClick={setEditingTask} />
-              </TabsContent>
-              <TabsContent value="charts" className="pt-4">
-                <ProjectChartsView list={filteredList} />
-              </TabsContent>
-              <TabsContent value="gantt" className="pt-4">
-                <GanttChartView list={filteredList} />
-              </TabsContent>
-              <TabsContent value="report" className="pt-4">
-                <ReportView list={filteredList} onArchive={fetchLists} />
-              </TabsContent>
-            </Tabs>
-          </CardContent>
-        </Card>
-      </div>
-    </>
+            </div>
+            <MiniPomodoro settings={settings} activeList={activeList} />
+          </div>
+        </CardHeader>
+        <CardContent>
+          <Tabs defaultValue="list" value={activeTab} onValueChange={setActiveTab} className="w-full">
+            <div className="flex flex-wrap justify-between items-center gap-4 border-b">
+              <TabsList className="border-b-0 p-0 bg-transparent">
+                <TabsTrigger value="list">{t('projectView.tabTasks')}</TabsTrigger>
+                <TabsTrigger value="kanban">{t('projectView.tabKanban')}</TabsTrigger>
+                <TabsTrigger value="table">{t('projectView.tabTable')}</TabsTrigger>
+                <TabsTrigger value="calendar">{t('projectView.tabCalendar')}</TabsTrigger>
+                <TabsTrigger value="charts">{t('projectView.tabCharts')}</TabsTrigger>
+                <TabsTrigger value="gantt">{t('projectView.tabGantt')}</TabsTrigger>
+                <TabsTrigger value="report">{t('projectView.tabReport')}</TabsTrigger>
+              </TabsList>
+              {activeTab === 'kanban' && (
+                <KanbanStageManager list={activeList} onUpdate={fetchLists}>
+                  <Button variant="outline" size="sm">{t('projectView.manageStages')}</Button>
+                </KanbanStageManager>
+              )}
+            </div>
+            <FilterBar
+              list={activeList}
+              searchTerm={searchTerm}
+              onSearchChange={setSearchTerm}
+              selectedTags={selectedTags}
+              onTagChange={setSelectedTags}
+              selectedAssignee={selectedAssignee}
+              onAssigneeChange={setSelectedAssignee}
+              onClearFilters={handleClearFilters}
+            />
+            <TabsContent value="list" className="pt-4">
+              <TodoList 
+                list={filteredList} 
+                onAddTask={handleAddTask} 
+                onToggleTask={handleToggleTask} 
+                onDeleteTask={handleDeleteTask} 
+                onUpdateTask={handleUpdateTask}
+                onTagsUpdate={fetchLists}
+              />
+            </TabsContent>
+            <TabsContent value="kanban" className="pt-4">
+              <KanbanView list={filteredList} onDragEnd={handleDragEnd} onTaskClick={openModal} />
+            </TabsContent>
+            <TabsContent value="table" className="pt-4">
+              <TableView list={filteredList} onToggleTask={handleToggleTask} onUpdateTask={handleUpdateTask} onTaskClick={openModal} onTagsUpdate={fetchLists} />
+            </TabsContent>
+            <TabsContent value="calendar" className="pt-4">
+              <CalendarView list={filteredList} onTaskClick={openModal} />
+            </TabsContent>
+            <TabsContent value="charts" className="pt-4">
+              <ProjectChartsView list={filteredList} />
+            </TabsContent>
+            <TabsContent value="gantt" className="pt-4">
+              <GanttChartView list={filteredList} />
+            </TabsContent>
+            <TabsContent value="report" className="pt-4">
+              <ReportView list={filteredList} onArchive={fetchLists} />
+            </TabsContent>
+          </Tabs>
+        </CardContent>
+      </Card>
+    </div>
   );
 }

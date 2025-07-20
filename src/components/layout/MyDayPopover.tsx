@@ -7,6 +7,7 @@ import { Task } from '@/components/pomodoro/TaskItem';
 import { isToday, isWithinInterval } from 'date-fns';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
+import { useTaskModal } from '@/context/TaskModalContext';
 
 interface MyDayPopoverProps {
   lists: ITaskList[];
@@ -14,6 +15,7 @@ interface MyDayPopoverProps {
 
 export function MyDayPopover({ lists }: MyDayPopoverProps) {
   const { t } = useTranslation();
+  const { openModal } = useTaskModal();
 
   const todayTasks = useMemo(() => {
     const today = new Date();
@@ -59,7 +61,11 @@ export function MyDayPopover({ lists }: MyDayPopoverProps) {
           <div className="space-y-2 max-h-80 overflow-y-auto">
             {todayTasks.length > 0 ? (
               todayTasks.map(task => (
-                <div key={task.id} className="text-sm p-2 rounded-md bg-muted/50">
+                <div 
+                  key={task.id} 
+                  className="text-sm p-2 rounded-md bg-muted/50 cursor-pointer hover:bg-muted"
+                  onClick={() => openModal(task)}
+                >
                   <p className={cn(task.completed && "line-through text-muted-foreground")}>{task.text}</p>
                   <p className="text-xs text-primary">{task.listName}</p>
                 </div>

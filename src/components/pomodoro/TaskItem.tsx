@@ -1,13 +1,12 @@
-import { useState } from 'react';
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
 import { Trash2, Calendar, ChevronDown, ChevronUp, Equal } from 'lucide-react';
 import { cn } from "@/lib/utils";
-import { TaskDetailsModal } from './TaskDetailsModal';
 import { format, isPast, isToday } from 'date-fns';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { useTaskModal } from "@/context/TaskModalContext";
 
 export interface Tag {
   id: string;
@@ -56,8 +55,8 @@ const priorityIcons = {
   high: <ChevronUp className="h-4 w-4 text-red-500" />,
 };
 
-export function TaskItem({ task, onToggleComplete, onDeleteTask, onUpdateTask, onTagsUpdate }: TaskItemProps) {
-  const [isDetailsOpen, setIsDetailsOpen] = useState(false);
+export function TaskItem({ task, onToggleComplete, onDeleteTask }: TaskItemProps) {
+  const { openModal } = useTaskModal();
 
   const getInitials = (name: string) => name ? name.split(' ').map(n => n[0]).join('').toUpperCase() : '';
 
@@ -94,56 +93,47 @@ export function TaskItem({ task, onToggleComplete, onDeleteTask, onUpdateTask, o
         checked={task.completed}
         onCheckedChange={() => onToggleComplete(task.id)}
       />
-      <TaskDetailsModal 
-        task={task}
-        isOpen={isDetailsOpen}
-        onOpenChange={setIsDetailsOpen}
-        onSave={onUpdateTask}
-        onTagsUpdate={onTagsUpdate}
-      >
-        <div className="flex-1 cursor-pointer space-y-1">
+      <div className="flex-1 cursor-pointer space-y-1" onClick={() => openModal(task)}>
+        <div className="flex items-center gap-2">
+          {task.priority && priorityIcons[task.priority]}
+          <span
+            className={cn(
+              "text-sm font-medium leading-none cursor-pointer transition-all duration-300",
+              task.completed && "line-through text-muted-foreground"
+            )}
+          >
+            {task.text}
+          </span>
+        </div>
+        <div className="flex items-center justify-between pl-6">
           <div className="flex items-center gap-2">
-            {task.priority && priorityIcons[task.priority]}
-            <label
-              htmlFor={`task-${task.id}`}
-              className={cn(
-                "text-sm font-medium leading-none cursor-pointer transition-all duration-300",
-                task.completed && "line-through text-muted-foreground"
-              )}
-            >
-              {task.text}
-            </label>
-          </div>
-          <div className="flex items-center justify-between pl-6">
-            <div className="flex items-center gap-2">
-              <DateRange />
-              {task.tags && task.tags.length > 0 && (
-                <div className="flex items-center gap-1">
-                  {task.tags.map(tag => (
-                    <Badge key={tag.id} style={{ backgroundColor: tag.color, color: '#fff' }} className="px-1.5 py-0 text-xs">
-                      {tag.name}
-                    </Badge>
-                  ))}
-                </div>
-              )}
-            </div>
-            {task.assignee && (
-              <TooltipProvider>
-                <Tooltip>
-                  <TooltipTrigger>
-                    <Avatar className="h-5 w-5">
-                      <AvatarFallback>{getInitials(task.assignee.full_name)}</AvatarFallback>
-                    </Avatar>
-                  </TooltipTrigger>
-                  <TooltipContent>
-                    <p>{task.assignee.full_name}</p>
-                  </TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
+            <DateRange />
+            {task.tags && task.tags.length > 0 && (
+              <div className="flex items-center gap-1">
+                {task.tags.map(tag => (
+                  <Badge key={tag.id} style={{ backgroundColor: tag.color, color: '#fff' }} className="px-1.5 py-0 text-xs">
+                    {tag.name}
+                  </Badge>
+                ))}
+              </div>
             )}
           </div>
+          {task.assignee && (
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger>
+                  <Avatar className="h-5 w-5">
+                    <AvatarFallback>{getInitials(task.assignee.full_name)}</AvatarFallback>
+                  </Avatar>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>{task.assignee.full_name}</p>
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+          )}
         </div>
-      </TaskDetailsModal>
+      </div>
       <Button variant="ghost" size="icon" onClick={() => onDeleteTask(task.id)} className="opacity-0 group-hover:opacity-100 transition-opacity">
         <Trash2 className="h-4 w-4 text-muted-foreground" />
       </Button>
