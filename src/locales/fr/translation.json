@@ -1,0 +1,91 @@
+{
+  "header": {
+    "profile": "Profil",
+    "settings": "Paramètres",
+    "logout": "Déconnexion",
+    "login": "Connexion"
+  },
+  "sidebar": {
+    "title": "Mes Listes",
+    "onboarding": {
+      "title": "Vous n'avez pas encore de listes.",
+      "button": "Créez votre première liste"
+    },
+    "deleteListDialog": {
+      "title": "Êtes-vous sûr ?",
+      "description": "Cette action est irréversible. La liste \"{{listName}}\" et toutes ses tâches seront supprimées définitivement.",
+      "cancel": "Annuler",
+      "confirm": "Supprimer"
+    },
+    "footer": {
+      "text": "Outil créé par <1>Perhash</1>. Créez le vôtre aujourd'hui."
+    }
+  },
+  "pomodoro": {
+    "tabs": {
+      "pomodoro": "Pomodoro",
+      "shortBreak": "Pause Courte",
+      "longBreak": "Pause Longue"
+    },
+    "startButton": "Démarrer",
+    "pauseButton": "Pause",
+    "resetButton": "Réinitialiser",
+    "loginPrompt": "Vous aimez l'application ? <1>Connectez-vous</1> ou <3>créez un compte</3> pour sauvegarder vos tâches et y accéder de n'importe où."
+  },
+  "pomodoroApp": {
+    "noListSelected": "Sélectionnez une liste pour commencer ou créez-en une nouvelle."
+  },
+  "todoList": {
+    "empty": {
+      "title": "Aucune tâche pour le moment",
+      "description": "Ajoutez une tâche pour commencer."
+    }
+  },
+  "addTaskForm": {
+    "placeholder": "Ajouter une nouvelle tâche..."
+  },
+  "nextActionDialog": {
+    "breakTitle": "La pause est terminée !",
+    "focusTitle": "Session de concentration terminée !",
+    "description": "Que souhaitez-vous faire ensuite ?",
+    "startFocus": "Démarrer la session de concentration",
+    "startShortBreak": "Démarrer une pause courte",
+    "startLongBreak": "Démarrer une pause longue",
+    "continueFocus": "Continuer à se concentrer"
+  },
+  "notifications": {
+    "title": "Invitations",
+    "invitationText": "<0>{{inviter}}</0> vous a invité à collaborer sur la liste <2>{{listName}}</2>.",
+    "inviterUnknown": "Quelqu'un",
+    "listDeleted": "une liste supprimée",
+    "declineButton": "Refuser",
+    "acceptButton": "Accepter",
+    "empty": "Vous n'avez aucune nouvelle invitation.",
+    "errorFetch": "Erreur lors de la récupération des invitations.",
+    "successNewInvite": "Vous avez une nouvelle invitation de liste !",
+    "errorAccept": "Erreur lors de l'acceptation de l'invitation.",
+    "errorRespond": "Erreur lors de la réponse à l'invitation.",
+    "successAccepted": "Invitation acceptée !",
+    "successDeclined": "Invitation refusée."
+  },
+  "pomodoroInfo": {
+    "title": "Pomodoro et Raccourcis",
+    "description": "Augmentez votre productivité avec ces astuces.",
+    "shortcuts": {
+      "title": "Raccourcis",
+      "spacebar": {
+        "key": "Barre d'espace",
+        "action": "Démarrer ou pauser le minuteur"
+      },
+      "n": {
+        "key": "N",
+        "action": "Focus sur le champ de nouvelle tâche"
+      }
+    }
+  },
+  "myDay": {
+    "title": "Ma Journée",
+    "description": "Tâches prévues pour aujourd'hui.",
+    "empty": "Aucune tâche pour aujourd'hui. Profitez de votre journée !"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "header": {
+    "profile": "Perfil",
+    "settings": "Ajustes",
+    "logout": "Cerrar sesión",
+    "login": "Iniciar sesión"
+  },
+  "sidebar": {
+    "title": "Mis Listas",
+    "onboarding": {
+      "title": "Aún no tienes listas.",
+      "button": "Crea tu primera lista"
+    },
+    "deleteListDialog": {
+      "title": "¿Estás seguro?",
+      "description": "Esta acción no se puede deshacer. Se eliminará permanentemente la lista \"{{listName}}\" y todas sus tareas.",
+      "cancel": "Cancelar",
+      "confirm": "Eliminar"
+    },
+    "footer": {
+      "text": "Herramienta creada por <1>Perhash</1>. Construye la tuya hoy."
+    }
+  },
+  "pomodoro": {
+    "tabs": {
+      "pomodoro": "Pomodoro",
+      "shortBreak": "Pausa Corta",
+      "longBreak": "Pausa Larga"
+    },
+    "startButton": "Empezar",
+    "pauseButton": "Pausar",
+    "resetButton": "Reiniciar",
+    "loginPrompt": "¿Disfrutando la app? <1>Inicia sesión</1> o <3>crea una cuenta</3> para guardar tus tareas y acceder a ellas desde cualquier lugar."
+  },
+  "pomodoroApp": {
+    "noListSelected": "Selecciona una lista para empezar o crea una nueva."
+  },
+  "todoList": {
+    "empty": {
+      "title": "Aún no hay tareas",
+      "description": "Añade una tarea para empezar."
+    }
+  },
+  "addTaskForm": {
+    "placeholder": "Añadir una nueva tarea..."
+  },
+  "nextActionDialog": {
+    "breakTitle": "¡La pausa terminó!",
+    "focusTitle": "¡Sesión de enfoque completada!",
+    "description": "¿Qué te gustaría hacer ahora?",
+    "startFocus": "Iniciar Sesión de Enfoque",
+    "startShortBreak": "Iniciar Pausa Corta",
+    "startLongBreak": "Iniciar Pausa Larga",
+    "continueFocus": "Continuar Enfocando"
+  },
+  "notifications": {
+    "title": "Invitaciones",
+    "invitationText": "<0>{{inviter}}</0> te ha invitado a colaborar en la lista <2>{{listName}}</2>.",
+    "inviterUnknown": "Alguien",
+    "listDeleted": "una lista eliminada",
+    "declineButton": "Rechazar",
+    "acceptButton": "Aceptar",
+    "empty": "No tienes nuevas invitaciones.",
+    "errorFetch": "Error al cargar las invitaciones.",
+    "successNewInvite": "¡Tienes una nueva invitación de lista!",
+    "errorAccept": "Error al aceptar la invitación.",
+    "errorRespond": "Error al responder a la invitación.",
+    "successAccepted": "¡Invitación aceptada!",
+    "successDeclined": "Invitación rechazada."
+  },
+  "pomodoroInfo": {
+    "title": "Pomodoro y Atajos",
+    "description": "Aumenta tu productividad con estos consejos.",
+    "shortcuts": {
+      "title": "Atajos",
+      "spacebar": {
+        "key": "Barra espaciadora",
+        "action": "Iniciar o pausar el temporizador"
+      },
+      "n": {
+        "key": "N",
+        "action": "Enfocar en la entrada de nueva tarea"
+      }
+    }
+  },
+  "myDay": {
+    "title": "Mi Día",
+    "description": "Tareas programadas para hoy.",
+    "empty": "No hay tareas para hoy. ¡Disfruta tu día!"
+  }
+}

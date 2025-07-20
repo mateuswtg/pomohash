@@ -1,0 +1,91 @@
+{
+  "header": {
+    "profile": "الملف الشخصي",
+    "settings": "الإعدادات",
+    "logout": "تسجيل الخروج",
+    "login": "تسجيل الدخول"
+  },
+  "sidebar": {
+    "title": "قوائمي",
+    "onboarding": {
+      "title": "ليس لديك أي قوائم بعد.",
+      "button": "أنشئ قائمتك الأولى"
+    },
+    "deleteListDialog": {
+      "title": "هل أنت متأكد؟",
+      "description": "لا يمكن التراجع عن هذا الإجراء. سيؤدي هذا إلى حذف القائمة \"{{listName}}\" وجميع مهامها بشكل دائم.",
+      "cancel": "إلغاء",
+      "confirm": "حذف"
+    },
+    "footer": {
+      "text": "أداة من صنع <1>Perhash</1>. ابنِ أداتك اليوم."
+    }
+  },
+  "pomodoro": {
+    "tabs": {
+      "pomodoro": "بومودورو",
+      "shortBreak": "استراحة قصيرة",
+      "longBreak": "استراحة طويلة"
+    },
+    "startButton": "ابدأ",
+    "pauseButton": "إيقاف مؤقت",
+    "resetButton": "إعادة تعيين",
+    "loginPrompt": "هل تستمتع بالتطبيق؟ <1>سجل الدخول</1> أو <3>أنشئ حسابًا</3> لحفظ مهامك والوصول إليها من أي مكان."
+  },
+  "pomodoroApp": {
+    "noListSelected": "حدد قائمة للبدء أو أنشئ واحدة جديدة."
+  },
+  "todoList": {
+    "empty": {
+      "title": "لا توجد مهام بعد",
+      "description": "أضف مهمة للبدء."
+    }
+  },
+  "addTaskForm": {
+    "placeholder": "إضافة مهمة جديدة..."
+  },
+  "nextActionDialog": {
+    "breakTitle": "انتهت الاستراحة!",
+    "focusTitle": "اكتملت جلسة التركيز!",
+    "description": "ماذا تود أن تفعل بعد ذلك؟",
+    "startFocus": "بدء جلسة التركيز",
+    "startShortBreak": "بدء استراحة قصيرة",
+    "startLongBreak": "بدء استراحة طويلة",
+    "continueFocus": "متابعة التركيز"
+  },
+  "notifications": {
+    "title": "الدعوات",
+    "invitationText": "<0>{{inviter}}</0> دعاك للتعاون في القائمة <2>{{listName}}</2>.",
+    "inviterUnknown": "شخص ما",
+    "listDeleted": "قائمة محذوفة",
+    "declineButton": "رفض",
+    "acceptButton": "قبول",
+    "empty": "ليس لديك دعوات جديدة.",
+    "errorFetch": "خطأ في جلب الدعوات.",
+    "successNewInvite": "لديك دعوة قائمة جديدة!",
+    "errorAccept": "خطأ في قبول الدعوة.",
+    "errorRespond": "خطأ في الرد على الدعوة.",
+    "successAccepted": "تم قبول الدعوة!",
+    "successDeclined": "تم رفض الدعوة."
+  },
+  "pomodoroInfo": {
+    "title": "بومودورو والاختصارات",
+    "description": "عزز إنتاجيتك بهذه النصائح.",
+    "shortcuts": {
+      "title": "الاختصارات",
+      "spacebar": {
+        "key": "شريط المسافة",
+        "action": "بدء أو إيقاف المؤقت"
+      },
+      "n": {
+        "key": "N",
+        "action": "التركيز على إدخال المهمة الجديدة"
+      }
+    }
+  },
+  "myDay": {
+    "title": "يومي",
+    "description": "المهام المجدولة لهذا اليوم.",
+    "empty": "لا توجد مهام لهذا اليوم. استمتع بيومك!"
+  }
+}

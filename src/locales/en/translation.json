@@ -13,7 +13,7 @@
     },
     "deleteListDialog": {
       "title": "Are you sure?",
-      "description": "This action cannot be undone. This will permanently delete the \"{{listName}}\" list and all of its tasks.",
+      "description": "This action cannot be undone. This will permanently delete the list \"{{listName}}\" and all of its tasks.",
       "cancel": "Cancel",
       "confirm": "Delete"
     },

@@ -1,0 +1,91 @@
+{
+  "header": {
+    "profile": "个人资料",
+    "settings": "设置",
+    "logout": "登出",
+    "login": "登录"
+  },
+  "sidebar": {
+    "title": "我的列表",
+    "onboarding": {
+      "title": "您还没有任何列表。",
+      "button": "创建您的第一个列表"
+    },
+    "deleteListDialog": {
+      "title": "您确定吗？",
+      "description": "此操作无法撤销。这将永久删除列表 “{{listName}}” 及其所有任务。",
+      "cancel": "取消",
+      "confirm": "删除"
+    },
+    "footer": {
+      "text": "由 <1>Perhash</1> 制作的工具。今天就构建您的工具。"
+    }
+  },
+  "pomodoro": {
+    "tabs": {
+      "pomodoro": "番茄钟",
+      "shortBreak": "短暂休息",
+      "longBreak": "长时间休息"
+    },
+    "startButton": "开始",
+    "pauseButton": "暂停",
+    "resetButton": "重置",
+    "loginPrompt": "喜欢这个应用吗？<1>登录</1>或<3>创建账户</3>以保存您的任务并随时随地访问。"
+  },
+  "pomodoroApp": {
+    "noListSelected": "选择一个列表开始或创建一个新列表。"
+  },
+  "todoList": {
+    "empty": {
+      "title": "暂无任务",
+      "description": "添加一个任务以开始。"
+    }
+  },
+  "addTaskForm": {
+    "placeholder": "添加一个新任务..."
+  },
+  "nextActionDialog": {
+    "breakTitle": "休息结束！",
+    "focusTitle": "专注时段完成！",
+    "description": "接下来您想做什么？",
+    "startFocus": "开始专注时段",
+    "startShortBreak": "开始短暂休息",
+    "startLongBreak": "开始长时间休息",
+    "continueFocus": "继续专注"
+  },
+  "notifications": {
+    "title": "邀请",
+    "invitationText": "<0>{{inviter}}</0> 邀请您协作列表 <2>{{listName}}</2>。",
+    "inviterUnknown": "某人",
+    "listDeleted": "一个已删除的列表",
+    "declineButton": "拒绝",
+    "acceptButton": "接受",
+    "empty": "您没有新的邀请。",
+    "errorFetch": "获取邀请时出错。",
+    "successNewInvite": "您有一个新的列表邀请！",
+    "errorAccept": "接受邀请时出错。",
+    "errorRespond": "回应邀请时出错。",
+    "successAccepted": "已接受邀请！",
+    "successDeclined": "已拒绝邀请。"
+  },
+  "pomodoroInfo": {
+    "title": "番茄钟与快捷键",
+    "description": "用这些技巧提高您的生产力。",
+    "shortcuts": {
+      "title": "快捷键",
+      "spacebar": {
+        "key": "空格键",
+        "action": "开始或暂停计时器"
+      },
+      "n": {
+        "key": "N",
+        "action": "聚焦到新任务输入框"
+      }
+    }
+  },
+  "myDay": {
+    "title": "我的一天",
+    "description": "今天计划的任务。",
+    "empty": "今天没有任务。祝您有美好的一天！"
+  }
+}

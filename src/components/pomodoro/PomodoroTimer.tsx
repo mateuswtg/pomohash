@@ -24,6 +24,17 @@ export function PomodoroTimer() {
   const timeString = formatTime(time);
   const [minutes, seconds] = timeString.split(':');
 
+  const formatFocusTime = (minutes: number) => {
+    if (minutes < 60) {
+      return `${minutes}m`;
+    }
+    const hours = minutes / 60;
+    if (hours < 10) {
+      return `${hours.toFixed(1)}h`;
+    }
+    return `${Math.round(hours)}h`;
+  };
+
   return (
     <motion.div 
       className="flex flex-col items-center gap-6 p-6 border rounded-xl bg-background/80 backdrop-blur-sm shadow-lg w-full"
@@ -86,7 +97,7 @@ export function PomodoroTimer() {
                   <div className="text-xs text-muted-foreground">Total</div>
                 </div>
                 <div className="text-center p-2 bg-muted/50 rounded">
-                  <div className="font-bold text-lg text-purple-600">{Math.round(stats.totalFocusTime / 60)}h</div>
+                  <div className="font-bold text-lg text-purple-600">{formatFocusTime(stats.totalFocusTime)}</div>
                   <div className="text-xs text-muted-foreground">Foco</div>
                 </div>
               </div>
