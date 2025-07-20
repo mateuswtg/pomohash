@@ -150,7 +150,7 @@ export function PomodoroApp({
                 transition={{ duration: 1, ease: "linear" }}
               />
             </svg>
-            <div className="absolute w-full h-full flex items-center justify-center text-7xl md:text-8xl font-bold tracking-tighter text-foreground tabular-nums">
+            <div className="absolute w-full h-full flex items-center justify-center text-6xl md:text-7xl font-bold tracking-tighter text-foreground tabular-nums">
               {timeString.split('').map((char, index) => char === ':' ? <span key={index}>:</span> : <AnimatedDigit key={index} digit={char} />)}
             </div>
           </div>

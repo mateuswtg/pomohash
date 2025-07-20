@@ -88,14 +88,19 @@ export function useTaskLists() {
   const handleDeleteList = async (listId: string) => {
     if (user) {
       const { error } = await supabase.from('task_lists').delete().eq('id', listId);
-      if (error) showError(`Erro ao excluir lista: ${error.message}`);
-      else fetchLists();
+      if (error) {
+        showError(`Erro ao excluir lista: ${error.message}`);
+      } else {
+        showSuccess('Lista excluída com sucesso!');
+        fetchLists();
+      }
     } else {
       const newLists = lists.filter(l => l.id !== listId);
       setLists(newLists);
       if (activeListId === listId) {
         setActiveListId(newLists.length > 0 ? newLists[0].id : null);
       }
+      showSuccess('Lista excluída com sucesso!');
     }
   };
 

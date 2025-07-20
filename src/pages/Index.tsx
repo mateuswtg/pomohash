@@ -5,8 +5,10 @@ import { useTaskLists } from '@/hooks/useTaskLists';
 import { SettingsProvider, useSettings } from '@/context/SettingsContext';
 import { PomodoroSettings } from '@/components/pomodoro/SettingsDialog';
 import { ProjectView } from '@/components/project/ProjectView';
+import { MusicProvider, useMusic } from '@/context/MusicContext';
+import { MusicPlayer } from '@/components/layout/MusicPlayer';
 
-const IndexContent = () => {
+const MainContent = () => {
   const {
     lists,
     setLists,
@@ -26,6 +28,7 @@ const IndexContent = () => {
   } = useTaskLists();
 
   const { settings, setSettings } = useSettings();
+  const { isPlayerVisible } = useMusic();
 
   const handleSaveSettings = (newSettings: PomodoroSettings) => {
     setSettings(newSettings);
@@ -41,41 +44,50 @@ const IndexContent = () => {
       isLoading={loading}
       showInfo={activeList?.list_type !== 'project'}
     >
-      {activeList?.list_type === 'project' ? (
-        <ProjectView
-          key={activeListId}
-          lists={lists}
-          setLists={setLists}
-          activeList={activeList}
-          settings={settings}
-          fetchLists={fetchLists}
-          handleAddTask={handleAddTask}
-          handleToggleTask={handleToggleTask}
-          handleDeleteTask={handleDeleteTask}
-          handleUpdateTask={handleUpdateTask}
-          handleRenameList={handleRenameList}
-          handleArchiveCompleted={handleArchiveCompleted}
-        />
-      ) : (
-        <GridBackground>
-          <PomodoroApp 
-            key={activeListId}
-            activeList={activeList}
-            onAddTask={handleAddTask}
-            onToggleTask={handleToggleTask}
-            onDeleteTask={handleDeleteTask}
-            onUpdateTask={handleUpdateTask}
-            onRenameList={handleRenameList}
-            onListSettingsChange={fetchLists}
-            settings={settings}
-            onSaveSettings={handleSaveSettings}
-            onArchiveCompleted={handleArchiveCompleted}
-          />
-        </GridBackground>
-      )}
+      <div className="flex gap-6 items-start justify-center px-4 sm:px-6 lg:px-8">
+        <div className="flex-grow">
+          {activeList?.list_type === 'project' ? (
+            <ProjectView
+              key={activeListId}
+              lists={lists}
+              setLists={setLists}
+              activeList={activeList}
+              settings={settings}
+              fetchLists={fetchLists}
+              handleAddTask={handleAddTask}
+              handleToggleTask={handleToggleTask}
+              handleDeleteTask={handleDeleteTask}
+              handleUpdateTask={handleUpdateTask}
+              handleRenameList={handleRenameList}
+              handleArchiveCompleted={handleArchiveCompleted}
+            />
+          ) : (
+            <PomodoroApp 
+              key={activeListId}
+              activeList={activeList}
+              onAddTask={handleAddTask}
+              onToggleTask={handleToggleTask}
+              onDeleteTask={handleDeleteTask}
+              onUpdateTask={handleUpdateTask}
+              onRenameList={handleRenameList}
+              onListSettingsChange={fetchLists}
+              settings={settings}
+              onSaveSettings={handleSaveSettings}
+              onArchiveCompleted={handleArchiveCompleted}
+            />
+          )}
+        </div>
+        {isPlayerVisible && <MusicPlayer />}
+      </div>
     </AppLayout>
   );
 }
+
+const IndexContent = () => (
+  <MusicProvider>
+    <MainContent />
+  </MusicProvider>
+);
 
 const Index = () => {
   return (

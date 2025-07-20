@@ -12,18 +12,18 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { LogOut, User as UserIcon, Menu } from 'lucide-react';
+import { LogOut, User as UserIcon, Menu, Music } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Notifications } from './Notifications';
 import { ThemeCustomizer } from './ThemeCustomizer';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { PomodoroInfo } from '../pomodoro/PomodoroInfo';
-import { MusicPlayer } from './MusicPlayer';
 import { useTranslation } from 'react-i18next';
 import { LanguageSelector } from './LanguageSelector';
 import { FeedbackButton } from './FeedbackButton';
 import { MyDayPopover } from './MyDayPopover';
 import { TaskList } from '../pomodoro/TodoList';
+import { useMusic } from '@/context/MusicContext';
 
 interface HeaderProps {
   showInfo?: boolean;
@@ -37,6 +37,7 @@ export function Header({ showInfo = false, onMenuClick, lists }: HeaderProps) {
   const { profile } = useProfile();
   const navigate = useNavigate();
   const isMobile = useIsMobile();
+  const { setIsPlayerVisible } = useMusic();
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
@@ -68,7 +69,9 @@ export function Header({ showInfo = false, onMenuClick, lists }: HeaderProps) {
       <div className="flex items-center gap-1 sm:gap-2">
         <FeedbackButton />
         <LanguageSelector />
-        <MusicPlayer />
+        <Button variant="ghost" size="icon" onClick={() => setIsPlayerVisible(true)}>
+          <Music className="h-5 w-5" />
+        </Button>
         <ThemeCustomizer />
         {showInfo && <PomodoroInfo />}
         {user && <MyDayPopover lists={lists} />}
