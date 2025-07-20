@@ -15,6 +15,7 @@ import { DragEndEvent } from '@dnd-kit/core';
 import { Task } from '@/components/pomodoro/TaskItem';
 import { KanbanStageManager } from '@/components/project/KanbanStageManager';
 import { Button } from '@/components/ui/button';
+import { ReportView } from '@/components/project/ReportView';
 
 const ProjectPageContent = () => {
   const {
@@ -100,6 +101,7 @@ const ProjectPageContent = () => {
                   <TabsTrigger value="calendar">Calendário</TabsTrigger>
                   <TabsTrigger value="charts">Gráficos</TabsTrigger>
                   <TabsTrigger value="gantt">Gantt</TabsTrigger>
+                  <TabsTrigger value="report">Relatório</TabsTrigger>
                 </TabsList>
                 {activeTab === 'kanban' && (
                   <KanbanStageManager list={activeList} onUpdate={fetchLists}>
@@ -131,6 +133,9 @@ const ProjectPageContent = () => {
               </TabsContent>
               <TabsContent value="gantt" className="pt-4">
                 <GanttChartView list={activeList} />
+              </TabsContent>
+              <TabsContent value="report" className="pt-4">
+                <ReportView list={activeList} onArchive={fetchLists} />
               </TabsContent>
             </Tabs>
           </CardContent>
