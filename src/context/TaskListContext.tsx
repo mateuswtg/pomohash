@@ -218,16 +218,32 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
   }, [activeListId, optimisticUpdate, user, fetchLists]);
 
   const handleUpdateTask = useCallback(async (taskId: string, updates: Partial<Task> & { assignee_ids?: string[] }) => {
-    const { assignee_ids, ...taskUpdates } = updates;
+    const { assignee_ids, ...taskUpdatesFromForm } = updates;
 
-    if (Object.keys(taskUpdates).length > 0) {
-      optimisticUpdate(lists => lists.map(list => list.id === activeListId ? { ...list, tasks: list.tasks.map(t => t.id === taskId ? { ...t, ...taskUpdates } : t) } : list));
+    if (Object.keys(taskUpdatesFromForm).length > 0) {
+      optimisticUpdate(lists =>
+        lists.map(list =>
+          list.id === activeListId
+            ? {
+                ...list,
+                tasks: list.tasks.map(t =>
+                  t.id === taskId ? { ...t, ...taskUpdatesFromForm } : t
+                ),
+              }
+            : list
+        )
+      );
     }
 
     if (user) {
+      const dbUpdates = { ...taskUpdatesFromForm };
+      if (dbUpdates.priority === 'none') {
+        dbUpdates.priority = null;
+      }
+
       try {
-        if (Object.keys(taskUpdates).length > 0) {
-          const { error } = await supabase.from('tasks').update(taskUpdates).eq('id', taskId);
+        if (Object.keys(dbUpdates).length > 0) {
+          const { error } = await supabase.from('tasks').update(dbUpdates).eq('id', taskId);
           if (error) throw error;
         }
         if (assignee_ids !== undefined) {
