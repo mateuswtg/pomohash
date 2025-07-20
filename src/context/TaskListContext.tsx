@@ -1,13 +1,33 @@
-import { useState, useEffect, useCallback } from 'react';
+import { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
 import useLocalStorage from '@/hooks/useLocalStorage';
 import { supabase } from '@/integrations/supabase/client';
-import { useAuth } from '@/context/AuthContext';
+import { useAuth } from './AuthContext';
 import { showError, showSuccess } from '@/utils/toast';
 import type { TaskList } from '@/components/pomodoro/TodoList';
 import type { Task } from '@/components/pomodoro/TaskItem';
 import { generateUUID } from '@/lib/utils';
 
-export function useTaskLists() {
+interface TaskListContextType {
+  lists: TaskList[];
+  setLists: React.Dispatch<React.SetStateAction<TaskList[]>>;
+  activeList: TaskList | null;
+  activeListId: string | null;
+  loading: boolean;
+  setActiveListId: React.Dispatch<React.SetStateAction<string | null>>;
+  fetchLists: () => Promise<void>;
+  handleCreateList: (listName: string, listType: 'standard' | 'project') => Promise<void>;
+  handleDeleteList: (listId: string) => Promise<void>;
+  handleAddTask: (taskData: Partial<Task> & { text: string }) => Promise<void>;
+  handleToggleTask: (taskId: string) => Promise<void>;
+  handleDeleteTask: (taskId: string) => Promise<void>;
+  handleUpdateTask: (taskId: string, updates: Partial<Task>) => Promise<void>;
+  handleRenameList: (newName: string) => Promise<void>;
+  handleArchiveCompleted: () => Promise<void>;
+}
+
+const TaskListContext = createContext<TaskListContextType | undefined>(undefined);
+
+export const TaskListProvider = ({ children }: { children: ReactNode }) => {
   const { user } = useAuth();
   const [lists, setLists] = useLocalStorage<TaskList[]>('pomodoro-lists', []);
   const [activeListId, setActiveListId] = useLocalStorage<string | null>('pomodoro-active-list', null);
@@ -64,8 +84,9 @@ export function useTaskLists() {
         setLists([defaultLocalList]);
         setActiveListId(localListId);
       }
+      setLoading(false);
     }
-  }, [user, lists.length, activeListId, setLists]);
+  }, [user]);
 
   useEffect(() => {
     if (user) {
@@ -235,7 +256,7 @@ export function useTaskLists() {
     }
   };
 
-  return {
+  const value = {
     lists,
     setLists,
     activeList,
@@ -252,4 +273,18 @@ export function useTaskLists() {
     handleRenameList,
     handleArchiveCompleted,
   };
-}
+
+  return (
+    <TaskListContext.Provider value={value}>
+      {children}
+    </TaskListContext.Provider>
+  );
+};
+
+export const useTaskList = () => {
+  const context = useContext(TaskListContext);
+  if (context === undefined) {
+    throw new Error('useTaskList must be used within a TaskListProvider');
+  }
+  return context;
+};

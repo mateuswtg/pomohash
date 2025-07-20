@@ -1,16 +1,22 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { useMusic } from '@/context/MusicContext';
 import { motion, AnimatePresence, useDragControls } from 'framer-motion';
 import { Button } from '../ui/button';
-import { X, Minimize2, Maximize2, GripVertical } from 'lucide-react';
+import { X, Minimize2, Maximize2, GripVertical, RefreshCw } from 'lucide-react';
 
 export function GlobalMusicPlayer() {
   const { playerMode, setPlayerMode } = useMusic();
   const constraintsRef = useRef(null);
   const dragControls = useDragControls();
+  const [iframeKey, setIframeKey] = useState(Date.now());
+
+  const handleRefresh = () => {
+    setIframeKey(Date.now());
+  };
 
   const iframe = (
     <iframe
+      key={iframeKey}
       src="https://www.lofi.cafe/"
       className="w-full h-full border-0 bg-black"
       title="Lofi Cafe Radio"
@@ -70,6 +76,9 @@ export function GlobalMusicPlayer() {
                 <span className="text-xs font-semibold">Lofi Music</span>
               </div>
               <div className="flex">
+                <Button variant="ghost" size="icon" className="h-6 w-6" onClick={handleRefresh}>
+                  <RefreshCw className="h-4 w-4" />
+                </Button>
                 <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => setPlayerMode('modal')}>
                   <Maximize2 className="h-4 w-4" />
                 </Button>

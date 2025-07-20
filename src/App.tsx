@@ -22,7 +22,7 @@ import { SettingsProvider } from "./context/SettingsContext";
 import { PomodoroProvider } from "./context/PomodoroContext";
 import { MusicProvider } from "./context/MusicContext";
 import { TaskModalProvider } from "./context/TaskModalContext";
-import { useTaskLists } from "./hooks/useTaskLists";
+import { TaskListProvider, useTaskList } from "./context/TaskListContext";
 import { AppLayout } from "./components/layout/AppLayout";
 
 const queryClient = new QueryClient();
@@ -35,7 +35,7 @@ const AppWithLayout = () => {
     setActiveListId,
     handleCreateList,
     handleDeleteList,
-  } = useTaskLists();
+  } = useTaskList();
 
   return (
     <AppLayout
@@ -53,7 +53,7 @@ const AppWithLayout = () => {
 };
 
 const AppRoutes = () => {
-  const { handleUpdateTask, fetchLists } = useTaskLists();
+  const { handleUpdateTask, fetchLists } = useTaskList();
   return (
     <TaskModalProvider onSaveTask={handleUpdateTask} onTagsUpdate={fetchLists}>
       <Routes>
@@ -98,9 +98,11 @@ const App = () => {
                 <SettingsProvider>
                   <PomodoroProvider>
                     <MusicProvider>
-                      <AuthHandler>
-                        <AppRoutes />
-                      </AuthHandler>
+                      <TaskListProvider>
+                        <AuthHandler>
+                          <AppRoutes />
+                        </AuthHandler>
+                      </TaskListProvider>
                     </MusicProvider>
                   </PomodoroProvider>
                 </SettingsProvider>

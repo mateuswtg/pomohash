@@ -1,8 +1,8 @@
 import { PomodoroApp } from "@/components/pomodoro/PomodoroApp";
-import { useTaskLists } from '@/hooks/useTaskLists';
 import { ProjectView } from '@/components/project/ProjectView';
 import { useSettings } from "@/context/SettingsContext";
 import { cn } from "@/lib/utils";
+import { useTaskList } from "@/context/TaskListContext";
 
 const Index = () => {
   const {
@@ -17,7 +17,7 @@ const Index = () => {
     handleUpdateTask,
     handleRenameList,
     handleArchiveCompleted,
-  } = useTaskLists();
+  } = useTaskList();
 
   const { settings } = useSettings();
 
