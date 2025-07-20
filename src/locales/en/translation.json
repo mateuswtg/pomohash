@@ -13,7 +13,7 @@
     },
     "deleteListDialog": {
       "title": "Are you sure?",
-      "description": "This action cannot be undone. This will permanently delete the list \"{{listName}}\" and all of its tasks.",
+      "description": "This action cannot be undone. This will permanently delete the \"{{listName}}\" list and all of its tasks.",
       "cancel": "Cancel",
       "confirm": "Delete"
     },
@@ -87,5 +87,88 @@
     "title": "My Day",
     "description": "Tasks scheduled for today.",
     "empty": "No tasks for today. Enjoy your day!"
+  },
+  "settings": {
+    "title": "Settings",
+    "backToApp": "Back to app",
+    "pomodoro": {
+      "title": "Pomodoro",
+      "description": "Adjust your focus and break times."
+    },
+    "appearance": {
+      "title": "Appearance",
+      "description": "Customize the app's colors and theme."
+    }
+  },
+  "profile": {
+    "title": "My Profile",
+    "description": "Update your personal information.",
+    "emailLabel": "Email",
+    "usernameLabel": "Username",
+    "usernameMinChars": "Username must be at least 3 characters.",
+    "fullNameLabel": "Full Name",
+    "fullNameMinChars": "Full name must be at least 3 characters.",
+    "submitButton": "Save Changes",
+    "submitButtonLoading": "Saving...",
+    "backToPomodoro": "Back to Pomodoro",
+    "loadError": "Error loading profile.",
+    "updateSuccess": "Profile updated successfully!"
+  },
+  "pomodoroSettings": {
+    "durationLabel": "Timer Durations (minutes)",
+    "pomodoroLabel": "Pomodoro",
+    "shortBreakLabel": "Short Break",
+    "longBreakLabel": "Long Break",
+    "cycleModeLabel": "Cycle Mode",
+    "cycleModeAuto": "Automatic: Start next cycle automatically.",
+    "cycleModeConfirm": "Confirm: Ask before starting next cycle.",
+    "cycleModeSingle": "Single: Stop after one cycle.",
+    "soundLabel": "Sound Notifications",
+    "browserNotificationLabel": "Browser Notifications",
+    "saveButton": "Save Settings",
+    "saveSuccess": "Settings saved successfully!"
+  },
+  "themeSettings": {
+    "darkModeLabel": "Dark Mode",
+    "themesLabel": "Themes",
+    "themeDefault": "Default",
+    "themeOcean": "Ocean",
+    "themeForest": "Forest",
+    "themeSunset": "Sunset",
+    "themeLavender": "Lavender",
+    "themeMono": "Mono",
+    "themePink": "Pink",
+    "customColorLabel": "Custom Color",
+    "primaryColorLabel": "Primary Color"
+  },
+  "taskDetails": {
+    "title": "Task Details",
+    "description": "Edit your task details here.",
+    "taskLabel": "Task",
+    "emptyTaskError": "Task name cannot be empty.",
+    "notesLabel": "Notes",
+    "notesPlaceholder": "Add extra details or notes...",
+    "assigneeLabel": "Assignee",
+    "priorityLabel": "Priority",
+    "priorityPlaceholder": "Set priority",
+    "priorityLow": "Low",
+    "priorityMedium": "Medium",
+    "priorityHigh": "High",
+    "startDateLabel": "Start Date",
+    "endDateLabel": "End Date",
+    "datePlaceholder": "Pick a date",
+    "tagsLabel": "Tags",
+    "cancelButton": "Cancel",
+    "saveButton": "Save Changes"
+  },
+  "stats": {
+    "title": "Statistics",
+    "today": "Today",
+    "streak": "Streak",
+    "total": "Total",
+    "focus": "Focus",
+    "resetTitle": "Reset Statistics?",
+    "resetDescription": "This will reset your Pomodoro counts and focus time. This action cannot be undone.",
+    "resetConfirm": "Yes, reset"
   }
 }

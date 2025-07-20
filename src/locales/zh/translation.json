@@ -87,5 +87,88 @@
     "title": "我的一天",
     "description": "今天计划的任务。",
     "empty": "今天没有任务。祝您有美好的一天！"
+  },
+  "settings": {
+    "title": "设置",
+    "backToApp": "返回应用",
+    "pomodoro": {
+      "title": "番茄钟",
+      "description": "调整您的专注和休息时间。"
+    },
+    "appearance": {
+      "title": "外观",
+      "description": "自定义应用的颜色和主题。"
+    }
+  },
+  "profile": {
+    "title": "我的个人资料",
+    "description": "更新您的个人信息。",
+    "emailLabel": "电子邮件",
+    "usernameLabel": "用户名",
+    "usernameMinChars": "用户名必须至少包含3个字符。",
+    "fullNameLabel": "全名",
+    "fullNameMinChars": "全名必须至少包含3个字符。",
+    "submitButton": "保存更改",
+    "submitButtonLoading": "保存中...",
+    "backToPomodoro": "返回番茄钟",
+    "loadError": "加载个人资料时出错。",
+    "updateSuccess": "个人资料更新成功！"
+  },
+  "pomodoroSettings": {
+    "durationLabel": "计时器时长（分钟）",
+    "pomodoroLabel": "番茄钟",
+    "shortBreakLabel": "短暂休息",
+    "longBreakLabel": "长时间休息",
+    "cycleModeLabel": "循环模式",
+    "cycleModeAuto": "自动：自动开始下一个循环。",
+    "cycleModeConfirm": "确认：在开始下一个循环前询问。",
+    "cycleModeSingle": "单次：一个循环后停止。",
+    "soundLabel": "声音通知",
+    "browserNotificationLabel": "浏览器通知",
+    "saveButton": "保存设置",
+    "saveSuccess": "设置已成功保存！"
+  },
+  "themeSettings": {
+    "darkModeLabel": "深色模式",
+    "themesLabel": "主题",
+    "themeDefault": "默认",
+    "themeOcean": "海洋",
+    "themeForest": "森林",
+    "themeSunset": "日落",
+    "themeLavender": "薰衣草",
+    "themeMono": "单色",
+    "themePink": "粉色",
+    "customColorLabel": "自定义颜色",
+    "primaryColorLabel": "主颜色"
+  },
+  "taskDetails": {
+    "title": "任务详情",
+    "description": "在此编辑您的任务详情。",
+    "taskLabel": "任务",
+    "emptyTaskError": "任务名称不能为空。",
+    "notesLabel": "备注",
+    "notesPlaceholder": "添加额外细节或备注...",
+    "assigneeLabel": "负责人",
+    "priorityLabel": "优先级",
+    "priorityPlaceholder": "设置优先级",
+    "priorityLow": "低",
+    "priorityMedium": "中",
+    "priorityHigh": "高",
+    "startDateLabel": "开始日期",
+    "endDateLabel": "结束日期",
+    "datePlaceholder": "选择一个日期",
+    "tagsLabel": "标签",
+    "cancelButton": "取消",
+    "saveButton": "保存更改"
+  },
+  "stats": {
+    "title": "统计数据",
+    "today": "今天",
+    "streak": "连续",
+    "total": "总计",
+    "focus": "专注",
+    "resetTitle": "重置统计数据？",
+    "resetDescription": "这将重置您的番茄钟计数和专注时间。此操作无法撤销。",
+    "resetConfirm": "是的，重置"
   }
 }

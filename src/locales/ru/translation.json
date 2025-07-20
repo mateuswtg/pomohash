@@ -87,5 +87,88 @@
     "title": "Мой день",
     "description": "Задачи, запланированные на сегодня.",
     "empty": "На сегодня задач нет. Наслаждайтесь днем!"
+  },
+  "settings": {
+    "title": "Настройки",
+    "backToApp": "Вернуться в приложение",
+    "pomodoro": {
+      "title": "Помодоро",
+      "description": "Настройте время концентрации и перерывов."
+    },
+    "appearance": {
+      "title": "Внешний вид",
+      "description": "Настройте цвета и тему приложения."
+    }
+  },
+  "profile": {
+    "title": "Мой профиль",
+    "description": "Обновите вашу личную информацию.",
+    "emailLabel": "Электронная почта",
+    "usernameLabel": "Имя пользователя",
+    "usernameMinChars": "Имя пользователя должно содержать не менее 3 символов.",
+    "fullNameLabel": "Полное имя",
+    "fullNameMinChars": "Полное имя должно содержать не менее 3 символов.",
+    "submitButton": "Сохранить изменения",
+    "submitButtonLoading": "Сохранение...",
+    "backToPomodoro": "Вернуться к Помодоро",
+    "loadError": "Ошибка загрузки профиля.",
+    "updateSuccess": "Профиль успешно обновлен!"
+  },
+  "pomodoroSettings": {
+    "durationLabel": "Продолжительность таймера (минуты)",
+    "pomodoroLabel": "Помодоро",
+    "shortBreakLabel": "Короткий перерыв",
+    "longBreakLabel": "Длинный перерыв",
+    "cycleModeLabel": "Режим циклов",
+    "cycleModeAuto": "Автоматический: автоматически начинать следующий цикл.",
+    "cycleModeConfirm": "Подтверждение: спрашивать перед началом следующего цикла.",
+    "cycleModeSingle": "Одиночный: останавливаться после одного цикла.",
+    "soundLabel": "Звуковые уведомления",
+    "browserNotificationLabel": "Уведомления браузера",
+    "saveButton": "Сохранить настройки",
+    "saveSuccess": "Настройки успешно сохранены!"
+  },
+  "themeSettings": {
+    "darkModeLabel": "Темный режим",
+    "themesLabel": "Темы",
+    "themeDefault": "По умолчанию",
+    "themeOcean": "Океан",
+    "themeForest": "Лес",
+    "themeSunset": "Закат",
+    "themeLavender": "Лаванда",
+    "themeMono": "Моно",
+    "themePink": "Розовый",
+    "customColorLabel": "Пользовательский цвет",
+    "primaryColorLabel": "Основной цвет"
+  },
+  "taskDetails": {
+    "title": "Детали задачи",
+    "description": "Отредактируйте детали вашей задачи здесь.",
+    "taskLabel": "Задача",
+    "emptyTaskError": "Название задачи не может быть пустым.",
+    "notesLabel": "Заметки",
+    "notesPlaceholder": "Добавьте дополнительные детали или заметки...",
+    "assigneeLabel": "Исполнитель",
+    "priorityLabel": "Приоритет",
+    "priorityPlaceholder": "Установить приоритет",
+    "priorityLow": "Низкий",
+    "priorityMedium": "Средний",
+    "priorityHigh": "Высокий",
+    "startDateLabel": "Дата начала",
+    "endDateLabel": "Дата окончания",
+    "datePlaceholder": "Выберите дату",
+    "tagsLabel": "Теги",
+    "cancelButton": "Отмена",
+    "saveButton": "Сохранить изменения"
+  },
+  "stats": {
+    "title": "Статистика",
+    "today": "Сегодня",
+    "streak": "Серия",
+    "total": "Всего",
+    "focus": "Фокус",
+    "resetTitle": "Сбросить статистику?",
+    "resetDescription": "Это сбросит ваши счетчики Помодоро и время концентрации. Это действие нельзя отменить.",
+    "resetConfirm": "Да, сбросить"
   }
 }

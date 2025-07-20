@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -16,6 +17,7 @@ const languages = [
 
 export function LanguageSelector() {
   const { i18n } = useTranslation();
+  const [isOpen, setIsOpen] = useState(false);
 
   const changeLanguage = (langCode: string) => {
     i18n.changeLanguage(langCode);
@@ -23,12 +25,13 @@ export function LanguageSelector() {
       event_name: 'language_change',
       language: langCode,
     });
+    setIsOpen(false);
   };
 
   const currentLanguage = languages.find(lang => lang.code === i18n.language) || languages[0];
 
   return (
-    <Popover>
+    <Popover open={isOpen} onOpenChange={setIsOpen}>
       <PopoverTrigger asChild>
         <Button variant="ghost" size="icon" data-gtm-id="open-language-selector">
           <span className="text-xl">{currentLanguage.flag}</span>

@@ -27,19 +27,19 @@ export function ThemeSettings() {
   };
 
   const themeTranslations: { [key: string]: string } = {
-    'Padrão': t('themeCustomizer.themeDefault'),
-    'Oceano': t('themeCustomizer.themeOcean'),
-    'Floresta': t('themeCustomizer.themeForest'),
-    'Pôr do Sol': t('themeCustomizer.themeSunset'),
-    'Lavanda': t('themeCustomizer.themeLavender'),
-    'Monocromático': t('themeCustomizer.themeMono'),
-    'Rosa': t('themeCustomizer.themePink'),
+    'Padrão': t('themeSettings.themeDefault'),
+    'Oceano': t('themeSettings.themeOcean'),
+    'Floresta': t('themeSettings.themeForest'),
+    'Pôr do Sol': t('themeSettings.themeSunset'),
+    'Lavanda': t('themeSettings.themeLavender'),
+    'Monocromático': t('themeSettings.themeMono'),
+    'Rosa': t('themeSettings.themePink'),
   };
 
   return (
     <div className="grid gap-6 pt-4">
       <div className="flex items-center justify-between rounded-lg border p-3">
-        <Label htmlFor="dark-mode" className="font-semibold text-sm">{t('themeCustomizer.darkModeLabel')}</Label>
+        <Label htmlFor="dark-mode" className="font-semibold text-sm">{t('themeSettings.darkModeLabel')}</Label>
         <Switch
           id="dark-mode"
           checked={mode === 'dark'}
@@ -47,7 +47,7 @@ export function ThemeSettings() {
         />
       </div>
       <div>
-        <h4 className="font-semibold text-xs text-muted-foreground mb-3 uppercase tracking-wider">{t('themeCustomizer.themesLabel')}</h4>
+        <h4 className="font-semibold text-xs text-muted-foreground mb-3 uppercase tracking-wider">{t('themeSettings.themesLabel')}</h4>
         <div className="grid grid-cols-4 gap-2">
           {themes.map((theme) => (
             <div key={theme.name} className="flex flex-col items-center gap-2 cursor-pointer" onClick={() => setTheme(theme)}>
@@ -63,9 +63,9 @@ export function ThemeSettings() {
         </div>
       </div>
       <div className="border-t pt-4">
-        <h4 className="font-semibold text-xs text-muted-foreground mb-3 uppercase tracking-wider">{t('themeCustomizer.customColorLabel')}</h4>
+        <h4 className="font-semibold text-xs text-muted-foreground mb-3 uppercase tracking-wider">{t('themeSettings.customColorLabel')}</h4>
         <div className="space-y-2">
-          <Label htmlFor="primary-color" className="text-sm">{t('themeCustomizer.primaryColorLabel')}</Label>
+          <Label htmlFor="primary-color" className="text-sm">{t('themeSettings.primaryColorLabel')}</Label>
           <Input id="primary-color" type="color" value={customPrimaryHex} onChange={(e) => handleColorChange(e.target.value)} className="h-10 p-1 w-full" />
         </div>
       </div>

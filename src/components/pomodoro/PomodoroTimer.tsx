@@ -6,6 +6,17 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { AnimatedDigit } from './AnimatedDigit';
 import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 
 export function PomodoroTimer() {
   const { t } = useTranslation();
@@ -18,6 +29,7 @@ export function PomodoroTimer() {
     switchMode,
     toggleTimer,
     resetSession,
+    resetStats,
     formatTime,
   } = usePomodoro();
 
@@ -83,23 +95,44 @@ export function PomodoroTimer() {
           </PopoverTrigger>
           <PopoverContent className="w-64" align="end">
             <div className="space-y-3">
-              <h4 className="font-semibold text-sm">Estatísticas</h4>
+              <div className="flex justify-between items-center">
+                <h4 className="font-semibold text-sm">{t('stats.title')}</h4>
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button variant="ghost" size="icon" className="h-6 w-6">
+                      <RotateCcw className="h-4 w-4 text-muted-foreground" />
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>{t('stats.resetTitle')}</AlertDialogTitle>
+                      <AlertDialogDescription>{t('stats.resetDescription')}</AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>{t('sidebar.deleteListDialog.cancel')}</AlertDialogCancel>
+                      <AlertDialogAction onClick={resetStats} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+                        {t('stats.resetConfirm')}
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+              </div>
               <div className="grid grid-cols-2 gap-3 text-sm">
                 <div className="text-center p-2 bg-muted/50 rounded">
                   <div className="font-bold text-lg text-primary">{pomodoros}</div>
-                  <div className="text-xs text-muted-foreground">Hoje</div>
+                  <div className="text-xs text-muted-foreground">{t('stats.today')}</div>
                 </div>
                 <div className="text-center p-2 bg-muted/50 rounded">
                   <div className="font-bold text-lg text-green-600">{stats.streak}</div>
-                  <div className="text-xs text-muted-foreground">Sequência</div>
+                  <div className="text-xs text-muted-foreground">{t('stats.streak')}</div>
                 </div>
                 <div className="text-center p-2 bg-muted/50 rounded">
                   <div className="font-bold text-lg text-blue-600">{stats.totalPomodoros}</div>
-                  <div className="text-xs text-muted-foreground">Total</div>
+                  <div className="text-xs text-muted-foreground">{t('stats.total')}</div>
                 </div>
                 <div className="text-center p-2 bg-muted/50 rounded">
                   <div className="font-bold text-lg text-purple-600">{formatFocusTime(stats.totalFocusTime)}</div>
-                  <div className="text-xs text-muted-foreground">Foco</div>
+                  <div className="text-xs text-muted-foreground">{t('stats.focus')}</div>
                 </div>
               </div>
             </div>

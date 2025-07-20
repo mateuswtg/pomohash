@@ -87,5 +87,88 @@
     "title": "يومي",
     "description": "المهام المجدولة لهذا اليوم.",
     "empty": "لا توجد مهام لهذا اليوم. استمتع بيومك!"
+  },
+  "settings": {
+    "title": "الإعدادات",
+    "backToApp": "العودة إلى التطبيق",
+    "pomodoro": {
+      "title": "بومودورو",
+      "description": "اضبط أوقات التركيز والاستراحة."
+    },
+    "appearance": {
+      "title": "المظهر",
+      "description": "خصص ألوان التطبيق ومظهره."
+    }
+  },
+  "profile": {
+    "title": "ملفي الشخصي",
+    "description": "قم بتحديث معلوماتك الشخصية.",
+    "emailLabel": "البريد الإلكتروني",
+    "usernameLabel": "اسم المستخدم",
+    "usernameMinChars": "يجب أن يتكون اسم المستخدم من 3 أحرف على الأقل.",
+    "fullNameLabel": "الاسم الكامل",
+    "fullNameMinChars": "يجب أن يتكون الاسم الكامل من 3 أحرف على الأقل.",
+    "submitButton": "حفظ التغييرات",
+    "submitButtonLoading": "جارٍ الحفظ...",
+    "backToPomodoro": "العودة إلى بومودورو",
+    "loadError": "خطأ في تحميل الملف الشخصي.",
+    "updateSuccess": "تم تحديث الملف الشخصي بنجاح!"
+  },
+  "pomodoroSettings": {
+    "durationLabel": "مدة المؤقت (دقائق)",
+    "pomodoroLabel": "بومودورو",
+    "shortBreakLabel": "استراحة قصيرة",
+    "longBreakLabel": "استراحة طويلة",
+    "cycleModeLabel": "وضع الدورة",
+    "cycleModeAuto": "تلقائي: بدء الدورة التالية تلقائيًا.",
+    "cycleModeConfirm": "تأكيد: السؤال قبل بدء الدورة التالية.",
+    "cycleModeSingle": "فردي: التوقف بعد دورة واحدة.",
+    "soundLabel": "إشعارات صوتية",
+    "browserNotificationLabel": "إشعارات المتصفح",
+    "saveButton": "حفظ الإعدادات",
+    "saveSuccess": "تم حفظ الإعدادات بنجاح!"
+  },
+  "themeSettings": {
+    "darkModeLabel": "الوضع الداكن",
+    "themesLabel": "المظاهر",
+    "themeDefault": "افتراضي",
+    "themeOcean": "محيط",
+    "themeForest": "غابة",
+    "themeSunset": "غروب",
+    "themeLavender": "خزامى",
+    "themeMono": "أحادي",
+    "themePink": "وردي",
+    "customColorLabel": "لون مخصص",
+    "primaryColorLabel": "اللون الأساسي"
+  },
+  "taskDetails": {
+    "title": "تفاصيل المهمة",
+    "description": "قم بتحرير تفاصيل مهمتك هنا.",
+    "taskLabel": "المهمة",
+    "emptyTaskError": "لا يمكن أن يكون اسم المهمة فارغًا.",
+    "notesLabel": "ملاحظات",
+    "notesPlaceholder": "أضف تفاصيل أو ملاحظات إضافية...",
+    "assigneeLabel": "مُعين إلى",
+    "priorityLabel": "الأولوية",
+    "priorityPlaceholder": "تحديد الأولوية",
+    "priorityLow": "منخفضة",
+    "priorityMedium": "متوسطة",
+    "priorityHigh": "عالية",
+    "startDateLabel": "تاريخ البدء",
+    "endDateLabel": "تاريخ الانتهاء",
+    "datePlaceholder": "اختر تاريخًا",
+    "tagsLabel": "العلامات",
+    "cancelButton": "إلغاء",
+    "saveButton": "حفظ التغييرات"
+  },
+  "stats": {
+    "title": "الإحصائيات",
+    "today": "اليوم",
+    "streak": "سلسلة",
+    "total": "المجموع",
+    "focus": "تركيز",
+    "resetTitle": "إعادة تعيين الإحصائيات؟",
+    "resetDescription": "سيؤدي هذا إلى إعادة تعيين عدد جلسات بومودورو ووقت التركيز. لا يمكن التراجع عن هذا الإجراء.",
+    "resetConfirm": "نعم، إعادة تعيين"
   }
 }

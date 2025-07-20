@@ -87,5 +87,88 @@
     "title": "Ma Journée",
     "description": "Tâches prévues pour aujourd'hui.",
     "empty": "Aucune tâche pour aujourd'hui. Profitez de votre journée !"
+  },
+  "settings": {
+    "title": "Paramètres",
+    "backToApp": "Retour à l'app",
+    "pomodoro": {
+      "title": "Pomodoro",
+      "description": "Ajustez vos temps de concentration et de pause."
+    },
+    "appearance": {
+      "title": "Apparence",
+      "description": "Personnalisez les couleurs et le thème de l'application."
+    }
+  },
+  "profile": {
+    "title": "Mon Profil",
+    "description": "Mettez à jour vos informations personnelles.",
+    "emailLabel": "E-mail",
+    "usernameLabel": "Nom d'utilisateur",
+    "usernameMinChars": "Le nom d'utilisateur doit comporter au moins 3 caractères.",
+    "fullNameLabel": "Nom complet",
+    "fullNameMinChars": "Le nom complet doit comporter au moins 3 caractères.",
+    "submitButton": "Enregistrer les modifications",
+    "submitButtonLoading": "Enregistrement...",
+    "backToPomodoro": "Retour à Pomodoro",
+    "loadError": "Erreur lors du chargement du profil.",
+    "updateSuccess": "Profil mis à jour avec succès !"
+  },
+  "pomodoroSettings": {
+    "durationLabel": "Durée du Minuteur (minutes)",
+    "pomodoroLabel": "Pomodoro",
+    "shortBreakLabel": "Pause Courte",
+    "longBreakLabel": "Pause Longue",
+    "cycleModeLabel": "Mode de Cycle",
+    "cycleModeAuto": "Automatique : Démarrer le cycle suivant automatiquement.",
+    "cycleModeConfirm": "Confirmer : Demander avant de démarrer le cycle suivant.",
+    "cycleModeSingle": "Unique : Arrêter après un cycle.",
+    "soundLabel": "Notifications Sonores",
+    "browserNotificationLabel": "Notifications du Navigateur",
+    "saveButton": "Enregistrer les Paramètres",
+    "saveSuccess": "Paramètres enregistrés avec succès !"
+  },
+  "themeSettings": {
+    "darkModeLabel": "Mode Sombre",
+    "themesLabel": "Thèmes",
+    "themeDefault": "Défaut",
+    "themeOcean": "Océan",
+    "themeForest": "Forêt",
+    "themeSunset": "Coucher de soleil",
+    "themeLavender": "Lavande",
+    "themeMono": "Mono",
+    "themePink": "Rose",
+    "customColorLabel": "Couleur Personnalisée",
+    "primaryColorLabel": "Couleur Primaire"
+  },
+  "taskDetails": {
+    "title": "Détails de la Tâche",
+    "description": "Modifiez les détails de votre tâche ici.",
+    "taskLabel": "Tâche",
+    "emptyTaskError": "Le nom de la tâche ne peut pas être vide.",
+    "notesLabel": "Notes",
+    "notesPlaceholder": "Ajoutez des détails ou des notes supplémentaires...",
+    "assigneeLabel": "Assigné à",
+    "priorityLabel": "Priorité",
+    "priorityPlaceholder": "Définir la priorité",
+    "priorityLow": "Basse",
+    "priorityMedium": "Moyenne",
+    "priorityHigh": "Élevée",
+    "startDateLabel": "Date de Début",
+    "endDateLabel": "Date de Fin",
+    "datePlaceholder": "Choisissez une date",
+    "tagsLabel": "Étiquettes",
+    "cancelButton": "Annuler",
+    "saveButton": "Enregistrer les modifications"
+  },
+  "stats": {
+    "title": "Statistiques",
+    "today": "Aujourd'hui",
+    "streak": "Série",
+    "total": "Total",
+    "focus": "Concentration",
+    "resetTitle": "Réinitialiser les statistiques ?",
+    "resetDescription": "Cela réinitialisera vos comptes Pomodoro et votre temps de concentration. Cette action est irréversible.",
+    "resetConfirm": "Oui, réinitialiser"
   }
 }

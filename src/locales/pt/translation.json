@@ -87,5 +87,88 @@
     "title": "Meu Dia",
     "description": "Tarefas agendadas para hoje.",
     "empty": "Nenhuma tarefa para hoje. Aproveite o dia!"
+  },
+  "settings": {
+    "title": "Configurações",
+    "backToApp": "Voltar ao app",
+    "pomodoro": {
+      "title": "Pomodoro",
+      "description": "Ajuste seus tempos de foco e pausa."
+    },
+    "appearance": {
+      "title": "Aparência",
+      "description": "Personalize as cores e o tema do aplicativo."
+    }
+  },
+  "profile": {
+    "title": "Meu Perfil",
+    "description": "Atualize suas informações pessoais.",
+    "emailLabel": "E-mail",
+    "usernameLabel": "Nome de usuário",
+    "usernameMinChars": "O nome de usuário deve ter pelo menos 3 caracteres.",
+    "fullNameLabel": "Nome Completo",
+    "fullNameMinChars": "O nome completo deve ter pelo menos 3 caracteres.",
+    "submitButton": "Salvar Alterações",
+    "submitButtonLoading": "Salvando...",
+    "backToPomodoro": "Voltar para o Pomodoro",
+    "loadError": "Erro ao carregar o perfil.",
+    "updateSuccess": "Perfil atualizado com sucesso!"
+  },
+  "pomodoroSettings": {
+    "durationLabel": "Duração do Timer (minutos)",
+    "pomodoroLabel": "Pomodoro",
+    "shortBreakLabel": "Pausa Curta",
+    "longBreakLabel": "Pausa Longa",
+    "cycleModeLabel": "Modo de Ciclo",
+    "cycleModeAuto": "Automático: Iniciar próximo ciclo automaticamente.",
+    "cycleModeConfirm": "Confirmar: Perguntar antes de iniciar o próximo ciclo.",
+    "cycleModeSingle": "Único: Parar após um ciclo.",
+    "soundLabel": "Notificações Sonoras",
+    "browserNotificationLabel": "Notificações do Navegador",
+    "saveButton": "Salvar Configurações",
+    "saveSuccess": "Configurações salvas com sucesso!"
+  },
+  "themeSettings": {
+    "darkModeLabel": "Modo Escuro",
+    "themesLabel": "Temas",
+    "themeDefault": "Padrão",
+    "themeOcean": "Oceano",
+    "themeForest": "Floresta",
+    "themeSunset": "Pôr do Sol",
+    "themeLavender": "Lavanda",
+    "themeMono": "Mono",
+    "themePink": "Rosa",
+    "customColorLabel": "Cor Personalizada",
+    "primaryColorLabel": "Cor Primária"
+  },
+  "taskDetails": {
+    "title": "Detalhes da Tarefa",
+    "description": "Edite os detalhes da sua tarefa aqui.",
+    "taskLabel": "Tarefa",
+    "emptyTaskError": "O nome da tarefa não pode estar vazio.",
+    "notesLabel": "Notas",
+    "notesPlaceholder": "Adicione detalhes ou notas extras...",
+    "assigneeLabel": "Responsável",
+    "priorityLabel": "Prioridade",
+    "priorityPlaceholder": "Definir prioridade",
+    "priorityLow": "Baixa",
+    "priorityMedium": "Média",
+    "priorityHigh": "Alta",
+    "startDateLabel": "Data de Início",
+    "endDateLabel": "Data de Fim",
+    "datePlaceholder": "Escolha uma data",
+    "tagsLabel": "Etiquetas",
+    "cancelButton": "Cancelar",
+    "saveButton": "Salvar Alterações"
+  },
+  "stats": {
+    "title": "Estatísticas",
+    "today": "Hoje",
+    "streak": "Sequência",
+    "total": "Total",
+    "focus": "Foco",
+    "resetTitle": "Zerar Estatísticas?",
+    "resetDescription": "Isso irá zerar suas contagens de Pomodoros e tempo de foco. Esta ação não pode ser desfeita.",
+    "resetConfirm": "Sim, zerar"
   }
 }

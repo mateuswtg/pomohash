@@ -31,7 +31,7 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
   const { t } = useTranslation();
 
   const taskDetailsSchema = z.object({
-    text: z.string().min(1, t('taskDetailsDialog.emptyTaskError')),
+    text: z.string().min(1, t('taskDetails.emptyTaskError')),
     notes: z.string().optional(),
     start_date: z.date().optional().nullable(),
     end_date: z.date().optional().nullable(),
@@ -70,24 +70,24 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent className="sm:max-w-[625px]">
         <DialogHeader>
-          <DialogTitle>{t('taskDetailsDialog.title')}</DialogTitle>
+          <DialogTitle>{t('taskDetails.title')}</DialogTitle>
           <DialogDescription>
-            {t('taskDetailsDialog.description')}
+            {t('taskDetails.description')}
           </DialogDescription>
         </DialogHeader>
         <form id="task-details-form" onSubmit={handleSubmit(onSubmit)} className="space-y-4 py-4">
           <div className="grid gap-2">
-            <Label htmlFor="text">{t('taskDetailsDialog.taskLabel')}</Label>
+            <Label htmlFor="text">{t('taskDetails.taskLabel')}</Label>
             <Input id="text" {...register('text')} />
             {errors.text && <p className="text-sm text-red-500">{errors.text.message}</p>}
           </div>
           <div className="grid gap-2">
-            <Label htmlFor="notes">{t('taskDetailsDialog.notesLabel')}</Label>
-            <Textarea id="notes" {...register('notes')} placeholder={t('taskDetailsDialog.notesPlaceholder')} />
+            <Label htmlFor="notes">{t('taskDetails.notesLabel')}</Label>
+            <Textarea id="notes" {...register('notes')} placeholder={t('taskDetails.notesPlaceholder')} />
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="grid gap-2">
-              <Label>{t('taskDetailsDialog.assigneeLabel')}</Label>
+              <Label>{t('taskDetails.assigneeLabel')}</Label>
               <Controller
                 control={control}
                 name="assignee_id"
@@ -101,19 +101,19 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
               />
             </div>
             <div className="grid gap-2">
-              <Label>{t('taskDetailsDialog.priorityLabel')}</Label>
+              <Label>{t('taskDetails.priorityLabel')}</Label>
               <Controller
                 control={control}
                 name="priority"
                 render={({ field }) => (
                   <Select onValueChange={field.onChange} defaultValue={field.value || undefined}>
                     <SelectTrigger>
-                      <SelectValue placeholder={t('taskDetailsDialog.priorityPlaceholder')} />
+                      <SelectValue placeholder={t('taskDetails.priorityPlaceholder')} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="low">{t('taskDetailsDialog.priorityLow')}</SelectItem>
-                      <SelectItem value="medium">{t('taskDetailsDialog.priorityMedium')}</SelectItem>
-                      <SelectItem value="high">{t('taskDetailsDialog.priorityHigh')}</SelectItem>
+                      <SelectItem value="low">{t('taskDetails.priorityLow')}</SelectItem>
+                      <SelectItem value="medium">{t('taskDetails.priorityMedium')}</SelectItem>
+                      <SelectItem value="high">{t('taskDetails.priorityHigh')}</SelectItem>
                     </SelectContent>
                   </Select>
                 )}
@@ -122,7 +122,7 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="grid gap-2">
-              <Label>{t('taskDetailsDialog.startDateLabel')}</Label>
+              <Label>{t('taskDetails.startDateLabel')}</Label>
               <Controller
                 control={control}
                 name="start_date"
@@ -131,7 +131,7 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
                     <PopoverTrigger asChild>
                       <Button variant={"outline"} className={cn("w-full justify-start text-left font-normal", !field.value && "text-muted-foreground")}>
                         <CalendarIcon className="mr-2 h-4 w-4" />
-                        {field.value ? format(field.value, "dd/MM/yy") : <span>{t('taskDetailsDialog.datePlaceholder')}</span>}
+                        {field.value ? format(field.value, "dd/MM/yy") : <span>{t('taskDetails.datePlaceholder')}</span>}
                       </Button>
                     </PopoverTrigger>
                     <PopoverContent className="w-auto p-0"><Calendar mode="single" selected={field.value || undefined} onSelect={field.onChange} initialFocus /></PopoverContent>
@@ -140,7 +140,7 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
               />
             </div>
             <div className="grid gap-2">
-              <Label>{t('taskDetailsDialog.endDateLabel')}</Label>
+              <Label>{t('taskDetails.endDateLabel')}</Label>
               <Controller
                 control={control}
                 name="end_date"
@@ -149,7 +149,7 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
                     <PopoverTrigger asChild>
                       <Button variant={"outline"} className={cn("w-full justify-start text-left font-normal", !field.value && "text-muted-foreground")}>
                         <CalendarIcon className="mr-2 h-4 w-4" />
-                        {field.value ? format(field.value, "dd/MM/yy") : <span>{t('taskDetailsDialog.datePlaceholder')}</span>}
+                        {field.value ? format(field.value, "dd/MM/yy") : <span>{t('taskDetails.datePlaceholder')}</span>}
                       </Button>
                     </PopoverTrigger>
                     <PopoverContent className="w-auto p-0"><Calendar mode="single" selected={field.value || undefined} onSelect={field.onChange} initialFocus /></PopoverContent>
@@ -162,7 +162,7 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
             <>
               <Separator className="my-4" />
               <div className="space-y-2">
-                  <Label>{t('taskDetailsDialog.tagsLabel')}</Label>
+                  <Label>{t('taskDetails.tagsLabel')}</Label>
                   <TagManager 
                       taskId={task.id}
                       listId={task.list_id}
@@ -174,8 +174,8 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
           )}
         </form>
         <DialogFooter>
-          <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>{t('taskDetailsDialog.cancelButton')}</Button>
-          <Button type="submit" form="task-details-form">{t('taskDetailsDialog.saveButton')}</Button>
+          <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>{t('taskDetails.cancelButton')}</Button>
+          <Button type="submit" form="task-details-form">{t('taskDetails.saveButton')}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

@@ -87,5 +87,88 @@
     "title": "मेरा दिन",
     "description": "आज के लिए निर्धारित कार्य।",
     "empty": "आज के लिए कोई कार्य नहीं। अपने दिन का आनंद लें!"
+  },
+  "settings": {
+    "title": "सेटिंग्स",
+    "backToApp": "ऐप पर वापस जाएं",
+    "pomodoro": {
+      "title": "पोमोडोरो",
+      "description": "अपने फोकस और ब्रेक के समय को समायोजित करें।"
+    },
+    "appearance": {
+      "title": "दिखावट",
+      "description": "ऐप के रंग और थीम को अनुकूलित करें।"
+    }
+  },
+  "profile": {
+    "title": "मेरी प्रोफ़ाइल",
+    "description": "अपनी व्यक्तिगत जानकारी अपडेट करें।",
+    "emailLabel": "ईमेल",
+    "usernameLabel": "उपयोगकर्ता नाम",
+    "usernameMinChars": "उपयोगकर्ता नाम कम से कम 3 अक्षर का होना चाहिए।",
+    "fullNameLabel": "पूरा नाम",
+    "fullNameMinChars": "पूरा नाम कम से कम 3 अक्षर का होना चाहिए।",
+    "submitButton": "बदलाव सहेजें",
+    "submitButtonLoading": "सहेज रहा है...",
+    "backToPomodoro": "पोमोडोरो पर वापस जाएं",
+    "loadError": "प्रोफ़ाइल लोड करने में त्रुटि।",
+    "updateSuccess": "प्रोफ़ाइल सफलतापूर्वक अपडेट की गई!"
+  },
+  "pomodoroSettings": {
+    "durationLabel": "टाइमर अवधि (मिनट)",
+    "pomodoroLabel": "पोमोडोरो",
+    "shortBreakLabel": "छोटा ब्रेक",
+    "longBreakLabel": "लंबा ब्रेक",
+    "cycleModeLabel": "चक्र मोड",
+    "cycleModeAuto": "स्वचालित: अगला चक्र स्वचालित रूप से शुरू करें।",
+    "cycleModeConfirm": "पुष्टि करें: अगला चक्र शुरू करने से पहले पूछें।",
+    "cycleModeSingle": "एकल: एक चक्र के बाद रुकें।",
+    "soundLabel": "ध्वनि सूचनाएं",
+    "browserNotificationLabel": "ब्राउज़र सूचनाएं",
+    "saveButton": "सेटिंग्स सहेजें",
+    "saveSuccess": "सेटिंग्स सफलतापूर्वक सहेजी गईं!"
+  },
+  "themeSettings": {
+    "darkModeLabel": "डार्क मोड",
+    "themesLabel": "थीम",
+    "themeDefault": "डिफ़ॉल्ट",
+    "themeOcean": "महासागर",
+    "themeForest": "जंगल",
+    "themeSunset": "सूर्यास्त",
+    "themeLavender": "लैवेंडर",
+    "themeMono": "मोनो",
+    "themePink": "गुलाबी",
+    "customColorLabel": "कस्टम रंग",
+    "primaryColorLabel": "प्राथमिक रंग"
+  },
+  "taskDetails": {
+    "title": "कार्य विवरण",
+    "description": "यहां अपने कार्य विवरण संपादित करें।",
+    "taskLabel": "कार्य",
+    "emptyTaskError": "कार्य का नाम खाली नहीं हो सकता।",
+    "notesLabel": "नोट्स",
+    "notesPlaceholder": "अतिरिक्त विवरण या नोट्स जोड़ें...",
+    "assigneeLabel": "सौंपा गया",
+    "priorityLabel": "प्राथमिकता",
+    "priorityPlaceholder": "प्राथमिकता निर्धारित करें",
+    "priorityLow": "कम",
+    "priorityMedium": "मध्यम",
+    "priorityHigh": "उच्च",
+    "startDateLabel": "प्रारंभ तिथि",
+    "endDateLabel": "अंतिम तिथि",
+    "datePlaceholder": "एक तारीख चुनें",
+    "tagsLabel": "टैग",
+    "cancelButton": "रद्द करें",
+    "saveButton": "बदलाव सहेजें"
+  },
+  "stats": {
+    "title": "आँकड़े",
+    "today": "आज",
+    "streak": "सिलसिला",
+    "total": "कुल",
+    "focus": "फोकस",
+    "resetTitle": "आँकड़े रीसेट करें?",
+    "resetDescription": "यह आपके पोमोडोरो की गिनती और फोकस समय को रीसेट कर देगा। यह क्रिया पूर्ववत नहीं की जा सकती।",
+    "resetConfirm": "हाँ, रीसेट करें"
   }
 }

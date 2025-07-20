@@ -11,6 +11,13 @@ interface PomodoroStats {
   lastSessionDate: string;
 }
 
+const initialStats: PomodoroStats = {
+  totalPomodoros: 0,
+  totalFocusTime: 0,
+  streak: 0,
+  lastSessionDate: new Date().toDateString(),
+};
+
 interface PomodoroContextType {
   time: number;
   mode: Mode;
@@ -24,6 +31,7 @@ interface PomodoroContextType {
   setIsNextActionDialogOpen: (isOpen: boolean) => void;
   formatTime: (seconds: number) => string;
   resetSession: () => void;
+  resetStats: () => void;
 }
 
 const PomodoroContext = createContext<PomodoroContextType | undefined>(undefined);
@@ -43,12 +51,7 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
   const [time, setTime] = useState(settings.pomodoro * 60);
   const [pomodoros, setPomodoros] = useState(0);
   const [isNextActionDialogOpen, setIsNextActionDialogOpen] = useState(false);
-  const [stats, setStats] = useLocalStorage<PomodoroStats>('pomodoro-stats', {
-    totalPomodoros: 0,
-    totalFocusTime: 0,
-    streak: 0,
-    lastSessionDate: new Date().toDateString(),
-  });
+  const [stats, setStats] = useLocalStorage<PomodoroStats>('pomodoro-stats', initialStats);
 
   const workerRef = useRef<Worker | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -165,13 +168,18 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
     setTime(settings.pomodoro * 60);
   }, [settings.pomodoro, mode, commitFocusTime]);
 
+  const resetStats = useCallback(() => {
+    setStats(initialStats);
+    setPomodoros(0);
+  }, [setStats]);
+
   const formatTime = useCallback((seconds: number) => {
     const mins = Math.floor(seconds / 60);
     const secs = seconds % 60;
     return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
   }, []);
 
-  const value = { time, mode, isActive, pomodoros, stats, isNextActionDialogOpen, toggleTimer, switchMode, handleSelectNextAction, setIsNextActionDialogOpen, formatTime, resetSession };
+  const value = { time, mode, isActive, pomodoros, stats, isNextActionDialogOpen, toggleTimer, switchMode, handleSelectNextAction, setIsNextActionDialogOpen, formatTime, resetSession, resetStats };
 
   return <PomodoroContext.Provider value={value}>{children}</PomodoroContext.Provider>;
 }
