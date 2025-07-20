@@ -1,62 +1,33 @@
-import { useState } from 'react';
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
-import { Check, HelpCircle } from 'lucide-react';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { useSettings } from '@/context/SettingsContext';
-import { useTranslation } from 'react-i18next';
+import { Users } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export function PomodoroInfo() {
   const { t } = useTranslation();
-  const { applyRecommendedSettings } = useSettings();
-  const [isApplied, setIsApplied] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
-
-  const handleApply = () => {
-    applyRecommendedSettings();
-    setIsApplied(true);
-  };
-
-  const handleClose = () => {
-    setIsOpen(false);
-    setTimeout(() => setIsApplied(false), 300);
-  };
 
   return (
-    <Popover open={isOpen} onOpenChange={setIsOpen}>
+    <Popover>
       <PopoverTrigger asChild>
         <Button variant="ghost" size="icon">
-          <HelpCircle className="h-5 w-5" />
+          <Users className="h-5 w-5" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-96" align="end">
-        <div className="p-1">
-            <div className="space-y-2 mb-4">
-                <h4 className="font-medium leading-none">{t('pomodoroInfo.title')}</h4>
-                <p className="text-sm text-muted-foreground">
-                  {t('pomodoroInfo.description')}
-                </p>
-            </div>
-            <div className="prose prose-sm sm:prose-base prose-invert text-foreground/80 max-w-none mb-4">
-                <p>
-                  {t('pomodoroInfo.body')}
-                </p>
-                <ul>
-                  <li><strong>{t('pomodoroInfo.focusItem').split(':')[0]}:</strong>{t('pomodoroInfo.focusItem').split(':')[1]}</li>
-                  <li><strong>{t('pomodoroInfo.shortBreakItem').split(':')[0]}:</strong>{t('pomodoroInfo.shortBreakItem').split(':')[1]}</li>
-                  <li><strong>{t('pomodoroInfo.longBreakItem').split(':')[0]}:</strong>{t('pomodoroInfo.longBreakItem').split(':')[1]}</li>
-                </ul>
-            </div>
-            <div className="flex flex-col sm:flex-row sm:justify-between gap-2 pt-4 border-t">
-                <Button 
-                onClick={handleApply} 
-                variant={isApplied ? "default" : "outline"}
-                className={`transition-colors ${isApplied ? 'bg-green-600 hover:bg-green-700' : ''}`}
-                >
-                {isApplied && <Check className="mr-2 h-4 w-4" />}
-                {isApplied ? t('pomodoroInfo.appliedButton') : t('pomodoroInfo.applyButton')}
-                </Button>
-                <Button onClick={handleClose}>{t('pomodoroInfo.closeButton')}</Button>
-            </div>
+      <PopoverContent className="w-80" align="end">
+        <div className="grid gap-4">
+          <div className="space-y-2">
+            <h4 className="font-medium leading-none">{t('pomodoroInfo.title')}</h4>
+            <p className="text-sm text-muted-foreground">
+              {t('pomodoroInfo.description')}
+            </p>
+          </div>
+          <div className="grid gap-2">
+            <h5 className="font-medium">{t('pomodoroInfo.shortcuts.title')}</h5>
+            <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
+              <li><span className="font-semibold">{t('pomodoroInfo.shortcuts.spacebar.key')}</span> - {t('pomodoroInfo.shortcuts.spacebar.action')}</li>
+              <li><span className="font-semibold">{t('pomodoroInfo.shortcuts.n.key')}</span> - {t('pomodoroInfo.shortcuts.n.action')}</li>
+            </ul>
+          </div>
         </div>
       </PopoverContent>
     </Popover>
