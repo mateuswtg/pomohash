@@ -22,6 +22,15 @@ interface Invitation {
   inviter_username: string;
 }
 
+const broadcastUpdate = () => {
+  const channel = supabase.channel('realtime-app');
+  channel.send({
+    type: 'broadcast',
+    event: 'update',
+    payload: { message: 'A change occurred' },
+  });
+};
+
 export function Notifications() {
   const { t } = useTranslation();
   const { user } = useAuth();
@@ -96,13 +105,7 @@ export function Notifications() {
     } else {
       showSuccess(accept ? t('notifications.successAccepted') : t('notifications.successDeclined'));
       setInvitations(invs => invs.filter(i => i.id !== invitation.id));
-      if (accept) {
-        supabase.channel('realtime-app').send({
-          type: 'broadcast',
-          event: 'refetch-all',
-          payload: { message: 'A user joined a list' },
-        });
-      }
+      broadcastUpdate();
     }
   };
 

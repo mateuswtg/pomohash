@@ -21,6 +21,15 @@ interface ListMembersManagerProps {
   onListUpdate: () => void;
 }
 
+const broadcastUpdate = () => {
+  const channel = supabase.channel('realtime-app');
+  channel.send({
+    type: 'broadcast',
+    event: 'update',
+    payload: { message: 'A change occurred' },
+  });
+};
+
 export function ListMembersManager({ list, onClose, onListUpdate }: ListMembersManagerProps) {
   const { t } = useTranslation();
   const { user: currentUser } = useAuth();
@@ -53,6 +62,7 @@ export function ListMembersManager({ list, onClose, onListUpdate }: ListMembersM
     } else {
       showSuccess(t('listMembersManager.successRemoveMember'));
       fetchMembers(); // Refresh the list
+      broadcastUpdate();
     }
   };
 
@@ -64,6 +74,7 @@ export function ListMembersManager({ list, onClose, onListUpdate }: ListMembersM
       showError(t('listMembersManager.errorLeaveList'));
     } else {
       showSuccess(t('listMembersManager.successLeaveList'));
+      broadcastUpdate();
       onListUpdate();
       onClose();
     }
