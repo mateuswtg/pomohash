@@ -57,7 +57,7 @@ const UpdatePassword = () => {
           <CardHeader>
             <div className="text-center mb-4">
               <Link to="/" className="text-3xl font-bold text-primary">
-                Pomodoro
+                Pomo#
               </Link>
             </div>
             <CardTitle className="text-center text-2xl font-bold text-foreground">{t('updatePassword.title')}</CardTitle>

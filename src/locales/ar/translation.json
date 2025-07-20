@@ -32,7 +32,7 @@
   },
   "pomodoro": {
     "tabs": {
-      "pomodoro": "بومودورو",
+      "pomodoro": "عمل",
       "shortBreak": "استراحة قصيرة",
       "longBreak": "استراحة طويلة"
     },
@@ -128,7 +128,7 @@
     "fullNameMinChars": "يجب أن يتكون الاسم الكامل من 3 أحرف على الأقل.",
     "submitButton": "حفظ التغييرات",
     "submitButtonLoading": "جارٍ الحفظ...",
-    "backToPomodoro": "العودة إلى بومودورو",
+    "backToPomodoro": "العودة إلى Pomo#",
     "loadError": "خطأ في تحميل الملف الشخصي.",
     "updateSuccess": "تم تحديث الملف الشخصي بنجاح!"
   },

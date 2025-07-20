@@ -32,7 +32,7 @@
   },
   "pomodoro": {
     "tabs": {
-      "pomodoro": "पोमोडोरो",
+      "pomodoro": "काम",
       "shortBreak": "छोटा ब्रेक",
       "longBreak": "लंबा ब्रेक"
     },
@@ -128,7 +128,7 @@
     "fullNameMinChars": "पूरा नाम कम से कम 3 अक्षर का होना चाहिए।",
     "submitButton": "बदलाव सहेजें",
     "submitButtonLoading": "सहेज रहा है...",
-    "backToPomodoro": "पोमोडोरो पर वापस जाएं",
+    "backToPomodoro": "Pomo# पर वापस जाएं",
     "loadError": "प्रोफ़ाइल लोड करने में त्रुटि।",
     "updateSuccess": "प्रोफ़ाइल सफलतापूर्वक अपडेट की गई!"
   },

@@ -32,7 +32,7 @@
   },
   "pomodoro": {
     "tabs": {
-      "pomodoro": "Помодоро",
+      "pomodoro": "Работа",
       "shortBreak": "Короткий перерыв",
       "longBreak": "Длинный перерыв"
     },
@@ -128,7 +128,7 @@
     "fullNameMinChars": "Полное имя должно содержать не менее 3 символов.",
     "submitButton": "Сохранить изменения",
     "submitButtonLoading": "Сохранение...",
-    "backToPomodoro": "Вернуться к Помодоро",
+    "backToPomodoro": "Вернуться к Pomo#",
     "loadError": "Ошибка загрузки профиля.",
     "updateSuccess": "Профиль успешно обновлен!"
   },

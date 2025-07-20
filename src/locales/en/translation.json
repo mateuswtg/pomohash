@@ -32,7 +32,7 @@
   },
   "pomodoro": {
     "tabs": {
-      "pomodoro": "Pomodoro",
+      "pomodoro": "Work",
       "shortBreak": "Short Break",
       "longBreak": "Long Break"
     },
@@ -128,7 +128,7 @@
     "fullNameMinChars": "Full name must be at least 3 characters.",
     "submitButton": "Save Changes",
     "submitButtonLoading": "Saving...",
-    "backToPomodoro": "Back to Pomodoro",
+    "backToPomodoro": "Back to Pomo#",
     "loadError": "Error loading profile.",
     "updateSuccess": "Profile updated successfully!"
   },

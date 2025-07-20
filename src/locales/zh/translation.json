@@ -32,7 +32,7 @@
   },
   "pomodoro": {
     "tabs": {
-      "pomodoro": "番茄钟",
+      "pomodoro": "工作",
       "shortBreak": "短暂休息",
       "longBreak": "长时间休息"
     },
@@ -128,7 +128,7 @@
     "fullNameMinChars": "全名必须至少包含3个字符。",
     "submitButton": "保存更改",
     "submitButtonLoading": "保存中...",
-    "backToPomodoro": "返回番茄钟",
+    "backToPomodoro": "返回 Pomo#",
     "loadError": "加载个人资料时出错。",
     "updateSuccess": "个人资料更新成功！"
   },
