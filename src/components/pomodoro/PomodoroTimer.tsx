@@ -1,10 +1,11 @@
 import { usePomodoro } from '@/context/PomodoroContext';
 import { Button } from '../ui/button';
-import { Play, Pause, RotateCcw } from 'lucide-react';
+import { Play, Pause, RotateCcw, BarChart3 } from 'lucide-react';
 import { Tabs, TabsList, TabsTrigger } from '../ui/tabs';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { AnimatedDigit } from './AnimatedDigit';
+import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover';
 
 export function PomodoroTimer() {
   const { t } = useTranslation();
@@ -12,6 +13,8 @@ export function PomodoroTimer() {
     time,
     mode,
     isActive,
+    pomodoros,
+    stats,
     switchMode,
     toggleTimer,
     resetSession,
@@ -44,7 +47,7 @@ export function PomodoroTimer() {
         <AnimatedDigit digit={seconds[1]} />
       </div>
       
-      <div className="flex items-center gap-4">
+      <div className="flex items-center justify-center gap-4 w-full">
         <Button size="lg" variant="secondary" onClick={resetSession} className="w-28">
           <RotateCcw className="mr-2 h-4 w-4" />
           {t('pomodoro.resetButton')}
@@ -60,6 +63,36 @@ export function PomodoroTimer() {
             </>
           )}
         </Button>
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button size="icon" variant="ghost" className="h-12 w-12">
+              <BarChart3 className="h-6 w-6" />
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent className="w-64" align="end">
+            <div className="space-y-3">
+              <h4 className="font-semibold text-sm">Estatísticas</h4>
+              <div className="grid grid-cols-2 gap-3 text-sm">
+                <div className="text-center p-2 bg-muted/50 rounded">
+                  <div className="font-bold text-lg text-primary">{pomodoros}</div>
+                  <div className="text-xs text-muted-foreground">Hoje</div>
+                </div>
+                <div className="text-center p-2 bg-muted/50 rounded">
+                  <div className="font-bold text-lg text-green-600">{stats.streak}</div>
+                  <div className="text-xs text-muted-foreground">Sequência</div>
+                </div>
+                <div className="text-center p-2 bg-muted/50 rounded">
+                  <div className="font-bold text-lg text-blue-600">{stats.totalPomodoros}</div>
+                  <div className="text-xs text-muted-foreground">Total</div>
+                </div>
+                <div className="text-center p-2 bg-muted/50 rounded">
+                  <div className="font-bold text-lg text-purple-600">{Math.round(stats.totalFocusTime / 60)}h</div>
+                  <div className="text-xs text-muted-foreground">Foco</div>
+                </div>
+              </div>
+            </div>
+          </PopoverContent>
+        </Popover>
       </div>
     </motion.div>
   );

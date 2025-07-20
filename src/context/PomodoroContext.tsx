@@ -132,8 +132,8 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
     setIsActive(false);
     setPomodoros(0);
     setMode('pomodoro');
-    setTime(getDuration('pomodoro'));
-  }, [getDuration]);
+    setTime(settings.pomodoro * 60);
+  }, [settings.pomodoro]);
 
   const formatTime = useCallback((seconds: number) => {
     const mins = Math.floor(seconds / 60);
