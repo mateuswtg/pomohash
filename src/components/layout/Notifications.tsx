@@ -45,6 +45,8 @@ export function Notifications() {
   useEffect(() => {
     if (!user) return;
 
+    const channel = supabase.channel('realtime-app');
+    
     const handleInviteChange = (payload: any) => {
       fetchInvitations();
       if (payload.eventType === 'INSERT') {
@@ -52,8 +54,7 @@ export function Notifications() {
       }
     };
 
-    const invitationsChannel = supabase
-      .channel('public:list_invitations')
+    const invitationsSubscription = channel
       .on(
         'postgres_changes',
         {
@@ -67,7 +68,7 @@ export function Notifications() {
       .subscribe();
 
     return () => {
-      supabase.removeChannel(invitationsChannel);
+      supabase.removeChannel(channel);
     };
   }, [user, fetchInvitations, t]);
 
@@ -96,10 +97,10 @@ export function Notifications() {
       showSuccess(accept ? t('notifications.successAccepted') : t('notifications.successDeclined'));
       setInvitations(invs => invs.filter(i => i.id !== invitation.id));
       if (accept) {
-        supabase.channel('public-db-changes').send({
+        supabase.channel('realtime-app').send({
           type: 'broadcast',
-          event: 'list-joined',
-          payload: { listId: invitation.list_id },
+          event: 'refetch-all',
+          payload: { message: 'A user joined a list' },
         });
       }
     }

@@ -60,10 +60,10 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
   }, [user, setLists, activeListId, setActiveListId, hasInitialized]);
 
   const broadcastUpdate = useCallback((listId: string) => {
-    const channel = supabase.channel(`list-${listId}`);
+    const channel = supabase.channel('realtime-app');
     channel.send({
       type: 'broadcast',
-      event: 'update',
+      event: `update-list-${listId}`,
       payload: { message: 'list has been updated' },
     });
   }, []);
@@ -155,25 +155,29 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
     const listToDelete = lists.find(l => l.id === listId);
     if (!listToDelete) return;
     const wasActive = activeListId === listId;
+    const oldLists = lists;
+
+    const newLists = lists.filter(l => l.id !== listId);
+    optimisticUpdate(() => newLists);
+    if (wasActive) {
+      setActiveListId(newLists.length > 0 ? newLists[0].id : null);
+    }
+
     if (user) {
       try {
         const { error } = await supabase.from('task_lists').delete().eq('id', listId);
         if (error) throw error;
         showSuccess(`Lista "${listToDelete.name}" excluída.`);
-        if (wasActive) {
-          const remainingLists = lists.filter(l => l.id !== listId);
-          setActiveListId(remainingLists.length > 0 ? remainingLists[0].id : null);
-        }
+        broadcastUpdate(listId);
       } catch (error: any) {
         showError(`Erro ao excluir lista: ${error.message}`);
+        optimisticUpdate(() => oldLists);
+        if (wasActive) setActiveListId(listId);
       }
     } else {
-      const newLists = lists.filter(l => l.id !== listId);
-      setLists(newLists);
-      if (wasActive) setActiveListId(newLists.length > 0 ? newLists[0].id : null);
       showSuccess(`Lista "${listToDelete.name}" excluída.`);
     }
-  }, [lists, activeListId, user, setLists, setActiveListId]);
+  }, [lists, activeListId, user, optimisticUpdate, setActiveListId, broadcastUpdate]);
 
   const handleAddTask = useCallback(async (taskData: Partial<Task> & { text: string }) => {
     if (!activeListId) return;
@@ -320,26 +324,28 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     if (user && hasInitialized) {
-      const channels = lists
-        .filter(list => list.id)
-        .map(list => {
-          return supabase
-            .channel(`list-${list.id}`)
-            .on('broadcast', { event: 'update' }, (payload) => {
-              console.log('Broadcast update received!', payload);
-              fetchLists();
-            })
-            .subscribe(status => {
-              if (status === 'SUBSCRIBED') {
-                console.log(`Subscribed to channel for list ${list.id}`);
-              }
-            });
+      const channel = supabase.channel('realtime-app');
+      
+      lists.forEach(list => {
+        channel.on('broadcast', { event: `update-list-${list.id}` }, (payload) => {
+          console.log(`Broadcast update received for list ${list.id}!`, payload);
+          fetchLists();
         });
+      });
+
+      channel.on('broadcast', { event: 'refetch-all' }, () => {
+        console.log('Broadcast refetch-all received!');
+        fetchLists();
+      });
+
+      channel.subscribe(status => {
+        if (status === 'SUBSCRIBED') {
+          console.log('Realtime channel subscribed!');
+        }
+      });
 
       return () => {
-        channels.forEach(channel => {
-          supabase.removeChannel(channel);
-        });
+        supabase.removeChannel(channel);
       };
     }
   }, [user, hasInitialized, lists, fetchLists]);

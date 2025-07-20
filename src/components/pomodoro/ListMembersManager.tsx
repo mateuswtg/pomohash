@@ -58,11 +58,7 @@ export function ListMembersManager({ list, onClose, onListUpdate }: ListMembersM
 
   const handleLeaveList = async () => {
     if (!currentUser) return;
-    const { error } = await supabase
-      .from('list_members')
-      .delete()
-      .eq('list_id', list.id)
-      .eq('user_id', currentUser.id);
+    const { error } = await supabase.rpc('leave_list', { p_list_id: list.id });
 
     if (error) {
       showError(t('listMembersManager.errorLeaveList'));
