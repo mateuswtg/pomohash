@@ -2,7 +2,7 @@ export interface ListTemplate {
   id: string;
   name: string;
   icon: string;
-  tasks: string[];
+  tasks: { text: string; category?: string }[];
 }
 
 export const listTemplates: ListTemplate[] = [
@@ -11,11 +11,11 @@ export const listTemplates: ListTemplate[] = [
     name: 'Tarefas Diárias',
     icon: '☀️',
     tasks: [
-      'Verificar e-mails e mensagens',
-      'Planejar as 3 principais prioridades do dia',
-      'Fazer uma pausa para o almoço',
-      'Revisar o progresso do dia',
-      'Preparar para o dia seguinte',
+      { text: 'Verificar e-mails e mensagens', category: 'Comunicação' },
+      { text: 'Planejar as 3 principais prioridades do dia', category: 'Planejamento' },
+      { text: 'Fazer uma pausa para o almoço', category: 'Pessoal' },
+      { text: 'Revisar o progresso do dia', category: 'Revisão' },
+      { text: 'Preparar para o dia seguinte', category: 'Planejamento' },
     ],
   },
   {
@@ -23,11 +23,11 @@ export const listTemplates: ListTemplate[] = [
     name: 'Lista de Compras',
     icon: '🛒',
     tasks: [
-      'Frutas e vegetais',
-      'Pães e laticínios',
-      'Carnes e frios',
-      'Produtos de limpeza',
-      'Itens de higiene pessoal',
+      { text: 'Frutas e vegetais', category: 'Hortifruti' },
+      { text: 'Pães e laticínios', category: 'Padaria & Laticínios' },
+      { text: 'Carnes e frios', category: 'Açougue' },
+      { text: 'Produtos de limpeza', category: 'Limpeza' },
+      { text: 'Itens de higiene pessoal', category: 'Higiene' },
     ],
   },
   {
@@ -35,11 +35,11 @@ export const listTemplates: ListTemplate[] = [
     name: 'Plano de Estudos',
     icon: '📚',
     tasks: [
-      'Revisar anotações da aula anterior',
-      'Ler o capítulo 5 do livro de referência',
-      'Resolver a lista de exercícios',
-      'Fazer um resumo dos tópicos estudados',
-      'Preparar flashcards para memorização',
+      { text: 'Revisar anotações da aula anterior', category: 'Revisão' },
+      { text: 'Ler o capítulo 5 do livro de referência', category: 'Leitura' },
+      { text: 'Resolver a lista de exercícios', category: 'Prática' },
+      { text: 'Fazer um resumo dos tópicos estudados', category: 'Revisão' },
+      { text: 'Preparar flashcards para memorização', category: 'Prática' },
     ],
   },
   {
@@ -47,11 +47,11 @@ export const listTemplates: ListTemplate[] = [
     name: 'Rotina de Treino',
     icon: '💪',
     tasks: [
-      'Aquecimento: 10 minutos de cardio leve',
-      'Agachamento: 3 séries de 12 repetições',
-      'Supino: 3 séries de 10 repetições',
-      'Remada: 3 séries de 10 repetições',
-      'Alongamento final',
+      { text: 'Aquecimento: 10 minutos de cardio leve', category: 'Aquecimento' },
+      { text: 'Agachamento: 3 séries de 12 repetições', category: 'Pernas' },
+      { text: 'Supino: 3 séries de 10 repetições', category: 'Peito' },
+      { text: 'Remada: 3 séries de 10 repetições', category: 'Costas' },
+      { text: 'Alongamento final', category: 'Relaxamento' },
     ],
   },
   {
@@ -59,11 +59,11 @@ export const listTemplates: ListTemplate[] = [
     name: 'Pauta da Reunião',
     icon: '👥',
     tasks: [
-      'Abertura e boas-vindas',
-      'Revisão dos resultados do último trimestre',
-      'Discussão sobre o novo projeto X',
-      'Brainstorm de ideias para o próximo trimestre',
-      'Definição dos próximos passos e responsáveis',
+      { text: 'Abertura e boas-vindas', category: 'Introdução' },
+      { text: 'Revisão dos resultados do último trimestre', category: 'Análise' },
+      { text: 'Discussão sobre o novo projeto X', category: 'Projetos' },
+      { text: 'Brainstorm de ideias para o próximo trimestre', category: 'Planejamento' },
+      { text: 'Definição dos próximos passos e responsáveis', category: 'Ações' },
     ],
   },
   {
@@ -71,11 +71,11 @@ export const listTemplates: ListTemplate[] = [
     name: 'Planejamento de Viagem',
     icon: '✈️',
     tasks: [
-      'Comprar passagens aéreas',
-      'Reservar acomodação',
-      'Montar roteiro de passeios',
-      'Verificar documentação necessária',
-      'Fazer as malas',
+      { text: 'Comprar passagens aéreas', category: 'Transporte' },
+      { text: 'Reservar acomodação', category: 'Hospedagem' },
+      { text: 'Montar roteiro de passeios', category: 'Roteiro' },
+      { text: 'Verificar documentação necessária', category: 'Documentos' },
+      { text: 'Fazer as malas', category: 'Bagagem' },
     ],
   },
   {
@@ -83,11 +83,11 @@ export const listTemplates: ListTemplate[] = [
     name: 'Livros para Ler',
     icon: '📖',
     tasks: [
-      'Duna - Frank Herbert',
-      'O Guia do Mochileiro das Galáxias - Douglas Adams',
-      'China, socialismo do século XXI - Elias Jabbour',
-      'Cem Anos de Solidão - Gabriel García Márquez',
-      'O Senhor dos Anéis - J.R.R. Tolkien',
+      { text: 'Duna - Frank Herbert', category: 'Ficção Científica' },
+      { text: 'O Guia do Mochileiro das Galáxias - Douglas Adams', category: 'Comédia' },
+      { text: 'China, socialismo do século XXI - Elias Jabbour', category: 'Não-Ficção' },
+      { text: 'Cem Anos de Solidão - Gabriel García Márquez', category: 'Realismo Mágico' },
+      { text: 'O Senhor dos Anéis - J.R.R. Tolkien', category: 'Fantasia' },
     ],
   },
   {
@@ -95,11 +95,11 @@ export const listTemplates: ListTemplate[] = [
     name: 'Tarefas de Casa',
     icon: '🏠',
     tasks: [
-      'Lavar a louça',
-      'Limpar o chão da cozinha',
-      'Trocar a roupa de cama',
-      'Lavar roupas',
-      'Tirar o lixo',
+      { text: 'Lavar a louça', category: 'Cozinha' },
+      { text: 'Limpar o chão da cozinha', category: 'Cozinha' },
+      { text: 'Trocar a roupa de cama', category: 'Quartos' },
+      { text: 'Lavar roupas', category: 'Lavanderia' },
+      { text: 'Tirar o lixo', category: 'Geral' },
     ],
   },
 ];
