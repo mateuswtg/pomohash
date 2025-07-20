@@ -58,7 +58,8 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
   const { user } = useAuth();
   const [lists, setLists] = useLocalStorage<TaskList[]>('pomodoro-lists', []);
   const [activeListId, setActiveListId] = useLocalStorage<string | null>('pomodoro-active-list', null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
+  const [hasInitialized, setHasInitialized] = useState(false);
 
   // Memoização da lista ativa para evitar recálculos desnecessários
   const activeList = useMemo(() => 
@@ -72,7 +73,11 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
       return;
     }
     
-    setLoading(true);
+    // Só mostra loading se não há listas carregadas ainda
+    if (lists.length === 0) {
+      setLoading(true);
+    }
+    
     try {
       const { data, error } = await supabase.rpc('get_my_lists_and_tasks');
       
@@ -89,12 +94,15 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
         setActiveListId(null);
       }
     } catch (error: any) {
-      showError(`Erro ao carregar listas: ${error.message}`);
-      setLists([]);
+      console.error('Error fetching lists:', error);
+      if (!hasInitialized) {
+        showError(`Erro ao carregar listas: ${error.message}`);
+      }
     } finally {
       setLoading(false);
+      setHasInitialized(true);
     }
-  }, [user, setLists, activeListId, setActiveListId]);
+  }, [user, setLists, activeListId, setActiveListId, lists.length, hasInitialized]);
 
   // Debounced version para operações frequentes
   const debouncedFetchLists = useDebounce(fetchLists, 300);
@@ -169,13 +177,13 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
         fetchLists();
       }
     }
-  }, [activeList, activeListId, optimisticUpdate, user]);
+  }, [activeList, activeListId, optimisticUpdate, user, fetchLists]);
 
-  // Inicialização
+  // Inicialização otimizada
   useEffect(() => {
-    if (user) {
+    if (user && !hasInitialized) {
       fetchLists();
-    } else {
+    } else if (!user) {
       if (lists.length === 0 || !activeListId) {
         const localListId = generateUUID();
         const defaultLocalList: TaskList = { 
@@ -188,11 +196,11 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
         setLists([defaultLocalList]);
         setActiveListId(localListId);
       }
+      setHasInitialized(true);
       setLoading(false);
     }
-  }, [user, lists.length, activeListId, fetchLists, setLists, setActiveListId]);
+  }, [user, hasInitialized, lists.length, activeListId, fetchLists, setLists, setActiveListId]);
 
-  // Implementação das outras funções (simplificadas para brevidade)
   const handleDeleteList = useCallback(async (listId: string) => {
     const listToDelete = lists.find(l => l.id === listId);
     if (!listToDelete) return;
@@ -254,7 +262,7 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
         fetchLists(); // Reverte em caso de erro
       }
     }
-  }, [activeListId, optimisticUpdate, user]);
+  }, [activeListId, optimisticUpdate, user, fetchLists]);
 
   const handleDeleteTask = useCallback(async (taskId: string) => {
     // Atualização otimista
@@ -344,9 +352,9 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
     }
   }, [activeListId, user, optimisticUpdate, fetchLists]);
 
-  // Listener para mudanças em tempo real
+  // Listener para mudanças em tempo real - otimizado
   useEffect(() => {
-    if (user) {
+    if (user && hasInitialized) {
       const channel = supabase.channel('public-db-changes')
         .on('postgres_changes', { event: '*', schema: 'public' }, () => {
           debouncedFetchLists();
@@ -364,7 +372,7 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
         supabase.removeChannel(channel);
       };
     }
-  }, [user, debouncedFetchLists, fetchLists, setActiveListId]);
+  }, [user, hasInitialized, debouncedFetchLists, fetchLists, setActiveListId]);
 
   const value = useMemo(() => ({
     lists,

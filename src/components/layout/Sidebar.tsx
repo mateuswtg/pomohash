@@ -58,6 +58,11 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
     }
   };
 
+  // Melhor lógica para determinar o estado de carregamento
+  const showLoading = isLoading && lists.length === 0;
+  const showEmptyState = !isLoading && lists.length === 0;
+  const showLists = lists.length > 0;
+
   return (
     <aside className={cn("h-full flex flex-col bg-background/80 backdrop-blur-xl", className)}>
       {/* Header */}
@@ -130,13 +135,15 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
       {/* Scrollable List */}
       <div className="flex-grow overflow-y-auto px-4 pt-2">
         <nav className="grid items-start gap-1">
-          {isLoading ? (
+          {showLoading && (
             <div className="space-y-2 pt-2">
               <Skeleton className="h-10 w-full" />
               <Skeleton className="h-10 w-full" />
               <Skeleton className="h-10 w-full" />
             </div>
-          ) : lists.length === 0 ? (
+          )}
+          
+          {showEmptyState && (
             <div className="text-center p-4 space-y-4">
               <p className="text-sm text-muted-foreground">{t('sidebar.onboarding.title')}</p>
               <Button onClick={() => setIsCreateOpen(true)} className="w-full">
@@ -144,8 +151,10 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
                 {t('sidebar.onboarding.button')}
               </Button>
             </div>
-          ) : (
-            <AnimatePresence>
+          )}
+          
+          {showLists && (
+            <AnimatePresence mode="popLayout">
               {lists.map((list) => (
                 <motion.div
                   key={list.id}
@@ -153,9 +162,10 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, x: -20, transition: { duration: 0.2 } }}
+                  transition={{ type: "spring", stiffness: 500, damping: 30 }}
                   className="group grid grid-cols-[1fr_auto] items-center w-full rounded-lg"
                 >
-                  <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }} className="w-full">
+                  <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="w-full">
                     <Button
                       variant={activeListId === list.id && location.pathname !== '/today' ? 'secondary' : 'ghost'}
                       className="justify-start overflow-hidden text-left w-full"
@@ -169,7 +179,7 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="h-8 w-8 flex-shrink-0 opacity-0 group-hover:opacity-100"
+                        className="h-8 w-8 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
                       >
                         <Trash2 className="h-4 w-4 text-muted-foreground" />
                       </Button>
