@@ -12,7 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { LogOut, User as UserIcon, Menu, Music } from 'lucide-react';
+import { LogOut, User as UserIcon, Menu } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Notifications } from './Notifications';
 import { ThemeCustomizer } from './ThemeCustomizer';
@@ -23,7 +23,7 @@ import { LanguageSelector } from './LanguageSelector';
 import { FeedbackButton } from './FeedbackButton';
 import { MyDayPopover } from './MyDayPopover';
 import { TaskList } from '../pomodoro/TodoList';
-import { useMusic } from '@/context/MusicContext';
+import { MusicPlayerButton } from './MusicPlayerButton';
 
 interface HeaderProps {
   showInfo?: boolean;
@@ -37,7 +37,6 @@ export function Header({ showInfo = false, onMenuClick, lists }: HeaderProps) {
   const { profile } = useProfile();
   const navigate = useNavigate();
   const isMobile = useIsMobile();
-  const { setIsPlayerVisible } = useMusic();
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
@@ -67,47 +66,47 @@ export function Header({ showInfo = false, onMenuClick, lists }: HeaderProps) {
         <div /> 
       )}
       <div className="flex items-center gap-1 sm:gap-2">
-        <FeedbackButton />
-        <LanguageSelector />
-        <Button variant="ghost" size="icon" onClick={() => setIsPlayerVisible(true)}>
-          <Music className="h-5 w-5" />
-        </Button>
-        <ThemeCustomizer />
-        {showInfo && <PomodoroInfo />}
-        {user && <MyDayPopover lists={lists} />}
-        {user ? (
+        {!isMobile && (
           <>
-            <Notifications />
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                 <motion.button whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }} data-gtm-id="open-user-menu">
-                  <Avatar className="h-10 w-10 cursor-pointer">
-                    <AvatarImage src={user.user_metadata?.avatar_url} alt={user.email} />
-                    <AvatarFallback>{getInitials()}</AvatarFallback>
-                  </Avatar>
-                </motion.button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-56" align="end" forceMount>
-                <DropdownMenuLabel className="font-normal">
-                  <div className="flex flex-col space-y-1">
-                    <p className="text-sm font-medium leading-none">{profile?.full_name || 'Usuário'}</p>
-                    <p className="text-xs leading-none text-muted-foreground truncate">
-                      {user.email}
-                    </p>
-                  </div>
-                </DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => navigate('/profile')} className="cursor-pointer" data-gtm-id="navigate-profile">
-                  <UserIcon className="mr-2 h-4 w-4" />
-                  <span>{t('header.profile')}</span>
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={handleLogout} className="cursor-pointer" data-gtm-id="logout">
-                  <LogOut className="mr-2 h-4 w-4" />
-                  <span>{t('header.logout')}</span>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <FeedbackButton />
+            <LanguageSelector />
+            <MusicPlayerButton />
+            <ThemeCustomizer />
+            {showInfo && <PomodoroInfo />}
+            {user && <MyDayPopover lists={lists} />}
+            {user && <Notifications />}
           </>
+        )}
+        {user ? (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <motion.button whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }} data-gtm-id="open-user-menu">
+                <Avatar className="h-10 w-10 cursor-pointer">
+                  <AvatarImage src={user.user_metadata?.avatar_url} alt={user.email} />
+                  <AvatarFallback>{getInitials()}</AvatarFallback>
+                </Avatar>
+              </motion.button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-56" align="end" forceMount>
+              <DropdownMenuLabel className="font-normal">
+                <div className="flex flex-col space-y-1">
+                  <p className="text-sm font-medium leading-none">{profile?.full_name || 'Usuário'}</p>
+                  <p className="text-xs leading-none text-muted-foreground truncate">
+                    {user.email}
+                  </p>
+                </div>
+              </DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => navigate('/profile')} className="cursor-pointer" data-gtm-id="navigate-profile">
+                <UserIcon className="mr-2 h-4 w-4" />
+                <span>{t('header.profile')}</span>
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={handleLogout} className="cursor-pointer" data-gtm-id="logout">
+                <LogOut className="mr-2 h-4 w-4" />
+                <span>{t('header.logout')}</span>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         ) : (
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
             <Button onClick={() => navigate('/login')} className="bg-primary hover:bg-primary/90 text-primary-foreground" data-gtm-id="navigate-login">

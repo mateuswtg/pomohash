@@ -114,7 +114,7 @@ export function ProjectView({
   if (!filteredList) return null;
 
   return (
-    <div className="container mx-auto p-4 sm:p-6 lg:p-8">
+    <div className="container mx-auto p-2 sm:p-4 lg:p-6">
       <Card>
         <CardHeader>
           <div className="flex justify-between items-start gap-4">
@@ -133,15 +133,17 @@ export function ProjectView({
         <CardContent>
           <Tabs defaultValue="list" value={activeTab} onValueChange={setActiveTab} className="w-full">
             <div className="flex flex-wrap justify-between items-center gap-4 border-b">
-              <TabsList className="border-b-0 p-0 bg-transparent">
-                <TabsTrigger value="list">{t('projectView.tabTasks')}</TabsTrigger>
-                <TabsTrigger value="kanban">{t('projectView.tabKanban')}</TabsTrigger>
-                <TabsTrigger value="table">{t('projectView.tabTable')}</TabsTrigger>
-                <TabsTrigger value="calendar">{t('projectView.tabCalendar')}</TabsTrigger>
-                <TabsTrigger value="charts">{t('projectView.tabCharts')}</TabsTrigger>
-                <TabsTrigger value="gantt">{t('projectView.tabGantt')}</TabsTrigger>
-                <TabsTrigger value="report">{t('projectView.tabReport')}</TabsTrigger>
-              </TabsList>
+              <div className="overflow-x-auto w-full">
+                <TabsList className="border-b-0 p-0 bg-transparent whitespace-nowrap">
+                  <TabsTrigger value="list">{t('projectView.tabTasks')}</TabsTrigger>
+                  <TabsTrigger value="kanban">{t('projectView.tabKanban')}</TabsTrigger>
+                  <TabsTrigger value="table">{t('projectView.tabTable')}</TabsTrigger>
+                  <TabsTrigger value="calendar">{t('projectView.tabCalendar')}</TabsTrigger>
+                  <TabsTrigger value="charts">{t('projectView.tabCharts')}</TabsTrigger>
+                  <TabsTrigger value="gantt">{t('projectView.tabGantt')}</TabsTrigger>
+                  <TabsTrigger value="report">{t('projectView.tabReport')}</TabsTrigger>
+                </TabsList>
+              </div>
               {activeTab === 'kanban' && (
                 <KanbanStageManager list={activeList} onUpdate={fetchLists}>
                   <Button variant="outline" size="sm">{t('projectView.manageStages')}</Button>

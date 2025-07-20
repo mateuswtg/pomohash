@@ -90,7 +90,7 @@ export function PomodoroApp({
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
       <Card className="bg-background/50 border-border/50 backdrop-blur-lg shadow-2xl">
-        <CardContent className="flex flex-col items-center gap-6 p-6">
+        <CardContent className="flex flex-col items-center gap-6 p-4 sm:p-6">
           <div className="w-full flex justify-end items-center gap-2">
             <SettingsDialog settings={settings} onSave={setSettings}>
               <Button variant="ghost" size="icon"><Settings className="h-5 w-5 text-muted-foreground hover:text-foreground transition-colors" /></Button>
@@ -105,7 +105,7 @@ export function PomodoroApp({
             </TabsList>
           </Tabs>
           
-          <div className="relative w-72 h-72 flex items-center justify-center">
+          <div className="relative w-64 h-64 md:w-72 md:h-72 flex items-center justify-center">
             <svg className="absolute w-full h-full" viewBox="0 0 300 300">
               <circle cx="150" cy="150" r="140" stroke="hsl(var(--muted))" strokeWidth="10" fill="transparent" />
               <motion.circle
@@ -130,7 +130,7 @@ export function PomodoroApp({
           </div>
 
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="w-full">
-            <Button onClick={toggleTimer} className={`w-full text-2xl font-bold py-8 rounded-lg transition-all duration-300 ${isActive ? 'bg-muted text-muted-foreground hover:bg-muted/80' : 'bg-primary text-primary-foreground hover:bg-primary/90'}`}>
+            <Button onClick={toggleTimer} className={`w-full text-xl sm:text-2xl font-bold py-6 sm:py-8 rounded-lg transition-all duration-300 ${isActive ? 'bg-muted text-muted-foreground hover:bg-muted/80' : 'bg-primary text-primary-foreground hover:bg-primary/90'}`}>
               {isActive ? t('pomodoro.pauseButton') : t('pomodoro.startButton')}
             </Button>
           </motion.div>

@@ -45,7 +45,7 @@ export function AppLayout({ children, lists, activeListId, onSelectList, onCreat
               {sidebarContent}
             </SheetContent>
           </Sheet>
-          <main className="pt-20">{children}</main>
+          <main className="pt-16">{children}</main>
         </div>
       </GridBackground>
     );

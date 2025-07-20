@@ -22,6 +22,13 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useTranslation } from 'react-i18next';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { useIsMobile } from '@/hooks/use-mobile';
+import { FeedbackButton } from './FeedbackButton';
+import { LanguageSelector } from './LanguageSelector';
+import { ThemeCustomizer } from './ThemeCustomizer';
+import { Notifications } from './Notifications';
+import { MyDayPopover } from './MyDayPopover';
+import { MusicPlayerButton } from './MusicPlayerButton';
 
 interface SidebarProps {
   lists: TaskList[];
@@ -36,6 +43,7 @@ interface SidebarProps {
 export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDeleteList, isLoading, className }: SidebarProps) {
   const { t } = useTranslation();
   const location = useLocation();
+  const isMobile = useIsMobile();
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [newListName, setNewListName] = useState('');
   const [listType, setListType] = useState<'standard' | 'project'>('standard');
@@ -50,7 +58,7 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
   };
 
   return (
-    <aside className={cn("h-full grid grid-rows-[auto_1fr_auto] bg-background/80 backdrop-blur-xl", className)}>
+    <aside className={cn("h-full grid grid-rows-[auto_auto_1fr_auto] bg-background/80 backdrop-blur-xl", className)}>
       {/* Header */}
       <div className="p-4 pb-2">
         <div className="flex justify-between items-center">
@@ -103,9 +111,23 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
           </Popover>
         </div>
       </div>
+
+      {/* Mobile Actions */}
+      {isMobile && (
+        <div className="px-4 pb-2 border-b">
+          <div className="flex items-center justify-around bg-muted/50 p-1 rounded-md">
+            <FeedbackButton />
+            <LanguageSelector />
+            <MusicPlayerButton />
+            <ThemeCustomizer />
+            <MyDayPopover lists={lists} />
+            <Notifications />
+          </div>
+        </div>
+      )}
       
       {/* Scrollable List */}
-      <div className="overflow-y-auto px-4">
+      <div className="overflow-y-auto px-4 pt-2">
         <nav className="grid items-start gap-1">
           {isLoading ? (
             <div className="space-y-2 pt-2">
