@@ -16,6 +16,7 @@
     "startFromScratch": "Comece do zero ou use um modelo.",
     "blankList": "Lista em Branco",
     "newListDefault": "Nova Lista",
+    "readyMadeTemplates": "Modelos Prontos",
     "onboarding": {
       "title": "Você ainda não tem nenhuma lista.",
       "button": "Criar sua primeira lista"
@@ -28,8 +29,7 @@
     },
     "footer": {
       "text": "Ferramenta feita por <1>Perhash</1>. Construa a sua hoje."
-    },
-    "readyMadeTemplates": "Modelos prontos"
+    }
   },
   "pomodoro": {
     "tabs": {

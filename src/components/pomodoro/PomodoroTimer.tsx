@@ -73,9 +73,9 @@ export function PomodoroTimer() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
     >
-      <div className="w-full max-w-xs flex items-center gap-2">
-        <Tabs value={mode} onValueChange={(value) => switchMode(value as any)} className="w-full">
-          <TabsList className="grid w-full grid-cols-3">
+      <div className="w-full flex items-center gap-2">
+        <Tabs value={mode} onValueChange={(value) => switchMode(value as any)} className="flex-grow">
+          <TabsList>
             <TabsTrigger value="pomodoro" className="data-[state=active]:text-red-500" data-gtm-id="select-mode-pomodoro">
               {t('pomodoro.tabs.pomodoro')}
             </TabsTrigger>
