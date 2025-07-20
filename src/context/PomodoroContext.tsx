@@ -1,22 +1,32 @@
 import { createContext, useContext, useState, useEffect, ReactNode, useCallback, useRef } from 'react';
 import { useSettings } from './SettingsContext';
 import { pushToDataLayer } from '@/lib/gtm';
+import useLocalStorage from '@/hooks/useLocalStorage';
 
 const NOTIFICATION_SOUND_URL = 'https://cdn.freesound.org/previews/220/220170_4100837-lq.mp3';
 
 type Mode = 'pomodoro' | 'shortBreak' | 'longBreak';
+
+interface PomodoroStats {
+  totalPomodoros: number;
+  totalFocusTime: number; // em minutos
+  streak: number;
+  lastSessionDate: string;
+}
 
 interface PomodoroContextType {
   time: number;
   mode: Mode;
   isActive: boolean;
   pomodoros: number;
+  stats: PomodoroStats;
   isNextActionDialogOpen: boolean;
   toggleTimer: () => void;
   switchMode: (newMode: Mode) => void;
   handleSelectNextAction: (selectedMode: Mode) => void;
   setIsNextActionDialogOpen: (isOpen: boolean) => void;
   formatTime: (seconds: number) => string;
+  resetSession: () => void;
 }
 
 const PomodoroContext = createContext<PomodoroContextType | undefined>(undefined);
@@ -36,12 +46,41 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
   const [time, setTime] = useState(settings.pomodoro * 60);
   const [pomodoros, setPomodoros] = useState(0);
   const [isNextActionDialogOpen, setIsNextActionDialogOpen] = useState(false);
+  const [stats, setStats] = useLocalStorage<PomodoroStats>('pomodoro-stats', {
+    totalPomodoros: 0,
+    totalFocusTime: 0,
+    streak: 0,
+    lastSessionDate: new Date().toDateString(),
+  });
 
   const workerRef = useRef<Worker | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  // Pré-carrega o áudio para melhor performance
+  useEffect(() => {
+    if (settings.soundEnabled) {
+      audioRef.current = new Audio(NOTIFICATION_SOUND_URL);
+      audioRef.current.preload = 'auto';
+    }
+  }, [settings.soundEnabled]);
 
   const getDuration = useCallback((m: Mode) => {
     return (settings[m] || settings.pomodoro) * 60;
   }, [settings]);
+
+  const updateStats = useCallback((completedMode: Mode) => {
+    if (completedMode === 'pomodoro') {
+      const today = new Date().toDateString();
+      const isNewDay = stats.lastSessionDate !== today;
+      
+      setStats(prev => ({
+        totalPomodoros: prev.totalPomodoros + 1,
+        totalFocusTime: prev.totalFocusTime + settings.pomodoro,
+        streak: isNewDay ? 1 : prev.streak + 1,
+        lastSessionDate: today,
+      }));
+    }
+  }, [stats.lastSessionDate, settings.pomodoro, setStats]);
 
   useEffect(() => {
     setTime(getDuration(mode));
@@ -52,13 +91,34 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
 
     const handleTimerFinish = () => {
       setIsActive(false);
-      if (settings.soundEnabled) new Audio(NOTIFICATION_SOUND_URL).play().catch(e => console.error("Error playing sound:", e));
       
+      // Reproduz som com fallback
+      if (settings.soundEnabled && audioRef.current) {
+        audioRef.current.play().catch(() => {
+          // Fallback para navegadores que bloqueiam autoplay
+          const audio = new Audio(NOTIFICATION_SOUND_URL);
+          audio.play().catch(e => console.warn("Could not play notification sound:", e));
+        });
+      }
+      
+      // Notificação do navegador
       if (settings.browserNotificationsEnabled && Notification.permission === 'granted') {
         const notificationTitle = mode === 'pomodoro' ? 'Sessão de foco concluída!' : 'A pausa acabou!';
-        const notificationBody = mode === 'pomodoro' ? "Hora de fazer uma pausa curta." : "Hora de voltar ao foco.";
-        new Notification(notificationTitle, { body: notificationBody });
+        const notificationBody = mode === 'pomodoro' ? "Hora de fazer uma pausa." : "Hora de voltar ao foco.";
+        
+        const notification = new Notification(notificationTitle, { 
+          body: notificationBody,
+          icon: '/favicon.ico',
+          badge: '/favicon.ico',
+          tag: 'pomodoro-timer',
+          requireInteraction: true,
+        });
+        
+        // Auto-close após 5 segundos
+        setTimeout(() => notification.close(), 5000);
       }
+
+      updateStats(mode);
 
       pushToDataLayer({
         event_name: 'timer_completed',
@@ -95,9 +155,9 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
     return () => {
       workerRef.current?.terminate();
     };
-  }, [settings, mode, pomodoros, getDuration]);
+  }, [settings, mode, pomodoros, getDuration, updateStats]);
 
-  const toggleTimer = () => {
+  const toggleTimer = useCallback(() => {
     if (isActive) {
       workerRef.current?.postMessage({ command: 'pause' });
     } else {
@@ -109,9 +169,9 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
       timer_mode: mode,
       timer_status: !isActive ? 'start' : 'pause',
     });
-  };
+  }, [isActive, time, mode]);
 
-  const switchMode = (newMode: Mode, autoStart = false) => {
+  const switchMode = useCallback((newMode: Mode, autoStart = false) => {
     workerRef.current?.postMessage({ command: 'pause' });
     setIsActive(autoStart);
     setMode(newMode);
@@ -125,30 +185,40 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
       event_name: 'timer_switch_mode',
       timer_mode: newMode,
     });
-  };
+  }, [getDuration]);
 
-  const handleSelectNextAction = (selectedMode: Mode) => {
+  const handleSelectNextAction = useCallback((selectedMode: Mode) => {
     switchMode(selectedMode, true);
     setIsNextActionDialogOpen(false);
-  };
+  }, [switchMode]);
 
-  const formatTime = (seconds: number) => {
+  const resetSession = useCallback(() => {
+    workerRef.current?.postMessage({ command: 'pause' });
+    setIsActive(false);
+    setPomodoros(0);
+    setMode('pomodoro');
+    setTime(getDuration('pomodoro'));
+  }, [getDuration]);
+
+  const formatTime = useCallback((seconds: number) => {
     const mins = Math.floor(seconds / 60);
     const secs = seconds % 60;
     return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-  };
+  }, []);
 
   const value = {
     time,
     mode,
     isActive,
     pomodoros,
+    stats,
     isNextActionDialogOpen,
     toggleTimer,
     switchMode,
     handleSelectNextAction,
     setIsNextActionDialogOpen,
     formatTime,
+    resetSession,
   };
 
   return (
