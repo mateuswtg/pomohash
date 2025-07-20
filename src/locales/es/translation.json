@@ -305,5 +305,17 @@
     "pending": "Pendientes",
     "completed": "Completadas",
     "allAssignees": "Todos los Asignados"
+  },
+  "deleteAccount": {
+    "title": "Zona de Peligro",
+    "description": "Una vez que elimines tu cuenta, no hay vuelta atrás. Por favor, asegúrate.",
+    "button": "Eliminar Cuenta",
+    "confirmTitle": "¿Estás absolutamente seguro?",
+    "confirmDescription": "Esta acción no se puede deshacer. Esto eliminará permanentemente tu cuenta y eliminará tus datos de nuestros servidores.",
+    "cancelButton": "Cancelar",
+    "confirmButton": "Sí, eliminar mi cuenta",
+    "deletingButton": "Eliminando...",
+    "error": "No se pudo eliminar la cuenta: {{message}}",
+    "success": "Tu cuenta ha sido eliminada con éxito."
   }
 }

@@ -305,5 +305,17 @@
     "pending": "待处理",
     "completed": "已完成",
     "allAssignees": "所有负责人"
+  },
+  "deleteAccount": {
+    "title": "危险区域",
+    "description": "一旦删除您的帐户，将无法返回。请确定。",
+    "button": "删除帐户",
+    "confirmTitle": "您确定吗？",
+    "confirmDescription": "此操作无法撤销。这将永久删除您的帐户并从我们的服务器中删除您的数据。",
+    "cancelButton": "取消",
+    "confirmButton": "是的，删除我的帐户",
+    "deletingButton": "删除中...",
+    "error": "删除帐户失败：{{message}}",
+    "success": "您的帐户已成功删除。"
   }
 }

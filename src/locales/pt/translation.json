@@ -305,5 +305,17 @@
     "pending": "Pendentes",
     "completed": "Concluídas",
     "allAssignees": "Todos os Responsáveis"
+  },
+  "deleteAccount": {
+    "title": "Zona de Perigo",
+    "description": "Depois de excluir sua conta, não há como voltar atrás. Tenha certeza.",
+    "button": "Deletar Conta",
+    "confirmTitle": "Você tem certeza absoluta?",
+    "confirmDescription": "Esta ação não pode ser desfeita. Isso excluirá permanentemente sua conta e removerá seus dados de nossos servidores.",
+    "cancelButton": "Cancelar",
+    "confirmButton": "Sim, deletar minha conta",
+    "deletingButton": "Deletando...",
+    "error": "Falha ao deletar a conta: {{message}}",
+    "success": "Sua conta foi deletada com sucesso."
   }
 }

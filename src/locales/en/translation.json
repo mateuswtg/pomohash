@@ -305,5 +305,17 @@
     "pending": "Pending",
     "completed": "Completed",
     "allAssignees": "All Assignees"
+  },
+  "deleteAccount": {
+    "title": "Danger Zone",
+    "description": "Once you delete your account, there is no going back. Please be certain.",
+    "button": "Delete Account",
+    "confirmTitle": "Are you absolutely sure?",
+    "confirmDescription": "This action cannot be undone. This will permanently delete your account and remove your data from our servers.",
+    "cancelButton": "Cancel",
+    "confirmButton": "Yes, delete my account",
+    "deletingButton": "Deleting...",
+    "error": "Failed to delete account: {{message}}",
+    "success": "Your account has been successfully deleted."
   }
 }

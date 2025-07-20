@@ -305,5 +305,17 @@
     "pending": "En attente",
     "completed": "Terminées",
     "allAssignees": "Tous les assignés"
+  },
+  "deleteAccount": {
+    "title": "Zone de Danger",
+    "description": "Une fois que vous supprimez votre compte, il n'y a pas de retour en arrière. Soyez certain.",
+    "button": "Supprimer le Compte",
+    "confirmTitle": "Êtes-vous absolument sûr ?",
+    "confirmDescription": "Cette action est irréversible. Cela supprimera définitivement votre compte et vos données de nos serveurs.",
+    "cancelButton": "Annuler",
+    "confirmButton": "Oui, supprimer mon compte",
+    "deletingButton": "Suppression...",
+    "error": "Échec de la suppression du compte : {{message}}",
+    "success": "Votre compte a été supprimé avec succès."
   }
 }

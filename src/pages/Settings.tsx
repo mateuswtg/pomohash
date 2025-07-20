@@ -5,6 +5,7 @@ import { Link, useLocation } from "react-router-dom";
 import { PomodoroSettingsComponent } from "@/components/settings/PomodoroSettingsComponent";
 import { ThemeSettings } from "@/components/settings/ThemeSettings";
 import { PomodoroTimer } from "@/components/pomodoro/PomodoroTimer";
+import { DeleteAccount } from "@/components/settings/DeleteAccount";
 
 export function SettingsPage() {
   const { t } = useTranslation();
@@ -50,6 +51,10 @@ export function SettingsPage() {
           </Card>
         </TabsContent>
       </Tabs>
+
+      <div className="mt-8">
+        <DeleteAccount />
+      </div>
     </div>
   );
 }
