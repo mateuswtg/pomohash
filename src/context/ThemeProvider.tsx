@@ -23,22 +23,29 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     root.classList.remove('light', 'dark');
     root.classList.add(mode);
 
-    // Set theme colors
     root.style.setProperty('--primary', theme.primary);
     root.style.setProperty('--secondary', theme.secondary);
 
-    // Set dynamic background color based on theme
     const primaryHsl = parseHslString(theme.primary);
     if (primaryHsl) {
       const { h, s } = primaryHsl;
       if (mode === 'light') {
-        const lightBgL = 97;
-        const lightBgS = Math.min(s, 30);
-        root.style.setProperty('--background-values', `${h} ${lightBgS}% ${lightBgL}%`);
-      } else {
-        const darkBgL = 5;
-        const darkBgS = Math.min(s, 15);
-        root.style.setProperty('--background-values', `${h} ${darkBgS}% ${darkBgL}%`);
+        root.style.setProperty('--background-values', `${h} ${Math.min(s, 30)}% 97%`);
+        root.style.setProperty('--card', `hsl(${h} ${Math.min(s, 25)}% 99%)`);
+        root.style.setProperty('--popover', `hsl(${h} ${Math.min(s, 25)}% 99%)`);
+        root.style.setProperty('--muted', `hsl(${h} ${Math.min(s, 25)}% 96%)`);
+        root.style.setProperty('--accent', `hsl(${h} ${Math.min(s, 25)}% 96%)`);
+        root.style.setProperty('--border', `hsl(${h} ${Math.min(s, 20)}% 90%)`);
+        root.style.setProperty('--input', `hsl(${h} ${Math.min(s, 20)}% 90%)`);
+      } else { // dark mode
+        root.style.setProperty('--background-values', `${h} ${Math.min(s, 15)}% 5%`);
+        // Reset light mode overrides, let CSS handle dark mode defaults
+        root.style.removeProperty('--card');
+        root.style.removeProperty('--popover');
+        root.style.removeProperty('--muted');
+        root.style.removeProperty('--accent');
+        root.style.removeProperty('--border');
+        root.style.removeProperty('--input');
       }
     }
   }, [mode, theme]);

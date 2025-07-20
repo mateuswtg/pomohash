@@ -13,6 +13,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
+import { DeleteAccount } from '@/components/settings/DeleteAccount';
 
 const Profile = () => {
   const { t } = useTranslation();
@@ -117,6 +118,9 @@ const Profile = () => {
             </div>
           </CardContent>
         </Card>
+        <div className="mt-8">
+          <DeleteAccount />
+        </div>
       </motion.div>
     </div>
   );
