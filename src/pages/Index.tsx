@@ -64,7 +64,7 @@ const IndexContent = () => {
             onAddTask={handleAddTask}
             onToggleTask={handleToggleTask}
             onDeleteTask={handleDeleteTask}
-            onUpdateTask={onUpdateTask}
+            onUpdateTask={handleUpdateTask}
             onRenameList={handleRenameList}
             onListSettingsChange={fetchLists}
             settings={settings}

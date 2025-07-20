@@ -126,6 +126,14 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
               <Skeleton className="h-10 w-full" />
               <Skeleton className="h-10 w-full" />
             </div>
+          ) : lists.length === 0 ? (
+            <div className="text-center p-4 space-y-4">
+              <p className="text-sm text-muted-foreground">{t('sidebar.onboarding.title')}</p>
+              <Button onClick={() => setIsCreateOpen(true)} className="w-full">
+                <Plus className="mr-2 h-4 w-4" />
+                {t('sidebar.onboarding.button')}
+              </Button>
+            </div>
           ) : (
             <AnimatePresence>
               {lists.map((list) => (

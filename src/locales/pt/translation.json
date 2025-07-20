@@ -102,7 +102,11 @@
     "listTypeStandard": "Padrão",
     "listTypeStandardDesc": "Para tarefas simples e Pomodoro.",
     "listTypeProject": "Projeto",
-    "listTypeProjectDesc": "Para gestão com Kanban, Gantt e mais."
+    "listTypeProjectDesc": "Para gestão com Kanban, Gantt e mais.",
+    "onboarding": {
+      "title": "Bem-vindo! Comece criando sua primeira lista.",
+      "button": "Criar Lista"
+    }
   },
   "pomodoro": {
     "tabs": {
@@ -231,6 +235,7 @@
     "cycleModeConfirm": "Confirmar",
     "cycleModeSingle": "Único",
     "soundLabel": "Som de Notificação",
+    "browserNotificationLabel": "Notificações no Navegador",
     "saveButton": "Salvar"
   },
   "shareListDialog": {
@@ -323,5 +328,11 @@
     "noMembers": "Nenhum membro no projeto.",
     "selectTags": "Selecionar etiquetas...",
     "selectAssignee": "Selecionar responsável..."
+  },
+  "todoList": {
+    "empty": {
+      "title": "Sua lista está vazia",
+      "description": "Adicione uma tarefa acima para começar a organizar seu dia."
+    }
   }
 }

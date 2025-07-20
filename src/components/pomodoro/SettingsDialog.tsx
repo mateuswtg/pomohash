@@ -13,6 +13,7 @@ export interface PomodoroSettings {
   longBreak: number;
   cycleMode: 'auto' | 'confirm' | 'single';
   soundEnabled: boolean;
+  browserNotificationsEnabled: boolean;
 }
 
 interface SettingsDialogProps {
@@ -76,6 +77,15 @@ export function SettingsDialog({ settings, onSave, children }: SettingsDialogPro
             <div className="flex items-center justify-between pt-6 border-t">
               <Label htmlFor="soundEnabled" className="font-semibold">{t('settingsDialog.soundLabel')}</Label>
               <Switch id="soundEnabled" checked={currentSettings.soundEnabled} onCheckedChange={(checked) => setCurrentSettings({ ...currentSettings, soundEnabled: checked })} />
+            </div>
+            <div className="flex items-center justify-between pt-6 border-t">
+              <Label htmlFor="browserNotificationsEnabled" className="font-semibold">{t('settingsDialog.browserNotificationLabel')}</Label>
+              <Switch id="browserNotificationsEnabled" checked={currentSettings.browserNotificationsEnabled} onCheckedChange={(checked) => {
+                if (checked && Notification.permission !== 'granted') {
+                  Notification.requestPermission();
+                }
+                setCurrentSettings({ ...currentSettings, browserNotificationsEnabled: checked })
+              }} />
             </div>
             <div className="flex justify-end pt-4">
               <Button type="button" onClick={handleSave}>{t('settingsDialog.saveButton')}</Button>

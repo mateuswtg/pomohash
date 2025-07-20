@@ -23,6 +23,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     longBreak: 15,
     cycleMode: 'auto',
     soundEnabled: true,
+    browserNotificationsEnabled: true,
   });
 
   const applyRecommendedSettings = () => {

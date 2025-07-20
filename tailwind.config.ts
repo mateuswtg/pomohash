@@ -27,6 +27,7 @@ export default {
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
+          glow: "hsl(var(--primary) / 0.4)",
         },
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
@@ -89,6 +90,10 @@ export default {
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+      },
+      boxShadow: {
+        'glow-sm': '0 0 8px 0 var(--tw-shadow-color)',
+        'glow-md': '0 0 12px 0 var(--tw-shadow-color)',
       },
     },
   },

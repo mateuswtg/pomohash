@@ -98,7 +98,7 @@ export function TaskItem({ task, onToggleComplete, onDeleteTask, onUpdateTask, o
           <label
             htmlFor={`task-${task.id}`}
             className={cn(
-              "text-sm font-medium leading-none cursor-pointer",
+              "text-sm font-medium leading-none cursor-pointer transition-all duration-300",
               task.completed && "line-through text-muted-foreground"
             )}
           >

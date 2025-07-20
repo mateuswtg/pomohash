@@ -144,8 +144,8 @@ export function ProjectView({
           </CardHeader>
           <CardContent>
             <Tabs defaultValue="list" value={activeTab} onValueChange={setActiveTab} className="w-full">
-              <div className="flex justify-between items-center border-b">
-                <TabsList className="border-b-0 p-0 bg-transparent overflow-x-auto">
+              <div className="flex flex-wrap justify-between items-center gap-4 border-b">
+                <TabsList className="border-b-0 p-0 bg-transparent">
                   <TabsTrigger value="list">{t('projectView.tabTasks')}</TabsTrigger>
                   <TabsTrigger value="kanban">{t('projectView.tabKanban')}</TabsTrigger>
                   <TabsTrigger value="table">{t('projectView.tabTable')}</TabsTrigger>

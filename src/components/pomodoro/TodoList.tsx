@@ -3,6 +3,9 @@ import { TaskItem, Task, KanbanStage } from './TaskItem';
 import { Separator } from "@/components/ui/separator";
 import { AnimatePresence, motion } from 'framer-motion';
 import { AddProjectTask } from '../project/AddProjectTask';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { ListPlus } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export interface TaskList {
   id: string;
@@ -25,6 +28,8 @@ interface TodoListProps {
 }
 
 export function TodoList({ list, onAddTask, onToggleTask, onDeleteTask, onUpdateTask, onTagsUpdate }: TodoListProps) {
+  const { t } = useTranslation();
+  
   return (
     <div className="w-full">
         <Separator className="my-4" />
@@ -55,9 +60,11 @@ export function TodoList({ list, onAddTask, onToggleTask, onDeleteTask, onUpdate
                     ))}
                   </AnimatePresence>
                 ) : (
-                    <p className="text-center text-muted-foreground text-sm pt-4">
-                        Adicione uma tarefa para começar!
-                    </p>
+                  <EmptyState
+                    icon={<ListPlus className="h-6 w-6" />}
+                    title={t('todoList.empty.title')}
+                    description={t('todoList.empty.description')}
+                  />
                 )}
             </div>
         </div>

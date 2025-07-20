@@ -95,6 +95,12 @@ export function usePomodoroTimer(
     } else if (isActive && time <= 0) {
       if (settings.soundEnabled) new Audio(NOTIFICATION_SOUND_URL).play().catch(e => console.error("Error playing sound:", e));
       
+      if (settings.browserNotificationsEnabled && Notification.permission === 'granted') {
+        const notificationTitle = mode === 'pomodoro' ? 'Sessão de foco concluída!' : 'A pausa acabou!';
+        const notificationBody = mode === 'pomodoro' ? "Hora de fazer uma pausa curta." : "Hora de voltar ao foco.";
+        new Notification(notificationTitle, { body: notificationBody });
+      }
+
       pushToDataLayer({
         event_name: 'timer_completed',
         timer_mode: mode,
