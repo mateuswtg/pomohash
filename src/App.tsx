@@ -20,6 +20,7 @@ import { ProfileProvider } from "./context/ProfileContext";
 import { useTranslation } from "react-i18next";
 import { SettingsProvider } from "./context/SettingsContext";
 import { PomodoroProvider } from "./context/PomodoroContext";
+import { MusicProvider } from "./context/MusicContext";
 import { TaskModalProvider } from "./context/TaskModalContext";
 import { useTaskLists } from "./hooks/useTaskLists";
 import { AppLayout } from "./components/layout/AppLayout";
@@ -96,9 +97,11 @@ const App = () => {
               <ProfileProvider>
                 <SettingsProvider>
                   <PomodoroProvider>
-                    <AuthHandler>
-                      <AppRoutes />
-                    </AuthHandler>
+                    <MusicProvider>
+                      <AuthHandler>
+                        <AppRoutes />
+                      </AuthHandler>
+                    </MusicProvider>
                   </PomodoroProvider>
                 </SettingsProvider>
               </ProfileProvider>

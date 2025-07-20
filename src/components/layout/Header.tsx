@@ -23,6 +23,7 @@ import { LanguageSelector } from './LanguageSelector';
 import { FeedbackButton } from './FeedbackButton';
 import { MyDayPopover } from './MyDayPopover';
 import { TaskList } from '../pomodoro/TodoList';
+import { MusicPlayerButton } from './MusicPlayerButton';
 
 interface HeaderProps {
   showInfo?: boolean;
@@ -69,6 +70,7 @@ export function Header({ showInfo = false, onMenuClick, lists }: HeaderProps) {
           <>
             <FeedbackButton />
             <LanguageSelector />
+            <MusicPlayerButton />
             <ThemeCustomizer />
             {showInfo && <PomodoroInfo />}
             {user && <MyDayPopover lists={lists} />}
