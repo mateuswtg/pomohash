@@ -6,6 +6,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CalendarView } from "@/components/project/CalendarView";
 import { useTaskModal } from "@/context/TaskModalContext";
 import { useView } from "@/context/ViewContext";
+import { useTranslation } from "react-i18next";
 
 const Index = () => {
   const {
@@ -24,6 +25,7 @@ const Index = () => {
   const { openModal } = useTaskModal();
   const { viewMode } = useView();
   const [tabMode, setTabMode] = useState('list');
+  const { t } = useTranslation();
 
   const pomodoroAppComponent = (
     <PomodoroApp 
@@ -57,8 +59,8 @@ const Index = () => {
       <div className="w-full max-w-4xl">
         <Tabs value={tabMode} onValueChange={setTabMode} className="w-full">
           <TabsList className="grid w-full grid-cols-2 mb-4">
-            <TabsTrigger value="list">Lista</TabsTrigger>
-            <TabsTrigger value="calendar">Calendário</TabsTrigger>
+            <TabsTrigger value="list">{t('index.tabs.list')}</TabsTrigger>
+            <TabsTrigger value="calendar">{t('index.tabs.calendar')}</TabsTrigger>
           </TabsList>
           <TabsContent value="list">
             <div className="w-full max-w-2xl mx-auto">

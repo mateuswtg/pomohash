@@ -317,5 +317,16 @@
     "deletingButton": "Deletando...",
     "error": "Falha ao deletar a conta: {{message}}",
     "success": "Sua conta foi deletada com sucesso."
+  },
+  "index": {
+    "tabs": {
+      "list": "Lista",
+      "calendar": "Calendário"
+    }
+  },
+  "calendarView": {
+    "title": "Tarefas para {{date}}",
+    "noDateSelected": "Nenhuma data selecionada",
+    "noTasks": "Nenhuma tarefa para esta data."
   }
 }

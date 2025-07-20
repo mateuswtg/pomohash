@@ -317,5 +317,16 @@
     "deletingButton": "删除中...",
     "error": "删除帐户失败：{{message}}",
     "success": "您的帐户已成功删除。"
+  },
+  "index": {
+    "tabs": {
+      "list": "列表",
+      "calendar": "日历"
+    }
+  },
+  "calendarView": {
+    "title": "{{date}} 的任务",
+    "noDateSelected": "未选择日期",
+    "noTasks": "此日期没有任务。"
   }
 }

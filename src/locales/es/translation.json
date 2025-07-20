@@ -317,5 +317,16 @@
     "deletingButton": "Eliminando...",
     "error": "No se pudo eliminar la cuenta: {{message}}",
     "success": "Tu cuenta ha sido eliminada con éxito."
+  },
+  "index": {
+    "tabs": {
+      "list": "Lista",
+      "calendar": "Calendario"
+    }
+  },
+  "calendarView": {
+    "title": "Tareas para el {{date}}",
+    "noDateSelected": "Ninguna fecha seleccionada",
+    "noTasks": "No hay tareas para esta fecha."
   }
 }

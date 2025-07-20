@@ -317,5 +317,16 @@
     "deletingButton": "Deleting...",
     "error": "Failed to delete account: {{message}}",
     "success": "Your account has been successfully deleted."
+  },
+  "index": {
+    "tabs": {
+      "list": "List",
+      "calendar": "Calendar"
+    }
+  },
+  "calendarView": {
+    "title": "Tasks for {{date}}",
+    "noDateSelected": "No date selected",
+    "noTasks": "No tasks for this date."
   }
 }

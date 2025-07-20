@@ -317,5 +317,16 @@
     "deletingButton": "Suppression...",
     "error": "Échec de la suppression du compte : {{message}}",
     "success": "Votre compte a été supprimé avec succès."
+  },
+  "index": {
+    "tabs": {
+      "list": "Liste",
+      "calendar": "Calendrier"
+    }
+  },
+  "calendarView": {
+    "title": "Tâches pour le {{date}}",
+    "noDateSelected": "Aucune date sélectionnée",
+    "noTasks": "Aucune tâche pour cette date."
   }
 }
