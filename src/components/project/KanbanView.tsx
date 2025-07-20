@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { DndContext, DragEndEvent, closestCenter } from '@dnd-kit/core';
+import { DndContext, DragEndEvent, closestCenter, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { TaskList } from '@/components/pomodoro/TodoList';
 import { Task } from '@/components/pomodoro/TaskItem';
 import { KanbanColumn } from './KanbanColumn';
@@ -9,6 +9,7 @@ type Status = 'todo' | 'inprogress' | 'done';
 interface KanbanViewProps {
   list: TaskList;
   onUpdateTask: (taskId: string, updates: Partial<Task>) => void;
+  onDragEnd: (event: DragEndEvent) => void;
 }
 
 const columns: { id: Status; title: string }[] = [
@@ -17,7 +18,15 @@ const columns: { id: Status; title: string }[] = [
   { id: 'done', title: 'Concluído' },
 ];
 
-export function KanbanView({ list, onUpdateTask }: KanbanViewProps) {
+export function KanbanView({ list, onDragEnd }: KanbanViewProps) {
+  const sensors = useSensors(
+    useSensor(PointerSensor, {
+      activationConstraint: {
+        distance: 8,
+      },
+    })
+  );
+
   const tasksByStatus = useMemo(() => {
     const initial: Record<Status, Task[]> = { todo: [], inprogress: [], done: [] };
     return list.tasks.reduce((acc, task) => {
@@ -30,28 +39,8 @@ export function KanbanView({ list, onUpdateTask }: KanbanViewProps) {
     }, initial);
   }, [list.tasks]);
 
-  const handleDragEnd = (event: DragEndEvent) => {
-    const { active, over } = event;
-
-    if (!over) return;
-
-    const activeId = String(active.id);
-    const overId = String(over.id);
-    
-    const activeTask = list.tasks.find(t => t.id === activeId);
-    if (!activeTask) return;
-
-    // Determine the container (column) the item was dropped into
-    const overContainerId = over.data.current?.sortable?.containerId || over.id;
-    const newStatus = columns.find(c => c.id === overContainerId)?.id;
-
-    if (newStatus && activeTask.status !== newStatus) {
-      onUpdateTask(activeId, { status: newStatus });
-    }
-  };
-
   return (
-    <DndContext collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+    <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
       <div className="flex gap-6 overflow-x-auto p-2">
         {columns.map(column => (
           <KanbanColumn

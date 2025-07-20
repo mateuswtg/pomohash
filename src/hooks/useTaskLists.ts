@@ -106,13 +106,29 @@ export function useTaskLists() {
     }
   };
 
-  const handleAddTask = async (taskText: string) => {
+  const handleAddTask = async (taskData: Partial<Task> & { text: string }) => {
     if (!activeListId) return;
     if (user) {
-      const { error } = await supabase.from('tasks').insert({ list_id: activeListId, text: taskText });
+      const { error } = await supabase.from('tasks').insert({ 
+        list_id: activeListId, 
+        text: taskData.text,
+        notes: taskData.notes,
+        start_date: taskData.start_date,
+        end_date: taskData.end_date,
+        status: taskData.status || 'todo',
+      });
       if (error) showError(`Erro ao adicionar tarefa: ${error.message}`);
     } else {
-      const newTask: Task = { id: crypto.randomUUID(), list_id: activeListId, text: taskText, completed: false, status: 'todo' };
+      const newTask: Task = { 
+        id: crypto.randomUUID(), 
+        list_id: activeListId, 
+        text: taskData.text, 
+        completed: false, 
+        status: taskData.status || 'todo',
+        notes: taskData.notes,
+        start_date: taskData.start_date,
+        end_date: taskData.end_date,
+      };
       const updatedLists = lists.map(list => 
         list.id === activeListId ? { ...list, tasks: [...list.tasks, newTask] } : list
       );
@@ -183,6 +199,7 @@ export function useTaskLists() {
 
   return {
     lists,
+    setLists,
     activeList,
     activeListId,
     loading,

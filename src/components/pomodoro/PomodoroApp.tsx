@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { TodoList, TaskList } from './TodoList';
+import { TodoList, type TaskList } from './TodoList';
+import { type Task } from './TaskItem';
 import { SettingsDialog, PomodoroSettings } from './SettingsDialog';
 import { Settings } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -20,7 +21,7 @@ type SyncPreference = 'synced' | 'local';
 
 interface PomodoroAppProps {
   activeList: TaskList | null;
-  onAddTask: (taskText: string) => void;
+  onAddTask: (taskData: Partial<Task> & { text: string; }) => void;
   onToggleTask: (taskId: string) => void;
   onDeleteTask: (taskId: string) => void;
   onUpdateTask: (taskId: string, updates: Partial<any>) => void;

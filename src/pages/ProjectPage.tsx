@@ -2,7 +2,7 @@ import { AppLayout } from '@/components/layout/AppLayout';
 import { useTaskLists } from '@/hooks/useTaskLists';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { TodoList } from '@/components/pomodoro/TodoList';
+import { TodoList, TaskList as ITaskList } from '@/components/pomodoro/TodoList';
 import { ActiveListHeader } from '@/components/pomodoro/ActiveListHeader';
 import { SettingsProvider, useSettings } from '@/context/SettingsContext';
 import { KanbanView } from '@/components/project/KanbanView';
@@ -10,10 +10,13 @@ import { TableView } from '@/components/project/TableView';
 import { CalendarView } from '@/components/project/CalendarView';
 import { ProjectChartsView } from '@/components/project/ProjectChartsView';
 import { GanttChartView } from '@/components/project/GanttChartView';
+import { DragEndEvent } from '@dnd-kit/core';
+import { Task } from '@/components/pomodoro/TaskItem';
 
 const ProjectPageContent = () => {
   const {
     lists,
+    setLists,
     activeList,
     activeListId,
     loading,
@@ -29,6 +32,36 @@ const ProjectPageContent = () => {
   } = useTaskLists();
 
   const { settings } = useSettings();
+
+  const handleDragEnd = (event: DragEndEvent) => {
+    const { active, over } = event;
+    if (!over || !activeList) return;
+
+    const activeId = String(active.id);
+    const overContainerId = over.data.current?.sortable?.containerId || over.id;
+    
+    const activeTask = activeList.tasks.find(t => t.id === activeId);
+    const newStatus = ['todo', 'inprogress', 'done'].find(s => s === overContainerId);
+
+    if (activeTask && newStatus && activeTask.status !== (newStatus as Task['status'])) {
+      // Optimistic Update
+      const updatedLists = lists.map(list => {
+        if (list.id === activeList.id) {
+          return {
+            ...list,
+            tasks: list.tasks.map(task => 
+              task.id === activeId ? { ...task, status: newStatus as Task['status'] } : task
+            )
+          };
+        }
+        return list;
+      });
+      setLists(updatedLists as ITaskList[]);
+
+      // Actual DB Update
+      handleUpdateTask(activeId, { status: newStatus as Task['status'] });
+    }
+  };
 
   if (!activeList) {
     return (
@@ -78,7 +111,7 @@ const ProjectPageContent = () => {
                 />
               </TabsContent>
               <TabsContent value="kanban" className="pt-4">
-                <KanbanView list={activeList} onUpdateTask={handleUpdateTask} />
+                <KanbanView list={activeList} onUpdateTask={handleUpdateTask} onDragEnd={handleDragEnd} />
               </TabsContent>
               <TabsContent value="table" className="pt-4">
                 <TableView list={activeList} onToggleTask={handleToggleTask} onUpdateTask={handleUpdateTask} />

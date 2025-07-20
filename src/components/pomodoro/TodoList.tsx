@@ -2,6 +2,7 @@ import { AddTaskForm } from './AddTaskForm';
 import { TaskItem, Task } from './TaskItem';
 import { Separator } from "@/components/ui/separator";
 import { AnimatePresence, motion } from 'framer-motion';
+import { AddProjectTask } from '../project/AddProjectTask';
 
 export interface TaskList {
   id: string;
@@ -15,7 +16,7 @@ export interface TaskList {
 
 interface TodoListProps {
   list: TaskList;
-  onAddTask: (taskText: string) => void;
+  onAddTask: (taskData: Partial<Task> & { text: string }) => void;
   onToggleTask: (taskId: string) => void;
   onDeleteTask: (taskId: string) => void;
   onUpdateTask: (taskId: string, updates: Partial<Task>) => void;
@@ -27,7 +28,10 @@ export function TodoList({ list, onAddTask, onToggleTask, onDeleteTask, onUpdate
     <div className="w-full">
         <Separator className="my-4" />
         <div className="space-y-4">
-            <AddTaskForm onAddTask={onAddTask} />
+            {list.list_type === 'project' 
+              ? <AddProjectTask onAddTask={onAddTask} />
+              : <AddTaskForm onAddTask={(text) => onAddTask({ text })} />
+            }
             <div className="space-y-2 pt-2">
                 {list.tasks && list.tasks.length > 0 ? (
                   <AnimatePresence>
