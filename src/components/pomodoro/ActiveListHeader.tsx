@@ -37,12 +37,12 @@ export function ActiveListHeader({ activeList, pomodoroSettings, onRenameList, o
       />
       <div className="flex items-center gap-1">
         {hasCompletedTasks && (
-          <Button variant="ghost" size="icon" onClick={onArchiveCompleted}>
+          <Button variant="ghost" size="icon" onClick={onArchiveCompleted} data-gtm-id="click-archive-completed">
             <ArchiveX className="h-5 w-5 text-muted-foreground" />
           </Button>
         )}
         <ArchivedTasksDialog listId={activeList.id} onUpdate={onTasksUpdate}>
-          <Button variant="ghost" size="icon">
+          <Button variant="ghost" size="icon" data-gtm-id="open-archived-tasks-dialog">
             <Archive className="h-5 w-5 text-muted-foreground" />
           </Button>
         </ArchivedTasksDialog>
@@ -50,7 +50,7 @@ export function ActiveListHeader({ activeList, pomodoroSettings, onRenameList, o
           <>
             <Popover open={isMembersOpen} onOpenChange={setIsMembersOpen}>
               <PopoverTrigger asChild>
-                <Button variant="ghost" size="icon">
+                <Button variant="ghost" size="icon" data-gtm-id="open-members-popover">
                   <Users className="h-5 w-5 text-muted-foreground" />
                 </Button>
               </PopoverTrigger>
@@ -66,12 +66,12 @@ export function ActiveListHeader({ activeList, pomodoroSettings, onRenameList, o
             {isOwner && (
               <>
                 <ListSettingsDialog list={activeList} pomodoroSettings={pomodoroSettings} onSettingsChange={onListSettingsChange}>
-                  <Button variant="ghost" size="icon">
+                  <Button variant="ghost" size="icon" data-gtm-id="open-listsettings-dialog">
                     <Settings className="h-5 w-5 text-muted-foreground" />
                   </Button>
                 </ListSettingsDialog>
                 <ShareListDialog list={activeList}>
-                  <Button variant="ghost" size="icon">
+                  <Button variant="ghost" size="icon" data-gtm-id="open-sharelist-dialog">
                     <Share2 className="h-5 w-5 text-muted-foreground" />
                   </Button>
                 </ShareListDialog>

@@ -77,7 +77,7 @@ export function ListSettingsDialog({ list, children, onSettingsChange, pomodoroS
             </div>
           </div>
           <div className="flex justify-end pt-2">
-            <Button onClick={handleSave} disabled={isSaving}>{isSaving ? t('listSettingsDialog.savingButton') : t('listSettingsDialog.saveButton')}</Button>
+            <Button onClick={handleSave} disabled={isSaving} data-gtm-id="submit-save-list-settings">{isSaving ? t('listSettingsDialog.savingButton') : t('listSettingsDialog.saveButton')}</Button>
           </div>
         </div>
       </PopoverContent>

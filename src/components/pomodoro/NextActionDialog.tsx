@@ -27,13 +27,13 @@ export function NextActionDialog({ isOpen, onOpenChange, currentMode, onSelectAc
         </ModalHeader>
         <ModalBody>
           <div className="flex flex-col gap-3">
-            <Button size="lg" onClick={() => onSelectAction('pomodoro')} variant={isBreak ? "default" : "secondary"}>
+            <Button size="lg" onClick={() => onSelectAction('pomodoro')} variant={isBreak ? "default" : "secondary"} data-gtm-id="click-nextaction-pomodoro">
               {t('nextActionDialog.startFocus')}
             </Button>
-            <Button size="lg" onClick={() => onSelectAction('shortBreak')} variant={!isBreak ? "default" : "secondary"}>
+            <Button size="lg" onClick={() => onSelectAction('shortBreak')} variant={!isBreak ? "default" : "secondary"} data-gtm-id="click-nextaction-shortBreak">
               {t('nextActionDialog.startShortBreak')}
             </Button>
-            <Button size="lg" onClick={() => onSelectAction('longBreak')} variant="outline">
+            <Button size="lg" onClick={() => onSelectAction('longBreak')} variant="outline" data-gtm-id="click-nextaction-longBreak">
               {t('nextActionDialog.startLongBreak')}
             </Button>
           </div>

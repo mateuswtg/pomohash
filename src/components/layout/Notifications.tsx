@@ -133,8 +133,8 @@ export function Notifications() {
                 />
               </p>
               <div className="flex gap-2 self-end">
-                <Button size="sm" variant="outline" onClick={() => handleResponse(inv, false)}>{t('notifications.declineButton')}</Button>
-                <Button size="sm" onClick={() => handleResponse(inv, true)} disabled={!inv.list_name}>{t('notifications.acceptButton')}</Button>
+                <Button size="sm" variant="outline" onClick={() => handleResponse(inv, false)} data-gtm-id={`click-decline-invite-${inv.id}`}>{t('notifications.declineButton')}</Button>
+                <Button size="sm" onClick={() => handleResponse(inv, true)} disabled={!inv.list_name} data-gtm-id={`click-accept-invite-${inv.id}`}>{t('notifications.acceptButton')}</Button>
               </div>
             </DropdownMenuItem>
           ))

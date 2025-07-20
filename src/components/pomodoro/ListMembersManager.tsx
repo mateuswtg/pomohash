@@ -95,7 +95,7 @@ export function ListMembersManager({ list, onClose, onListUpdate }: ListMembersM
                 </div>
               </div>
               {isOwner && member.user_id !== currentUser?.id && (
-                <Button variant="ghost" size="icon" onClick={() => handleRemoveMember(member.user_id)}>
+                <Button variant="ghost" size="icon" onClick={() => handleRemoveMember(member.user_id)} data-gtm-id={`click-remove-member-${member.user_id}`}>
                   <X className="h-4 w-4 text-red-500" />
                 </Button>
               )}
@@ -104,7 +104,7 @@ export function ListMembersManager({ list, onClose, onListUpdate }: ListMembersM
         </div>
       )}
       {!isOwner && (
-        <Button variant="destructive" className="w-full" onClick={handleLeaveList}>
+        <Button variant="destructive" className="w-full" onClick={handleLeaveList} data-gtm-id="click-leave-list">
           {t('listMembersManager.leaveListButton')}
         </Button>
       )}

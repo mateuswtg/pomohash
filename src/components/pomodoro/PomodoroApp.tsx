@@ -91,7 +91,7 @@ export function PomodoroApp({
                <div className="text-center text-muted-foreground text-sm pt-6 border-t mt-4">
                 <p className="mb-2">
                   <Trans i18nKey="pomodoro.loginPrompt">
-                    Gostando do app? <a href="/login" className="underline text-primary">Faça login</a> ou <a href="/signup" className="underline text-primary">crie uma conta</a> para salvar suas tarefas e acessá-las de qualquer lugar.
+                    Gostando do app? <a href="/login" className="underline text-primary" data-gtm-id="click-guest-login-prompt">Faça login</a> ou <a href="/signup" className="underline text-primary" data-gtm-id="click-guest-signup-prompt">crie uma conta</a> para salvar suas tarefas e acessá-las de qualquer lugar.
                   </Trans>
                 </p>
               </div>

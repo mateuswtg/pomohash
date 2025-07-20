@@ -213,8 +213,8 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
           )}
         </form>
         <DialogFooter>
-          <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>{t('taskDetails.cancelButton')}</Button>
-          <Button type="submit" form="task-details-form">{t('taskDetails.saveButton')}</Button>
+          <Button type="button" variant="ghost" onClick={() => onOpenChange(false)} data-gtm-id="click-canceltask-details">{t('taskDetails.cancelButton')}</Button>
+          <Button type="submit" form="task-details-form" data-gtm-id="submit-savetask-details">{t('taskDetails.saveButton')}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

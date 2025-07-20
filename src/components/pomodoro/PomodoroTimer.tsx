@@ -69,13 +69,13 @@ export function PomodoroTimer() {
     >
       <Tabs value={mode} onValueChange={(value) => switchMode(value as any)} className="w-full max-w-xs">
         <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="pomodoro" className="data-[state=active]:text-red-500">
+          <TabsTrigger value="pomodoro" className="data-[state=active]:text-red-500" data-gtm-id="select-mode-pomodoro">
             {t('pomodoro.tabs.pomodoro')}
           </TabsTrigger>
-          <TabsTrigger value="shortBreak" className="data-[state=active]:text-green-500">
+          <TabsTrigger value="shortBreak" className="data-[state=active]:text-green-500" data-gtm-id="select-mode-shortBreak">
             {t('pomodoro.tabs.shortBreak')}
           </TabsTrigger>
-          <TabsTrigger value="longBreak" className="data-[state=active]:text-blue-500">
+          <TabsTrigger value="longBreak" className="data-[state=active]:text-blue-500" data-gtm-id="select-mode-longBreak">
             {t('pomodoro.tabs.longBreak')}
           </TabsTrigger>
         </TabsList>
@@ -96,6 +96,7 @@ export function PomodoroTimer() {
           onClick={resetSession} 
           className="w-28"
           disabled={isActive}
+          data-gtm-id="click-timer-reset"
         >
           <RotateCcw className="mr-2 h-4 w-4" />
           {t('pomodoro.resetButton')}
@@ -104,6 +105,7 @@ export function PomodoroTimer() {
           size="lg" 
           onClick={toggleTimer} 
           className="w-48 text-lg font-bold shadow-lg hover:shadow-xl transition-shadow"
+          data-gtm-id="click-timer-toggle"
         >
           {isActive ? (
             <>
@@ -118,7 +120,7 @@ export function PomodoroTimer() {
         <div className="flex items-center">
           <Popover>
             <PopoverTrigger asChild>
-              <Button size="icon" variant="ghost" className="h-12 w-12">
+              <Button size="icon" variant="ghost" className="h-12 w-12" data-gtm-id="open-stats-popover">
                 <BarChart3 className="h-6 w-6" />
               </Button>
             </PopoverTrigger>
@@ -128,7 +130,7 @@ export function PomodoroTimer() {
                   <h4 className="font-semibold text-sm">{t('stats.title')}</h4>
                   <AlertDialog>
                     <AlertDialogTrigger asChild>
-                      <Button variant="ghost" size="icon" className="h-6 w-6">
+                      <Button variant="ghost" size="icon" className="h-6 w-6" data-gtm-id="open-resetstats-dialog">
                         <RotateCcw className="h-4 w-4 text-muted-foreground" />
                       </Button>
                     </AlertDialogTrigger>
@@ -139,7 +141,7 @@ export function PomodoroTimer() {
                       </AlertDialogHeader>
                       <AlertDialogFooter>
                         <AlertDialogCancel>{t('sidebar.deleteListDialog.cancel')}</AlertDialogCancel>
-                        <AlertDialogAction onClick={resetStats} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+                        <AlertDialogAction onClick={resetStats} className="bg-destructive text-destructive-foreground hover:bg-destructive/90" data-gtm-id="submit-resetstats">
                           {t('stats.resetConfirm')}
                         </AlertDialogAction>
                       </AlertDialogFooter>
@@ -170,21 +172,21 @@ export function PomodoroTimer() {
           {viewMode === 'default' ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button size="icon" variant="ghost" className="h-12 w-12">
+                <Button size="icon" variant="ghost" className="h-12 w-12" data-gtm-id="open-viewmode-menu">
                   <Maximize className="h-6 w-6" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem onSelect={() => setViewMode('timerOnly')}>
+                <DropdownMenuItem onSelect={() => setViewMode('timerOnly')} data-gtm-id="select-viewmode-timerOnly">
                   {t('viewModes.timerOnly', 'Timer em Foco')}
                 </DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => setViewMode('focus')}>
+                <DropdownMenuItem onSelect={() => setViewMode('focus')} data-gtm-id="select-viewmode-focus">
                   {t('viewModes.focus', 'Modo Foco')}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <Button size="icon" variant="ghost" className="h-12 w-12" onClick={() => setViewMode('default')}>
+            <Button size="icon" variant="ghost" className="h-12 w-12" onClick={() => setViewMode('default')} data-gtm-id="select-viewmode-default">
               <Minimize className="h-6 w-6" />
             </Button>
           )}

@@ -97,8 +97,9 @@ export function TaskItem({ task, onToggleComplete, onDeleteTask, onArchiveTask }
         id={`task-${task.id}`}
         checked={task.completed}
         onCheckedChange={() => onToggleComplete(task.id)}
+        data-gtm-id={`toggle-task-complete-${task.id}`}
       />
-      <div className="flex-1 cursor-pointer space-y-1" onClick={() => openModal(task)}>
+      <div className="flex-1 cursor-pointer space-y-1" onClick={() => openModal(task)} data-gtm-id={`open-taskdetails-${task.id}`}>
         <div className="flex items-center gap-2">
           {task.priority && priorityIcons[task.priority]}
           <span
@@ -140,10 +141,10 @@ export function TaskItem({ task, onToggleComplete, onDeleteTask, onArchiveTask }
         </div>
       </div>
       <div className="flex opacity-0 group-hover:opacity-100 transition-opacity">
-        <Button variant="ghost" size="icon" onClick={() => onArchiveTask(task.id)}>
+        <Button variant="ghost" size="icon" onClick={() => onArchiveTask(task.id)} data-gtm-id={`click-task-archive-${task.id}`}>
           <Archive className="h-4 w-4 text-muted-foreground" />
         </Button>
-        <Button variant="ghost" size="icon" onClick={() => onDeleteTask(task.id)}>
+        <Button variant="ghost" size="icon" onClick={() => onDeleteTask(task.id)} data-gtm-id={`click-task-delete-${task.id}`}>
           <Trash2 className="h-4 w-4 text-muted-foreground" />
         </Button>
       </div>

@@ -21,8 +21,8 @@ export function SettingsPage() {
       </div>
       <Tabs defaultValue={defaultTab} className="w-full">
         <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="pomodoro">{t('settings.pomodoro.title')}</TabsTrigger>
-          <TabsTrigger value="appearance">{t('settings.appearance.title')}</TabsTrigger>
+          <TabsTrigger value="pomodoro" data-gtm-id="select-settings-tab-pomodoro">{t('settings.pomodoro.title')}</TabsTrigger>
+          <TabsTrigger value="appearance" data-gtm-id="select-settings-tab-appearance">{t('settings.appearance.title')}</TabsTrigger>
         </TabsList>
         <TabsContent value="pomodoro" className="mt-4 space-y-8">
           <Card>

@@ -44,13 +44,14 @@ export function ThemeSettings() {
           id="dark-mode"
           checked={mode === 'dark'}
           onCheckedChange={(checked) => setMode(checked ? 'dark' : 'light')}
+          data-gtm-id="toggle-darkmode"
         />
       </div>
       <div>
         <h4 className="font-semibold text-xs text-muted-foreground mb-3 uppercase tracking-wider">{t('themeSettings.themesLabel')}</h4>
         <div className="grid grid-cols-4 gap-2">
           {themes.map((theme) => (
-            <div key={theme.name} className="flex flex-col items-center gap-2 cursor-pointer" onClick={() => setTheme(theme)}>
+            <div key={theme.name} className="flex flex-col items-center gap-2 cursor-pointer" onClick={() => setTheme(theme)} data-gtm-id={`select-theme-${theme.name.toLowerCase()}`}>
               <div className={cn("h-10 w-10 rounded-full flex items-center justify-center border-2", currentTheme.name === theme.name ? "border-primary" : "border-transparent")}>
                 <div className="h-8 w-8 rounded-full flex overflow-hidden">
                   <div style={{ background: `hsl(${theme.primary})` }} className="w-1/2 h-full" />

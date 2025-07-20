@@ -105,7 +105,7 @@ const Profile = () => {
                   <Input id="full_name" {...register('full_name')} />
                   {errors.full_name && <p className="text-sm text-red-500">{errors.full_name.message}</p>}
                 </div>
-                <Button type="submit" className="w-full" disabled={saving}>
+                <Button type="submit" className="w-full" disabled={saving} data-gtm-id="submit-save-profile">
                   {saving ? t('profile.submitButtonLoading') : t('profile.submitButton')}
                 </Button>
               </form>

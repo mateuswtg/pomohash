@@ -78,7 +78,7 @@ export function ShareListDialog({ list, children }: ShareListDialogProps) {
             <Label htmlFor="username">{t('shareListDialog.usernameLabel')}</Label>
             <div className="flex items-center space-x-2">
               <Input id="username" value={inviteUsername} onChange={(e) => setInviteUsername(e.target.value)} placeholder={t('shareListDialog.usernamePlaceholder')} />
-              <Button onClick={handleInvite} disabled={loading} size="icon"><UserPlus className="h-4 w-4" /></Button>
+              <Button onClick={handleInvite} disabled={loading} size="icon" data-gtm-id="submit-share-invite"><UserPlus className="h-4 w-4" /></Button>
             </div>
           </div>
         </div>

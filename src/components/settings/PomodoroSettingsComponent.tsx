@@ -106,7 +106,7 @@ export function PomodoroSettingsComponent() {
         }} />
       </div>
       <div className="flex justify-end pt-4">
-        <Button type="button" onClick={handleSave}>{t('pomodoroSettings.saveButton')}</Button>
+        <Button type="button" onClick={handleSave} data-gtm-id="submit-save-pomodoro-settings">{t('pomodoroSettings.saveButton')}</Button>
       </div>
     </div>
   );

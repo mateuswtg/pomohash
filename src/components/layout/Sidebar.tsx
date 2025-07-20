@@ -97,7 +97,7 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
           {!isMobile && (
             <Popover open={isCreateOpen} onOpenChange={setIsCreateOpen}>
               <PopoverTrigger asChild>
-                <Button variant="ghost" size="icon">
+                <Button variant="ghost" size="icon" data-gtm-id="open-createlist-popover">
                   <Plus className="h-4 w-4" />
                 </Button>
               </PopoverTrigger>
@@ -126,8 +126,8 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
                           />
                         </div>
                         <div className="flex justify-end gap-2">
-                          <Button variant="ghost" onClick={resetCreation}>{t('sidebar.backButton', 'Voltar')}</Button>
-                          <Button onClick={handleCreate}>{t('sidebar.createListButton', 'Criar Lista')}</Button>
+                          <Button variant="ghost" onClick={resetCreation} data-gtm-id="click-createlist-back">{t('sidebar.backButton', 'Voltar')}</Button>
+                          <Button onClick={handleCreate} data-gtm-id="submit-createlist">{t('sidebar.createListButton', 'Criar Lista')}</Button>
                         </div>
                       </div>
                     ) : (
@@ -136,12 +136,12 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
                           <h4 className="font-medium leading-none">{t('sidebar.createNewList', 'Criar Nova Lista')}</h4>
                           <p className="text-sm text-muted-foreground">{t('sidebar.startFromScratch', 'Comece do zero ou use um modelo.')}</p>
                         </div>
-                        <Button variant="outline" onClick={() => onCreateList(t('sidebar.newListDefault', 'Nova Lista'))}>
+                        <Button variant="outline" onClick={() => onCreateList(t('sidebar.newListDefault', 'Nova Lista'))} data-gtm-id="click-createlist-blank">
                           <Plus className="mr-2 h-4 w-4" /> {t('sidebar.blankList', 'Lista em Branco')}
                         </Button>
                         <div className="grid grid-cols-2 gap-2">
                           {listTemplates.map(template => (
-                            <Button key={template.id} variant="ghost" className="h-auto p-3 flex flex-col gap-2 items-center justify-center" onClick={() => handleSelectTemplate(template)}>
+                            <Button key={template.id} variant="ghost" className="h-auto p-3 flex flex-col gap-2 items-center justify-center" onClick={() => handleSelectTemplate(template)} data-gtm-id={`click-createlist-template-${template.id}`}>
                               <span className="text-2xl">{template.icon}</span>
                               <span className="text-xs text-center">{template.name}</span>
                             </Button>
@@ -160,7 +160,7 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
         {isMobile && (
           <Popover open={isCreateOpen} onOpenChange={setIsCreateOpen}>
             <PopoverTrigger asChild>
-              <Button className="w-full mb-4" size="sm">
+              <Button className="w-full mb-4" size="sm" data-gtm-id="open-createlist-popover-mobile">
                 <Plus className="mr-2 h-4 w-4" />
                 {t('sidebar.createNewList', 'Criar Nova Lista')}
               </Button>
@@ -190,8 +190,8 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
                         />
                       </div>
                       <div className="flex justify-end gap-2">
-                        <Button variant="ghost" onClick={resetCreation}>{t('sidebar.backButton', 'Voltar')}</Button>
-                        <Button onClick={handleCreate}>{t('sidebar.createListButton', 'Criar Lista')}</Button>
+                        <Button variant="ghost" onClick={resetCreation} data-gtm-id="click-createlist-back-mobile">{t('sidebar.backButton', 'Voltar')}</Button>
+                        <Button onClick={handleCreate} data-gtm-id="submit-createlist-mobile">{t('sidebar.createListButton', 'Criar Lista')}</Button>
                       </div>
                     </div>
                   ) : (
@@ -200,12 +200,12 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
                         <h4 className="font-medium leading-none">{t('sidebar.createNewList', 'Criar Nova Lista')}</h4>
                         <p className="text-sm text-muted-foreground">{t('sidebar.startFromScratch', 'Comece do zero ou use um modelo.')}</p>
                       </div>
-                      <Button variant="outline" onClick={() => onCreateList(t('sidebar.newListDefault', 'Nova Lista'))}>
+                      <Button variant="outline" onClick={() => onCreateList(t('sidebar.newListDefault', 'Nova Lista'))} data-gtm-id="click-createlist-blank-mobile">
                         <Plus className="mr-2 h-4 w-4" /> {t('sidebar.blankList', 'Lista em Branco')}
                       </Button>
                       <div className="grid grid-cols-2 gap-2">
                         {listTemplates.map(template => (
-                          <Button key={template.id} variant="ghost" className="h-auto p-3 flex flex-col gap-2 items-center justify-center" onClick={() => handleSelectTemplate(template)}>
+                          <Button key={template.id} variant="ghost" className="h-auto p-3 flex flex-col gap-2 items-center justify-center" onClick={() => handleSelectTemplate(template)} data-gtm-id={`click-createlist-template-${template.id}-mobile`}>
                             <span className="text-2xl">{template.icon}</span>
                             <span className="text-xs text-center">{template.name}</span>
                           </Button>
@@ -248,7 +248,7 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
           {showEmptyState && (
             <div className="text-center p-4 space-y-4">
               <p className="text-sm text-muted-foreground">{t('sidebar.onboarding.title')}</p>
-              <Button onClick={() => setIsCreateOpen(true)} className="w-full">
+              <Button onClick={() => setIsCreateOpen(true)} className="w-full" data-gtm-id="click-onboarding-createlist">
                 <Plus className="mr-2 h-4 w-4" />
                 {t('sidebar.onboarding.button')}
               </Button>
@@ -272,6 +272,7 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
                       variant={activeListId === list.id && location.pathname !== '/today' ? 'secondary' : 'ghost'}
                       className="justify-start overflow-hidden text-left w-full"
                       onClick={() => handleSelectList(list.id)}
+                      data-gtm-id={`select-list-${list.id}`}
                     >
                       <span className="truncate">{list.name}</span>
                     </Button>
@@ -282,6 +283,7 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
                         variant="ghost"
                         size="icon"
                         className="h-8 w-8 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
+                        data-gtm-id={`open-deletelist-dialog-${list.id}`}
                       >
                         <Trash2 className="h-4 w-4 text-muted-foreground" />
                       </Button>
@@ -295,7 +297,7 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
                       </AlertDialogHeader>
                       <AlertDialogFooter>
                         <AlertDialogCancel>{t('sidebar.deleteListDialog.cancel')}</AlertDialogCancel>
-                        <AlertDialogAction onClick={() => onDeleteList(list.id)} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+                        <AlertDialogAction onClick={() => onDeleteList(list.id)} className="bg-destructive text-destructive-foreground hover:bg-destructive/90" data-gtm-id={`submit-deletelist-${list.id}`}>
                           {t('sidebar.deleteListDialog.confirm')}
                         </AlertDialogAction>
                       </AlertDialogFooter>
