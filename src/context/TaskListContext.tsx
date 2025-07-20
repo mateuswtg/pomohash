@@ -7,15 +7,17 @@ import type { TaskList } from '@/components/pomodoro/TodoList';
 import type { Task } from '@/components/pomodoro/TaskItem';
 import { generateUUID } from '@/lib/utils';
 import { listTemplates } from '@/lib/templates';
+import { Invitation } from '@/components/layout/Notifications';
 
 interface TaskListContextType {
   lists: TaskList[];
+  invitations: Invitation[];
   setLists: React.Dispatch<React.SetStateAction<TaskList[]>>;
   activeList: TaskList | null;
   activeListId: string | null;
   loading: boolean;
   setActiveListId: React.Dispatch<React.SetStateAction<string | null>>;
-  fetchLists: () => Promise<void>;
+  fetchData: () => Promise<void>;
   handleCreateList: (listName: string, templateId?: string) => Promise<void>;
   handleDeleteList: (listId: string) => Promise<void>;
   handleAddTask: (taskData: Partial<Task> & { text: string }) => Promise<void>;
@@ -25,6 +27,7 @@ interface TaskListContextType {
   handleUpdateTask: (taskId: string, updates: Partial<Task> & { assignee_ids?: string[] }) => Promise<void>;
   handleRenameList: (newName: string) => Promise<void>;
   handleArchiveCompleted: () => Promise<void>;
+  handleInvitationResponse: (invitation: Invitation, accept: boolean) => Promise<void>;
 }
 
 const TaskListContext = createContext<TaskListContextType | undefined>(undefined);
@@ -34,34 +37,43 @@ const broadcastUpdate = () => {
   channel.send({
     type: 'broadcast',
     event: 'update',
-    payload: { message: 'A change occurred' },
+    payload: { message: `Update triggered by user at ${new Date().toISOString()}` },
   });
 };
 
 export const TaskListProvider = ({ children }: { children: ReactNode }) => {
   const { user } = useAuth();
   const [lists, setLists] = useLocalStorage<TaskList[]>('pomodoro-lists', []);
+  const [invitations, setInvitations] = useState<Invitation[]>([]);
   const [activeListId, setActiveListId] = useLocalStorage<string | null>('pomodoro-active-list', null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [hasInitialized, setHasInitialized] = useState(false);
 
   const activeList = useMemo(() => lists.find(l => l.id === activeListId) || null, [lists, activeListId]);
 
-  const fetchLists = useCallback(async () => {
+  const fetchData = useCallback(async () => {
     if (!user) { setLoading(false); return; }
     setLoading(true);
     try {
-      const { data, error } = await supabase.rpc('get_my_lists_and_tasks');
-      if (error) throw error;
-      const listsData = (data as unknown as TaskList[]) || [];
+      const [listsRes, invitesRes] = await Promise.all([
+        supabase.rpc('get_my_lists_and_tasks'),
+        supabase.rpc('get_my_invitations')
+      ]);
+
+      if (listsRes.error) throw listsRes.error;
+      if (invitesRes.error) throw invitesRes.error;
+
+      const listsData = (listsRes.data as unknown as TaskList[]) || [];
       setLists(listsData);
+      setInvitations(invitesRes.data || []);
+
       if (listsData.length > 0 && !listsData.some(l => l.id === activeListId)) {
         setActiveListId(listsData[0].id);
       } else if (listsData.length === 0) {
         setActiveListId(null);
       }
     } catch (error: any) {
-      if (!hasInitialized) showError(`Erro ao carregar listas: ${error.message}`);
+      if (!hasInitialized) showError(`Erro ao carregar dados: ${error.message}`);
     } finally {
       setLoading(false);
       if (!hasInitialized) setHasInitialized(true);
@@ -87,7 +99,7 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
           if (tasksError) throw tasksError;
         }
         
-        await fetchLists();
+        await fetchData();
         setActiveListId(listData.id);
         showSuccess(`Lista "${listName}" criada com sucesso!`);
       } catch (error: any) {
@@ -107,7 +119,7 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
       setActiveListId(newList.id);
       showSuccess(`Lista "${listName}" criada!`);
     }
-  }, [user, fetchLists, setActiveListId, setLists]);
+  }, [user, fetchData, setActiveListId, setLists]);
 
   const handleToggleTask = useCallback(async (taskId: string) => {
     if (!activeList) return;
@@ -118,17 +130,17 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
       if (error) {
         showError(`Erro ao atualizar tarefa: ${error.message}`);
       } else {
-        await fetchLists();
+        await fetchData();
         broadcastUpdate();
       }
     } else {
       setLists(lists => lists.map(list => list.id === activeListId ? { ...list, tasks: list.tasks.map(t => t.id === taskId ? { ...t, completed: !t.completed } : t) } : list));
     }
-  }, [activeList, activeListId, user, fetchLists, setLists]);
+  }, [activeList, activeListId, user, fetchData, setLists]);
 
   useEffect(() => {
     if (user && !hasInitialized) {
-      fetchLists();
+      fetchData();
     } else if (!user) {
       if (lists.length === 0 || !activeListId) {
         const localListId = generateUUID();
@@ -139,7 +151,7 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
       setHasInitialized(true);
       setLoading(false);
     }
-  }, [user, hasInitialized, lists.length, activeListId, fetchLists, setLists, setActiveListId]);
+  }, [user, hasInitialized, lists.length, activeListId, fetchData, setLists, setActiveListId]);
 
   const handleDeleteList = useCallback(async (listId: string) => {
     const listToDelete = lists.find(l => l.id === listId);
@@ -177,7 +189,7 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
         if (error) {
           showError(`Erro ao adicionar tarefa: ${error.message}`);
         } else {
-          await fetchLists();
+          await fetchData();
           broadcastUpdate();
         }
       } catch (error: any) {
@@ -187,7 +199,7 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
       const newTask: Task = { id: generateUUID(), list_id: activeListId, completed: false, created_at: new Date().toISOString(), ...taskData };
       setLists(lists => lists.map(list => list.id === activeListId ? { ...list, tasks: [...list.tasks, newTask] } : list));
     }
-  }, [activeListId, user, fetchLists, setLists]);
+  }, [activeListId, user, fetchData, setLists]);
 
   const handleDeleteTask = useCallback(async (taskId: string) => {
     if (!activeListId) return;
@@ -197,7 +209,7 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
         if (error) {
           showError(`Erro ao deletar tarefa: ${error.message}`);
         } else {
-          await fetchLists();
+          await fetchData();
           broadcastUpdate();
         }
       } catch (error: any) {
@@ -206,7 +218,7 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
     } else {
       setLists(lists => lists.map(list => list.id === activeListId ? { ...list, tasks: list.tasks.filter(t => t.id !== taskId) } : list));
     }
-  }, [activeListId, user, fetchLists, setLists]);
+  }, [activeListId, user, fetchData, setLists]);
 
   const handleArchiveTask = useCallback(async (taskId: string) => {
     if (!activeListId) return;
@@ -217,7 +229,7 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
           showError(`Erro ao arquivar tarefa: ${error.message}`);
         } else {
           showSuccess('Tarefa arquivada.');
-          await fetchLists();
+          await fetchData();
           broadcastUpdate();
         }
       } catch (error: any) {
@@ -226,7 +238,7 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
     } else {
       setLists(lists => lists.map(list => list.id === activeListId ? { ...list, tasks: list.tasks.filter(t => t.id !== taskId) } : list));
     }
-  }, [activeListId, user, fetchLists, setLists]);
+  }, [activeListId, user, fetchData, setLists]);
 
   const handleUpdateTask = useCallback(async (taskId: string, updates: Partial<Task> & { assignee_ids?: string[] }) => {
     if (!activeListId) return;
@@ -253,7 +265,7 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
             if (insertError) throw insertError;
           }
         }
-        await fetchLists();
+        await fetchData();
         broadcastUpdate();
       } catch (error: any) {
         showError(`Erro ao atualizar tarefa: ${error.message}`);
@@ -272,7 +284,7 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
         )
       );
     }
-  }, [activeListId, user, fetchLists, setLists]);
+  }, [activeListId, user, fetchData, setLists]);
 
   const handleRenameList = useCallback(async (newName: string) => {
     if (!activeListId) return;
@@ -282,7 +294,7 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
         if (error) {
           showError(`Erro ao renomear lista: ${error.message}`);
         } else {
-          await fetchLists();
+          await fetchData();
           broadcastUpdate();
         }
       } catch (error: any) {
@@ -291,7 +303,7 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
     } else {
       setLists(lists => lists.map(list => list.id === activeListId ? { ...list, name: newName } : list));
     }
-  }, [activeListId, user, fetchLists, setLists]);
+  }, [activeListId, user, fetchData, setLists]);
 
   const handleArchiveCompleted = useCallback(async () => {
     if (!activeListId) return;
@@ -300,7 +312,7 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
         const { error } = await supabase.rpc('archive_completed_tasks', { p_list_id: activeListId });
         if (error) throw error;
         showSuccess('Tarefas concluídas foram arquivadas.');
-        await fetchLists();
+        await fetchData();
         broadcastUpdate();
       } catch (error: any) {
         showError(`Erro ao arquivar tarefas: ${error.message}`);
@@ -309,7 +321,35 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
       setLists(lists => lists.map(list => list.id === activeListId ? { ...list, tasks: list.tasks.filter(t => !t.completed) } : list));
       showSuccess('Tarefas concluídas foram removidas.');
     }
-  }, [activeListId, user, fetchLists, setLists]);
+  }, [activeListId, user, fetchData, setLists]);
+
+  const handleInvitationResponse = useCallback(async (invitation: Invitation, accept: boolean) => {
+    if (!user) return;
+
+    if (accept) {
+      const { error: memberError } = await supabase
+        .from('list_members')
+        .insert({ list_id: invitation.list_id, user_id: user.id });
+
+      if (memberError) {
+        showError(`Erro ao aceitar convite: ${memberError.message}`);
+        return;
+      }
+    }
+
+    const { error: updateError } = await supabase
+      .from('list_invitations')
+      .update({ status: accept ? 'accepted' : 'declined' })
+      .eq('id', invitation.id);
+    
+    if (updateError) {
+      showError(`Erro ao responder convite: ${updateError.message}`);
+    } else {
+      showSuccess(accept ? 'Convite aceito!' : 'Convite recusado.');
+      await fetchData();
+      broadcastUpdate();
+    }
+  }, [user, fetchData]);
 
   useEffect(() => {
     if (user && hasInitialized) {
@@ -318,11 +358,7 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
       channel
         .on('broadcast', { event: 'update' }, (payload) => {
           console.log('Broadcast update received!', payload);
-          fetchLists();
-        })
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'list_invitations', filter: `invitee_id=eq.${user.id}` }, (payload) => {
-          console.log('Invitation change received!', payload);
-          fetchLists();
+          fetchData();
         })
         .subscribe(status => {
           if (status === 'SUBSCRIBED') {
@@ -334,16 +370,16 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
         supabase.removeChannel(channel);
       };
     }
-  }, [user, hasInitialized, fetchLists]);
+  }, [user, hasInitialized, fetchData]);
 
   const value = useMemo(() => ({
-    lists, setLists, activeList, activeListId, loading, setActiveListId, fetchLists,
+    lists, invitations, setLists, activeList, activeListId, loading, setActiveListId, fetchData,
     handleCreateList, handleDeleteList, handleAddTask, handleToggleTask, handleDeleteTask,
-    handleArchiveTask, handleUpdateTask, handleRenameList, handleArchiveCompleted,
+    handleArchiveTask, handleUpdateTask, handleRenameList, handleArchiveCompleted, handleInvitationResponse,
   }), [
-    lists, setLists, activeList, activeListId, loading, setActiveListId, fetchLists,
+    lists, invitations, setLists, activeList, activeListId, loading, setActiveListId, fetchData,
     handleCreateList, handleDeleteList, handleAddTask, handleToggleTask, handleDeleteTask,
-    handleArchiveTask, handleUpdateTask, handleRenameList, handleArchiveCompleted,
+    handleArchiveTask, handleUpdateTask, handleRenameList, handleArchiveCompleted, handleInvitationResponse,
   ]);
 
   return (
