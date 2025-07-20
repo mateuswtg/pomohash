@@ -3,12 +3,14 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContaine
 import { TaskList } from '@/components/pomodoro/TodoList';
 import { differenceInDays, format, addDays } from 'date-fns';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useTranslation } from 'react-i18next';
 
 interface GanttChartViewProps {
   list: TaskList;
 }
 
 const GanttTooltip = ({ active, payload, label }: any) => {
+  const { t } = useTranslation();
   if (active && payload && payload.length) {
     const data = payload[0].payload;
     return (
@@ -16,7 +18,7 @@ const GanttTooltip = ({ active, payload, label }: any) => {
         <div className="grid grid-cols-1 gap-1 mb-2">
           <div className="flex flex-col">
             <span className="text-[0.70rem] uppercase text-muted-foreground">
-              Tarefa
+              {t('ganttChart.tooltipTask')}
             </span>
             <span className="font-bold text-foreground truncate max-w-[200px]">
               {label}
@@ -26,7 +28,7 @@ const GanttTooltip = ({ active, payload, label }: any) => {
         <div className="grid grid-cols-2 gap-2">
            <div className="flex flex-col">
             <span className="text-[0.70rem] uppercase text-muted-foreground">
-              Início
+              {t('ganttChart.tooltipStart')}
             </span>
             <span className="font-bold">
               {format(new Date(data.startDate + 'T00:00:00'), 'dd/MM/yy')}
@@ -34,7 +36,7 @@ const GanttTooltip = ({ active, payload, label }: any) => {
           </div>
            <div className="flex flex-col">
             <span className="text-[0.70rem] uppercase text-muted-foreground">
-              Fim
+              {t('ganttChart.tooltipEnd')}
             </span>
             <span className="font-bold">
               {format(new Date(data.endDate + 'T00:00:00'), 'dd/MM/yy')}
@@ -59,6 +61,7 @@ const CustomYAxisTick = ({ y, payload }: any) => {
 };
 
 export function GanttChartView({ list }: GanttChartViewProps) {
+  const { t } = useTranslation();
   const { chartData, projectStartDate, projectDuration } = useMemo(() => {
     const tasksWithDates = list.tasks.filter(t => t.start_date && t.end_date);
     if (tasksWithDates.length === 0) {
@@ -90,10 +93,10 @@ export function GanttChartView({ list }: GanttChartViewProps) {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Gráfico de Gantt</CardTitle>
+          <CardTitle>{t('ganttChart.title')}</CardTitle>
         </CardHeader>
         <CardContent className="flex items-center justify-center h-96">
-          <p className="text-muted-foreground">Nenhuma tarefa com datas de início e fim para exibir.</p>
+          <p className="text-muted-foreground">{t('ganttChart.empty')}</p>
         </CardContent>
       </Card>
     );
@@ -104,7 +107,7 @@ export function GanttChartView({ list }: GanttChartViewProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Gráfico de Gantt</CardTitle>
+        <CardTitle>{t('ganttChart.title')}</CardTitle>
       </CardHeader>
       <CardContent>
         <div style={{ width: '100%', height: chartData.length * 50 + 60 }}>
@@ -134,7 +137,7 @@ export function GanttChartView({ list }: GanttChartViewProps) {
               <Tooltip content={<GanttTooltip />} cursor={{ fill: 'hsl(var(--muted))' }} />
               {todayOffset >= 0 && todayOffset <= projectDuration && (
                 <ReferenceLine x={todayOffset} stroke="hsl(var(--destructive))" strokeDasharray="3 3">
-                   <text x={todayOffset} y="95%" dy={15} fill="hsl(var(--destructive))" textAnchor="middle">Hoje</text>
+                   <text x={todayOffset} y="95%" dy={15} fill="hsl(var(--destructive))" textAnchor="middle">{t('ganttChart.today')}</text>
                 </ReferenceLine>
               )}
               <Bar dataKey="range" fill="hsl(var(--primary))" radius={[4, 4, 4, 4]} />

@@ -80,7 +80,7 @@ export function PomodoroApp({
   if (!activeList) {
     return (
       <div className="flex items-center justify-center h-full">
-        <p className="text-muted-foreground">Selecione uma lista para começar ou crie uma nova.</p>
+        <p className="text-muted-foreground">{t('pomodoroApp.noListSelected')}</p>
       </div>
     );
   }

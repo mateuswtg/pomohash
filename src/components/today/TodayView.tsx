@@ -4,6 +4,7 @@ import { Task, TaskItem } from '@/components/pomodoro/TaskItem';
 import { isToday, isWithinInterval } from 'date-fns';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useTranslation } from 'react-i18next';
 
 interface TodayViewProps {
   lists: ITaskList[];
@@ -14,6 +15,7 @@ interface TodayViewProps {
 }
 
 export function TodayView({ lists, isLoading, onToggleTask, onUpdateTask, onDeleteTask }: TodayViewProps) {
+  const { t } = useTranslation();
   const todayTasks = useMemo(() => {
     const today = new Date();
     const allTasks: (Task & { listName: string })[] = [];
@@ -62,9 +64,9 @@ export function TodayView({ lists, isLoading, onToggleTask, onUpdateTask, onDele
     <div className="container mx-auto p-4 sm:p-6 lg:p-8">
       <Card>
         <CardHeader>
-          <CardTitle className="text-2xl">Tarefas para Hoje</CardTitle>
+          <CardTitle className="text-2xl">{t('todayView.title')}</CardTitle>
           <CardDescription>
-            Estas são as tarefas agendadas para hoje em todos os seus projetos.
+            {t('todayView.description')}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -89,9 +91,9 @@ export function TodayView({ lists, isLoading, onToggleTask, onUpdateTask, onDele
             </div>
           ) : (
             <div className="text-center py-16">
-              <p className="text-muted-foreground">Nenhuma tarefa agendada para hoje. Aproveite o dia!</p>
+              <p className="text-muted-foreground">{t('todayView.emptyTitle')}</p>
               <p className="text-sm text-muted-foreground mt-2">
-                Você pode agendar tarefas editando suas datas de início e fim.
+                {t('todayView.emptyDescription')}
               </p>
             </div>
           )}

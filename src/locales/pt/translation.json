@@ -1,17 +1,22 @@
 {
+  "header": {
+    "profile": "Perfil",
+    "logout": "Sair",
+    "login": "Entrar"
+  },
   "login": {
-    "title": "Acesse sua Conta",
+    "title": "Bem-vindo de volta!",
     "description": "Não tem uma conta?",
     "signupLink": "Cadastre-se",
-    "identifierLabel": "E-mail ou Usuário",
-    "identifierPlaceholder": "seu@email.com ou seu_usuario",
-    "identifierRequired": "E-mail ou usuário é obrigatório.",
+    "identifierLabel": "Email ou Nome de Usuário",
+    "identifierPlaceholder": "seu@email.com",
     "passwordLabel": "Senha",
-    "passwordRequired": "Senha é obrigatória.",
     "forgotPasswordLink": "Esqueceu a senha?",
     "submitButton": "Entrar",
     "submitButtonLoading": "Entrando...",
-    "invalidCredentialsError": "Credenciais inválidas.",
+    "identifierRequired": "Email ou nome de usuário é obrigatório.",
+    "passwordRequired": "Senha é obrigatória.",
+    "invalidCredentialsError": "Credenciais inválidas. Por favor, tente novamente.",
     "successMessage": "Login realizado com sucesso!"
   },
   "signup": {
@@ -19,66 +24,85 @@
     "description": "Já tem uma conta?",
     "loginLink": "Faça login",
     "fullNameLabel": "Nome Completo",
-    "fullNameMinChars": "Nome completo deve ter no mínimo 3 caracteres.",
-    "usernameLabel": "Usuário",
-    "usernameMinChars": "Usuário deve ter no mínimo 3 caracteres.",
-    "emailLabel": "E-mail",
-    "invalidEmail": "E-mail inválido.",
+    "fullNameMinChars": "O nome completo deve ter pelo menos 3 caracteres.",
+    "usernameLabel": "Nome de Usuário",
+    "usernameMinChars": "O nome de usuário deve ter pelo menos 3 caracteres.",
+    "emailLabel": "Email",
+    "invalidEmail": "Por favor, insira um email válido.",
     "passwordLabel": "Senha",
-    "passwordMinChars": "A senha deve ter no mínimo 6 caracteres.",
+    "passwordMinChars": "A senha deve ter pelo menos 6 caracteres.",
     "dobLabel": "Data de Nascimento",
     "invalidDob": "Data de nascimento inválida.",
-    "referralLabel": "Onde ouviu falar da gente?",
+    "referralLabel": "Como nos conheceu?",
     "referralPlaceholder": "Selecione uma opção",
     "referralRequired": "Por favor, selecione uma opção.",
     "referralOptions": {
-      "social_media": "Redes Sociais",
+      "social_media": "Rede Social",
       "friends": "Amigos",
-      "google": "Busca no Google",
+      "google": "Google",
       "other": "Outro"
     },
     "submitButton": "Criar Conta",
-    "submitButtonLoading": "Criando conta...",
-    "successMessage": "Conta criada com sucesso! Verifique seu e-mail para confirmação."
+    "submitButtonLoading": "Criando...",
+    "successMessage": "Conta criada! Verifique seu email para confirmação."
   },
   "forgotPassword": {
     "title": "Recuperar Senha",
-    "description": "Digite seu e-mail para receber as instruções.",
-    "emailLabel": "E-mail",
+    "description": "Digite seu email para receber o link de recuperação.",
+    "emailLabel": "Email",
     "emailPlaceholder": "seu@email.com",
-    "invalidEmail": "E-mail inválido.",
-    "submitButton": "Enviar Instruções",
+    "invalidEmail": "Por favor, insira um email válido.",
+    "submitButton": "Enviar Link",
     "submitButtonLoading": "Enviando...",
+    "successMessage": "Link de recuperação enviado para seu email.",
     "backToLogin": "Lembrou a senha?",
-    "loginLink": "Fazer login",
-    "successMessage": "Instruções para redefinir a senha foram enviadas para o seu e-mail."
+    "loginLink": "Faça login"
   },
   "updatePassword": {
-    "title": "Defina sua Nova Senha",
+    "title": "Atualizar Senha",
     "passwordLabel": "Nova Senha",
-    "passwordMinChars": "A nova senha deve ter no mínimo 6 caracteres.",
-    "submitButton": "Salvar Nova Senha",
-    "submitButtonLoading": "Salvando...",
+    "passwordMinChars": "A senha deve ter pelo menos 6 caracteres.",
+    "submitButton": "Atualizar Senha",
+    "submitButtonLoading": "Atualizando...",
     "successMessage": "Senha atualizada com sucesso!"
   },
   "profile": {
     "title": "Seu Perfil",
-    "description": "Atualize suas informações pessoais.",
-    "emailLabel": "E-mail",
-    "usernameLabel": "Usuário",
-    "usernameMinChars": "Usuário deve ter no mínimo 3 caracteres.",
+    "description": "Atualize suas informações de perfil.",
+    "emailLabel": "Email",
+    "usernameLabel": "Nome de Usuário",
+    "usernameMinChars": "O nome de usuário deve ter pelo menos 3 caracteres.",
     "fullNameLabel": "Nome Completo",
-    "fullNameMinChars": "Nome completo deve ter no mínimo 3 caracteres.",
+    "fullNameMinChars": "O nome completo deve ter pelo menos 3 caracteres.",
     "submitButton": "Salvar Alterações",
     "submitButtonLoading": "Salvando...",
-    "backToPomodoro": "Voltar para o Pomodoro",
     "loadError": "Erro ao carregar perfil.",
-    "updateSuccess": "Perfil atualizado com sucesso!"
+    "updateSuccess": "Perfil atualizado com sucesso!",
+    "backToPomodoro": "Voltar para o Pomodoro"
   },
-  "header": {
-    "profile": "Perfil",
-    "logout": "Sair",
-    "login": "Fazer Login"
+  "sidebar": {
+    "title": "Listas",
+    "createListPopover": {
+      "title": "Criar Nova Lista",
+      "description": "Dê um nome e escolha o tipo da sua nova lista.",
+      "label": "Nome da Lista",
+      "placeholder": "Ex: Trabalho, Estudos...",
+      "cancel": "Cancelar",
+      "create": "Criar"
+    },
+    "deleteListDialog": {
+      "title": "Tem certeza?",
+      "description": "Esta ação não pode ser desfeita. Isso excluirá permanentemente a lista \"{{listName}}\".",
+      "cancel": "Cancelar",
+      "confirm": "Excluir"
+    },
+    "footerLink": "Pomodoro",
+    "today": "Hoje",
+    "listType": "Tipo de Lista",
+    "listTypeStandard": "Padrão",
+    "listTypeStandardDesc": "Para tarefas simples e Pomodoro.",
+    "listTypeProject": "Projeto",
+    "listTypeProjectDesc": "Para gestão com Kanban, Gantt e mais."
   },
   "pomodoro": {
     "tabs": {
@@ -88,144 +112,206 @@
     },
     "startButton": "INICIAR",
     "pauseButton": "PAUSAR",
-    "session": "Sessão",
     "loginPrompt": "Gostando do app? <1>Faça login</1> ou <3>crie uma conta</3> para salvar suas tarefas e acessá-las de qualquer lugar."
   },
-  "sidebar": {
-    "title": "Minhas Listas",
-    "createListPopover": {
-      "title": "Criar Nova Lista",
-      "description": "Dê um nome para sua nova lista.",
-      "label": "Nome da Lista",
-      "placeholder": "Ex: Estudos",
-      "cancel": "Cancelar",
-      "create": "Criar"
-    },
-    "deleteListPopover": {
-      "title": "Confirmar Exclusão",
-      "description": "Excluir a lista \"{{listName}}\"?",
-      "confirm": "Sim, Excluir"
-    },
-    "footerLink": "Pomodoro"
+  "todayView": {
+    "title": "Tarefas para Hoje",
+    "description": "Estas são as tarefas agendadas para hoje em todos os seus projetos.",
+    "emptyTitle": "Nenhuma tarefa agendada para hoje. Aproveite o dia!",
+    "emptyDescription": "Você pode agendar tarefas editando suas datas de início e fim."
+  },
+  "taskDetailsDialog": {
+    "title": "Detalhes da Tarefa",
+    "description": "Edite os detalhes da sua tarefa aqui. Clique em salvar quando terminar.",
+    "taskLabel": "Nome da Tarefa",
+    "notesLabel": "Descrição",
+    "notesPlaceholder": "Adicione notas ou detalhes...",
+    "assigneeLabel": "Responsável",
+    "startDateLabel": "Início",
+    "endDateLabel": "Fim",
+    "datePlaceholder": "Escolha",
+    "tagsLabel": "Etiquetas",
+    "cancelButton": "Cancelar",
+    "saveButton": "Salvar Alterações",
+    "emptyTaskError": "O nome da tarefa não pode estar vazio."
+  },
+  "projectView": {
+    "tabTasks": "Tarefas",
+    "tabKanban": "Kanban",
+    "tabTable": "Tabela",
+    "tabCalendar": "Calendário",
+    "tabCharts": "Gráficos",
+    "tabGantt": "Gantt",
+    "tabReport": "Relatório",
+    "manageStages": "Gerenciar Etapas"
+  },
+  "reportView": {
+    "title": "Relatório de Tarefas Concluídas",
+    "description": "Aqui estão todas as tarefas marcadas como concluídas neste projeto.",
+    "archiveButton": "Arquivar Concluídas",
+    "empty": "Nenhuma tarefa concluída para exibir."
+  },
+  "ganttChart": {
+    "title": "Gráfico de Gantt",
+    "empty": "Nenhuma tarefa com datas de início e fim para exibir.",
+    "today": "Hoje",
+    "tooltipTask": "Tarefa",
+    "tooltipStart": "Início",
+    "tooltipEnd": "Fim"
+  },
+  "statusPieChart": {
+    "title": "Tarefas por Etapa",
+    "empty": "Não há tarefas para exibir no gráfico.",
+    "tooltipTasks_one": "{{count}} tarefa",
+    "tooltipTasks_other": "{{count}} tarefas"
+  },
+  "assigneeBarChart": {
+    "title": "Tarefas por Membro",
+    "empty": "Nenhuma tarefa atribuída a membros.",
+    "tooltipTasks_one": "{{count}} tarefa",
+    "tooltipTasks_other": "{{count}} tarefas"
+  },
+  "assigneeSelector": {
+    "buttonText": "Atribuir responsável",
+    "searchPlaceholder": "Buscar membro...",
+    "empty": "Nenhum membro encontrado.",
+    "unassigned": "Não atribuído"
+  },
+  "tagManager": {
+    "placeholder": "Adicionar ou criar tag...",
+    "createPrompt": "Pressione Enter para criar \"{{tag}}\"",
+    "empty": "Nenhuma tag encontrada."
+  },
+  "kanbanStageManager": {
+    "title": "Gerenciar Etapas do Kanban",
+    "newStagePlaceholder": "Nome da nova etapa",
+    "addButton": "Adicionar",
+    "closeButton": "Fechar"
+  },
+  "addProjectTask": {
+    "triggerButton": "Adicionar Tarefa",
+    "title": "Adicionar Nova Tarefa",
+    "stageLabel": "Etapa Inicial",
+    "saveButton": "Salvar Tarefa"
+  },
+  "pomodoroApp": {
+    "noListSelected": "Selecione uma lista para começar ou crie uma nova."
+  },
+  "addTaskForm": {
+    "placeholder": "Adicionar uma tarefa..."
   },
   "nextActionDialog": {
     "breakTitle": "Pausa Concluída!",
     "focusTitle": "Sessão de Foco Concluída!",
-    "description": "Ótimo trabalho! O que você gostaria de fazer agora?",
-    "startFocus": "Iniciar Sessão de Foco",
+    "description": "O que você gostaria de fazer agora?",
+    "startFocus": "Iniciar Foco",
     "startShortBreak": "Iniciar Pausa Curta",
     "startLongBreak": "Iniciar Pausa Longa",
-    "continueFocus": "Continuar Focado (outro Pomodoro)"
+    "continueFocus": "Continuar Foco"
   },
   "pomodoroInfo": {
     "title": "O que é a Técnica Pomodoro?",
     "description": "Uma técnica de gerenciamento de tempo para melhorar o foco e a produtividade.",
-    "body": "A técnica consiste em dividir o trabalho em intervalos focados, tradicionalmente de 25 minutos, separados por pausas curtas.",
-    "focusItem": "Foco (Pomodoro): Trabalhe em uma única tarefa sem interrupções.",
-    "shortBreakItem": "Pausa Curta: Após um Pomodoro, faça uma pausa de 5 minutos.",
-    "longBreakItem": "Pausa Longa: Após quatro Pomodoros, faça uma pausa mais longa, de 15 a 30 minutos.",
-    "applyButton": "Usar Tempo Recomendado",
-    "appliedButton": "Configuração Aplicada!",
-    "closeButton": "Entendi!"
+    "body": "A técnica usa um cronômetro para dividir o trabalho em intervalos, tradicionalmente de 25 minutos de duração, separados por pausas curtas.",
+    "focusItem": "Foco: Um período de trabalho intenso e focado.",
+    "shortBreakItem": "Pausa Curta: Um breve descanso para recarregar.",
+    "longBreakItem": "Pausa Longa: Um descanso mais longo após vários ciclos de foco.",
+    "applyButton": "Aplicar Configurações Recomendadas",
+    "appliedButton": "Aplicado!",
+    "closeButton": "Fechar"
   },
   "settingsDialog": {
-    "title": "Configurações do Timer",
-    "durationLabel": "DURAÇÃO (MINUTOS)",
+    "title": "Configurações do Pomodoro",
+    "durationLabel": "Duração (minutos)",
     "pomodoroLabel": "Pomodoro",
     "shortBreakLabel": "Pausa Curta",
     "longBreakLabel": "Pausa Longa",
-    "cycleModeLabel": "MODO DE CICLO",
+    "cycleModeLabel": "Modo de Ciclo",
     "cycleModeAuto": "Automático",
-    "cycleModeConfirm": "Com Confirmação",
+    "cycleModeConfirm": "Confirmar",
     "cycleModeSingle": "Único",
-    "soundLabel": "Ativar som de notificação?",
+    "soundLabel": "Som de Notificação",
     "saveButton": "Salvar"
   },
   "shareListDialog": {
     "title": "Convidar para \"{{listName}}\"",
-    "description": "Envie um convite para outro usuário colaborar.",
+    "description": "Digite o nome de usuário para enviar um convite.",
     "usernameLabel": "Nome de usuário",
-    "usernamePlaceholder": "Nome de usuário",
+    "usernamePlaceholder": "@usuario",
     "inviteErrorUserNotFound": "Usuário não encontrado.",
     "inviteErrorSelf": "Você não pode convidar a si mesmo.",
-    "inviteErrorAlreadyMember": "Este usuário já é um membro desta lista.",
-    "inviteSuccessPending": "Este usuário já tem um convite pendente.",
-    "inviteSuccessResent": "Convite reenviado para {{username}}!",
-    "inviteSuccessSent": "Convite enviado para {{username}}!"
+    "inviteErrorAlreadyMember": "Este usuário já é um membro da lista.",
+    "inviteErrorCheck": "Erro ao verificar convite: {{message}}",
+    "inviteSuccessPending": "Um convite já está pendente para este usuário.",
+    "inviteErrorResend": "Erro ao reenviar convite: {{message}}",
+    "inviteSuccessResent": "Convite reenviado para {{username}}.",
+    "inviteErrorSend": "Erro ao enviar convite: {{message}}",
+    "inviteSuccessSent": "Convite enviado para {{username}}."
   },
   "listSettingsDialog": {
     "title": "Configurações da Lista",
-    "description": "Gerencie as opções de colaboração.",
+    "description": "Gerencie as configurações de compartilhamento e timer.",
     "sharedTimerLabel": "Timer Compartilhado",
-    "sharedTimerDescription": "Sincronizar o timer para todos.",
-    "membersControlLabel": "Membros podem controlar",
-    "membersControlDescription": "Permitir que membros controlem o timer.",
-    "saveButton": "Salvar",
+    "sharedTimerDescription": "Sincroniza o timer para todos os membros.",
+    "membersControlLabel": "Membros Podem Controlar",
+    "membersControlDescription": "Permite que membros iniciem/pausem o timer.",
+    "errorInitSharedTimer": "Erro ao inicializar timer compartilhado: {{message}}",
+    "errorSaveSettings": "Erro ao salvar configurações: {{message}}",
+    "successSaveSettings": "Configurações salvas com sucesso.",
     "savingButton": "Salvando...",
-    "successSaveSettings": "Configurações salvas!"
-  },
-  "listMembersManager": {
-    "leaveListButton": "Sair da Lista",
-    "errorFetchMembers": "Erro ao buscar membros.",
-    "successRemoveMember": "Membro removido com sucesso.",
-    "successLeaveList": "Você saiu da lista."
-  },
-  "addTaskForm": {
-    "placeholder": "Adicionar uma nova tarefa..."
-  },
-  "taskDetailsDialog": {
-    "title": "Detalhes da Tarefa",
-    "taskLabel": "Tarefa",
-    "emptyTaskError": "O texto da tarefa não pode estar vazio.",
-    "notesLabel": "Notas",
-    "notesPlaceholder": "Adicione notas aqui...",
-    "dueDateLabel": "Data de Entrega",
-    "dueDatePlaceholder": "Escolha uma data",
-    "cancelButton": "Cancelar",
     "saveButton": "Salvar"
   },
-  "musicPlayer": {
-    "title": "Player de Música",
-    "description": "Escolha uma trilha sonora para sua sessão.",
-    "categoryLofi": "Lofi",
-    "categoryMeditation": "Meditação",
-    "categoryAmbient": "Ambiente",
-    "startButton": "Iniciar Player",
-    "nextButton": "Próxima"
+  "listMembersManager": {
+    "errorFetchMembers": "Erro ao buscar membros.",
+    "errorRemoveMember": "Erro ao remover membro: {{message}}",
+    "successRemoveMember": "Membro removido com sucesso.",
+    "errorLeaveList": "Erro ao sair da lista.",
+    "successLeaveList": "Você saiu da lista.",
+    "leaveListButton": "Sair da Lista"
+  },
+  "notifications": {
+    "title": "Notificações",
+    "errorFetch": "Erro ao buscar convites.",
+    "successNewInvite": "Você recebeu um novo convite!",
+    "errorAccept": "Erro ao aceitar convite.",
+    "errorRespond": "Erro ao responder ao convite.",
+    "successAccepted": "Convite aceito!",
+    "successDeclined": "Convite recusado.",
+    "invitationText": "<0>{{inviter}}</0> convidou você para a lista <2>{{listName}}</2>.",
+    "inviterUnknown": "Alguém",
+    "listDeleted": "lista excluída",
+    "declineButton": "Recusar",
+    "acceptButton": "Aceitar",
+    "empty": "Você não tem novas notificações."
   },
   "themeCustomizer": {
-    "title": "Personalizar Aparência",
-    "description": "Ajuste o visual do aplicativo.",
+    "title": "Personalizar Tema",
+    "description": "Escolha as cores e o modo do seu aplicativo.",
     "darkModeLabel": "Modo Escuro",
-    "themesLabel": "TEMAS",
+    "themesLabel": "Temas",
     "themeDefault": "Padrão",
     "themeOcean": "Oceano",
     "themeForest": "Floresta",
     "themeSunset": "Pôr do Sol",
     "themeLavender": "Lavanda",
-    "themeMono": "Monocromático",
+    "themeMono": "Mono",
     "themePink": "Rosa",
-    "customColorLabel": "COR PERSONALIZADA",
+    "customColorLabel": "Cor Personalizada",
     "primaryColorLabel": "Cor Primária"
   },
-  "notifications": {
-    "title": "Notificações",
-    "empty": "Nenhuma notificação nova.",
-    "invitationText": "<1>{{inviter}}</1> convidou você para a lista <3>{{listName}}</3>.",
-    "inviterUnknown": "Alguém",
-    "listDeleted": "excluída",
-    "acceptButton": "Aceitar",
-    "declineButton": "Recusar",
-    "errorFetch": "Erro ao buscar convites.",
-    "successNewInvite": "Você recebeu um novo convite!",
-    "errorAccept": "Erro ao aceitar convite. Verifique suas permissões.",
-    "errorRespond": "Erro ao responder ao convite.",
-    "successAccepted": "Convite aceito!",
-    "successDeclined": "Convite recusado!"
+  "musicPlayer": {
+    "title": "Música para Foco",
+    "description": "Escolha um som para te ajudar a concentrar.",
+    "categoryLofi": "Lofi",
+    "categoryCalm": "Calma",
+    "categoryNature": "Natureza",
+    "categoryWhiteNoise": "Ruído",
+    "nextButton": "Próxima",
+    "startButton": "Tocar Música"
   },
   "notFound": {
-    "title": "404",
-    "description": "Oops! Página não encontrada",
-    "homeLink": "Retornar à Página Inicial"
+    "title": "Página Não Encontrada",
+    "description": "A página que você está procurando não existe.",
+    "homeLink": "Voltar para a Página Inicial"
   }
 }

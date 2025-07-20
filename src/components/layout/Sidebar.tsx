@@ -79,19 +79,19 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
                   />
                 </div>
                 <div className="grid gap-2">
-                  <Label>Tipo de Lista</Label>
+                  <Label>{t('sidebar.listType')}</Label>
                   <RadioGroup defaultValue="standard" value={listType} onValueChange={(value) => setListType(value as 'standard' | 'project')} className="grid grid-cols-2 gap-2">
                     <Label htmlFor="standard" className="cursor-pointer rounded-md border-2 border-muted bg-popover p-3 flex flex-col items-center justify-center gap-2 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
                       <RadioGroupItem value="standard" id="standard" className="sr-only" />
                       <ListIcon className="h-6 w-6" />
-                      <span className="font-semibold">Padrão</span>
-                      <span className="text-xs text-center text-muted-foreground">Para tarefas simples e Pomodoro.</span>
+                      <span className="font-semibold">{t('sidebar.listTypeStandard')}</span>
+                      <span className="text-xs text-center text-muted-foreground">{t('sidebar.listTypeStandardDesc')}</span>
                     </Label>
                     <Label htmlFor="project" className="cursor-pointer rounded-md border-2 border-muted bg-popover p-3 flex flex-col items-center justify-center gap-2 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
                       <RadioGroupItem value="project" id="project" className="sr-only" />
                       <KanbanSquare className="h-6 w-6" />
-                      <span className="font-semibold">Projeto</span>
-                      <span className="text-xs text-center text-muted-foreground">Para gestão com Kanban, Gantt e mais.</span>
+                      <span className="font-semibold">{t('sidebar.listTypeProject')}</span>
+                      <span className="text-xs text-center text-muted-foreground">{t('sidebar.listTypeProjectDesc')}</span>
                     </Label>
                   </RadioGroup>
                 </div>
@@ -115,7 +115,7 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
                 className="justify-start w-full"
               >
                 <CalendarCheck className="mr-2 h-4 w-4" />
-                <span>Hoje</span>
+                <span>{t('sidebar.today')}</span>
               </Button>
             </motion.div>
           </Link>
@@ -158,15 +158,15 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
                     </AlertDialogTrigger>
                     <AlertDialogContent>
                       <AlertDialogHeader>
-                        <AlertDialogTitle>{t('sidebar.deleteListDialog.title', 'Tem certeza?')}</AlertDialogTitle>
+                        <AlertDialogTitle>{t('sidebar.deleteListDialog.title')}</AlertDialogTitle>
                         <AlertDialogDescription>
-                          {t('sidebar.deleteListDialog.description', 'Esta ação não pode ser desfeita. Isso excluirá permanentemente a lista "{{listName}}".', { listName: list.name })}
+                          {t('sidebar.deleteListDialog.description', { listName: list.name })}
                         </AlertDialogDescription>
                       </AlertDialogHeader>
                       <AlertDialogFooter>
-                        <AlertDialogCancel>{t('sidebar.deleteListDialog.cancel', 'Cancelar')}</AlertDialogCancel>
+                        <AlertDialogCancel>{t('sidebar.deleteListDialog.cancel')}</AlertDialogCancel>
                         <AlertDialogAction onClick={() => onDeleteList(list.id)} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
-                          {t('sidebar.deleteListDialog.confirm', 'Excluir')}
+                          {t('sidebar.deleteListDialog.confirm')}
                         </AlertDialogAction>
                       </AlertDialogFooter>
                     </AlertDialogContent>

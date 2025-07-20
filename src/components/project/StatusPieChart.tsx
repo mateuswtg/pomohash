@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { TaskList } from '@/components/pomodoro/TodoList';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { useTranslation } from 'react-i18next';
 
 interface StatusPieChartProps {
   list: TaskList;
@@ -10,6 +11,7 @@ interface StatusPieChartProps {
 const PALETTE = ["#0ea5e9", "#84cc16", "#f97316", "#a855f7", "#ec4899", "#14b8a6"];
 
 const CustomTooltip = ({ active, payload }: any) => {
+  const { t } = useTranslation();
   if (active && payload && payload.length) {
     return (
       <div className="rounded-lg border bg-background p-2 shadow-sm">
@@ -19,7 +21,7 @@ const CustomTooltip = ({ active, payload }: any) => {
               {payload[0].name}
             </span>
             <span className="font-bold text-foreground">
-              {payload[0].value} {payload[0].value === 1 ? 'tarefa' : 'tarefas'}
+              {t('statusPieChart.tooltipTasks', { count: payload[0].value })}
             </span>
           </div>
         </div>
@@ -30,6 +32,7 @@ const CustomTooltip = ({ active, payload }: any) => {
 };
 
 export function StatusPieChart({ list }: StatusPieChartProps) {
+  const { t } = useTranslation();
   const chartData = useMemo(() => {
     if (!list.stages || list.stages.length === 0) return [];
 
@@ -52,10 +55,10 @@ export function StatusPieChart({ list }: StatusPieChartProps) {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Tarefas por Etapa</CardTitle>
+          <CardTitle>{t('statusPieChart.title')}</CardTitle>
         </CardHeader>
         <CardContent className="flex items-center justify-center h-64">
-          <p className="text-muted-foreground">Não há tarefas para exibir no gráfico.</p>
+          <p className="text-muted-foreground">{t('statusPieChart.empty')}</p>
         </CardContent>
       </Card>
     );
@@ -64,7 +67,7 @@ export function StatusPieChart({ list }: StatusPieChartProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Tarefas por Etapa</CardTitle>
+        <CardTitle>{t('statusPieChart.title')}</CardTitle>
       </CardHeader>
       <CardContent>
         <div style={{ width: '100%', height: 300 }}>

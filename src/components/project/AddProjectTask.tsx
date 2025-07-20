@@ -15,24 +15,27 @@ import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { Task } from '@/components/pomodoro/TaskItem';
 import { TaskList } from '../pomodoro/TodoList';
+import { useTranslation } from 'react-i18next';
 
 interface AddProjectTaskProps {
   list: TaskList;
   onAddTask: (taskData: Partial<Task> & { text: string }) => void;
 }
 
-const addTaskSchema = z.object({
-  text: z.string().min(1, "O nome da tarefa é obrigatório."),
-  notes: z.string().optional(),
-  stage_id: z.string().optional(),
-  start_date: z.date().optional().nullable(),
-  end_date: z.date().optional().nullable(),
-});
-
-type AddTaskFormValues = z.infer<typeof addTaskSchema>;
-
 export function AddProjectTask({ list, onAddTask }: AddProjectTaskProps) {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
+
+  const addTaskSchema = z.object({
+    text: z.string().min(1, t('taskDetailsDialog.emptyTaskError')),
+    notes: z.string().optional(),
+    stage_id: z.string().optional(),
+    start_date: z.date().optional().nullable(),
+    end_date: z.date().optional().nullable(),
+  });
+
+  type AddTaskFormValues = z.infer<typeof addTaskSchema>;
+
   const { register, handleSubmit, control, reset, formState: { errors } } = useForm<AddTaskFormValues>({
     resolver: zodResolver(addTaskSchema),
     defaultValues: {
@@ -61,25 +64,25 @@ export function AddProjectTask({ list, onAddTask }: AddProjectTaskProps) {
       <DialogTrigger asChild>
         <Button className="w-full">
           <Plus className="mr-2 h-4 w-4" />
-          Adicionar Tarefa
+          {t('addProjectTask.triggerButton')}
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle>Adicionar Nova Tarefa</DialogTitle>
+          <DialogTitle>{t('addProjectTask.title')}</DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmit(onSubmit)} className="grid gap-4 py-4">
           <div className="grid gap-2">
-            <Label htmlFor="text">Nome da Tarefa</Label>
+            <Label htmlFor="text">{t('taskDetailsDialog.taskLabel')}</Label>
             <Input id="text" {...register('text')} />
             {errors.text && <p className="text-sm text-red-500">{errors.text.message}</p>}
           </div>
           <div className="grid gap-2">
-            <Label htmlFor="notes">Descrição</Label>
+            <Label htmlFor="notes">{t('taskDetailsDialog.notesLabel')}</Label>
             <Textarea id="notes" {...register('notes')} />
           </div>
           <div className="grid gap-2">
-            <Label>Etapa Inicial</Label>
+            <Label>{t('addProjectTask.stageLabel')}</Label>
             <Controller
               control={control}
               name="stage_id"
@@ -97,7 +100,7 @@ export function AddProjectTask({ list, onAddTask }: AddProjectTaskProps) {
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="grid gap-2">
-              <Label>Início</Label>
+              <Label>{t('taskDetailsDialog.startDateLabel')}</Label>
               <Controller
                 control={control}
                 name="start_date"
@@ -106,7 +109,7 @@ export function AddProjectTask({ list, onAddTask }: AddProjectTaskProps) {
                     <PopoverTrigger asChild>
                       <Button variant={"outline"} className={cn("w-full justify-start text-left font-normal", !field.value && "text-muted-foreground")}>
                         <CalendarIcon className="mr-2 h-4 w-4" />
-                        {field.value ? format(field.value, "dd/MM/yy") : <span>Escolha</span>}
+                        {field.value ? format(field.value, "dd/MM/yy") : <span>{t('taskDetailsDialog.datePlaceholder')}</span>}
                       </Button>
                     </PopoverTrigger>
                     <PopoverContent className="w-auto p-0"><Calendar mode="single" selected={field.value || undefined} onSelect={field.onChange} initialFocus /></PopoverContent>
@@ -115,7 +118,7 @@ export function AddProjectTask({ list, onAddTask }: AddProjectTaskProps) {
               />
             </div>
             <div className="grid gap-2">
-              <Label>Fim</Label>
+              <Label>{t('taskDetailsDialog.endDateLabel')}</Label>
               <Controller
                 control={control}
                 name="end_date"
@@ -124,7 +127,7 @@ export function AddProjectTask({ list, onAddTask }: AddProjectTaskProps) {
                     <PopoverTrigger asChild>
                       <Button variant={"outline"} className={cn("w-full justify-start text-left font-normal", !field.value && "text-muted-foreground")}>
                         <CalendarIcon className="mr-2 h-4 w-4" />
-                        {field.value ? format(field.value, "dd/MM/yy") : <span>Escolha</span>}
+                        {field.value ? format(field.value, "dd/MM/yy") : <span>{t('taskDetailsDialog.datePlaceholder')}</span>}
                       </Button>
                     </PopoverTrigger>
                     <PopoverContent className="w-auto p-0"><Calendar mode="single" selected={field.value || undefined} onSelect={field.onChange} initialFocus /></PopoverContent>
@@ -134,7 +137,7 @@ export function AddProjectTask({ list, onAddTask }: AddProjectTaskProps) {
             </div>
           </div>
           <DialogFooter>
-            <Button type="submit">Salvar Tarefa</Button>
+            <Button type="submit">{t('addProjectTask.saveButton')}</Button>
           </DialogFooter>
         </form>
       </DialogContent>

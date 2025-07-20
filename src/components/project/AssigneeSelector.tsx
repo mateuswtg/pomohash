@@ -8,6 +8,7 @@ import { Check, UserPlus } from 'lucide-react';
 import { showError } from '@/utils/toast';
 import { Assignee } from '@/components/pomodoro/TaskItem';
 import { cn } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 
 interface AssigneeSelectorProps {
   listId: string;
@@ -16,6 +17,7 @@ interface AssigneeSelectorProps {
 }
 
 export function AssigneeSelector({ listId, currentAssignee, onSelectAssignee }: AssigneeSelectorProps) {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [members, setMembers] = useState<Assignee[]>([]);
 
@@ -50,20 +52,20 @@ export function AssigneeSelector({ listId, currentAssignee, onSelectAssignee }: 
           ) : (
             <>
               <UserPlus className="mr-2 h-4 w-4" />
-              Atribuir responsável
+              {t('assigneeSelector.buttonText')}
             </>
           )}
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-[--radix-popover-trigger-width] p-0" align="start">
         <Command>
-          <CommandInput placeholder="Buscar membro..." />
+          <CommandInput placeholder={t('assigneeSelector.searchPlaceholder')} />
           <CommandList>
-            <CommandEmpty>Nenhum membro encontrado.</CommandEmpty>
+            <CommandEmpty>{t('assigneeSelector.empty')}</CommandEmpty>
             <CommandGroup>
               <CommandItem onSelect={() => { onSelectAssignee(null); setIsOpen(false); }} className="cursor-pointer">
                 <UserPlus className="mr-2 h-4 w-4" />
-                Não atribuído
+                {t('assigneeSelector.unassigned')}
               </CommandItem>
               {members.map((member) => (
                 <CommandItem

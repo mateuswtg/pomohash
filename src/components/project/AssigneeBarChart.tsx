@@ -2,12 +2,14 @@ import { useMemo } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { TaskList } from '@/components/pomodoro/TodoList';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { useTranslation } from 'react-i18next';
 
 interface AssigneeBarChartProps {
   list: TaskList;
 }
 
 const CustomTooltip = ({ active, payload, label }: any) => {
+  const { t } = useTranslation();
   if (active && payload && payload.length) {
     return (
       <div className="rounded-lg border bg-background p-2 shadow-sm">
@@ -16,7 +18,7 @@ const CustomTooltip = ({ active, payload, label }: any) => {
             {label}
           </span>
           <span className="font-bold text-foreground">
-            {payload[0].value} {payload[0].value === 1 ? 'tarefa' : 'tarefas'}
+            {t('assigneeBarChart.tooltipTasks', { count: payload[0].value })}
           </span>
         </div>
       </div>
@@ -26,11 +28,12 @@ const CustomTooltip = ({ active, payload, label }: any) => {
 };
 
 export function AssigneeBarChart({ list }: AssigneeBarChartProps) {
+  const { t } = useTranslation();
   const chartData = useMemo(() => {
     const assigneeMap: Record<string, { name: string; tasks: number }> = {};
 
     list.tasks.forEach(task => {
-      const assigneeName = task.assignee?.full_name || 'Não atribuído';
+      const assigneeName = task.assignee?.full_name || t('assigneeSelector.unassigned');
       if (!assigneeMap[assigneeName]) {
         assigneeMap[assigneeName] = { name: assigneeName, tasks: 0 };
       }
@@ -38,16 +41,16 @@ export function AssigneeBarChart({ list }: AssigneeBarChartProps) {
     });
 
     return Object.values(assigneeMap).sort((a, b) => b.tasks - a.tasks);
-  }, [list.tasks]);
+  }, [list.tasks, t]);
 
-  if (chartData.length === 0 || (chartData.length === 1 && chartData[0].name === 'Não atribuído')) {
+  if (chartData.length === 0 || (chartData.length === 1 && chartData[0].name === t('assigneeSelector.unassigned'))) {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Tarefas por Membro</CardTitle>
+          <CardTitle>{t('assigneeBarChart.title')}</CardTitle>
         </CardHeader>
         <CardContent className="flex items-center justify-center h-64">
-          <p className="text-muted-foreground">Nenhuma tarefa atribuída a membros.</p>
+          <p className="text-muted-foreground">{t('assigneeBarChart.empty')}</p>
         </CardContent>
       </Card>
     );
@@ -56,7 +59,7 @@ export function AssigneeBarChart({ list }: AssigneeBarChartProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Tarefas por Membro</CardTitle>
+        <CardTitle>{t('assigneeBarChart.title')}</CardTitle>
       </CardHeader>
       <CardContent>
         <div style={{ width: '100%', height: 300 }}>

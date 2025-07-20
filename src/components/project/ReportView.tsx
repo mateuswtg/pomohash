@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Archive } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { showError, showSuccess } from '@/utils/toast';
+import { useTranslation } from 'react-i18next';
 
 interface ReportViewProps {
   list: TaskList;
@@ -12,6 +13,7 @@ interface ReportViewProps {
 }
 
 export function ReportView({ list, onArchive }: ReportViewProps) {
+  const { t } = useTranslation();
   const completedTasks = useMemo(() => {
     return list.tasks.filter(task => task.completed);
   }, [list.tasks]);
@@ -31,14 +33,14 @@ export function ReportView({ list, onArchive }: ReportViewProps) {
       <CardHeader>
         <div className="flex justify-between items-start">
           <div>
-            <CardTitle>Relatório de Tarefas Concluídas</CardTitle>
+            <CardTitle>{t('reportView.title')}</CardTitle>
             <CardDescription>
-              Aqui estão todas as tarefas marcadas como concluídas neste projeto.
+              {t('reportView.description')}
             </CardDescription>
           </div>
           <Button onClick={handleArchive} disabled={completedTasks.length === 0}>
             <Archive className="mr-2 h-4 w-4" />
-            Arquivar Concluídas
+            {t('reportView.archiveButton')}
           </Button>
         </div>
       </CardHeader>
@@ -53,7 +55,7 @@ export function ReportView({ list, onArchive }: ReportViewProps) {
           </ul>
         ) : (
           <div className="text-center py-12">
-            <p className="text-muted-foreground">Nenhuma tarefa concluída para exibir.</p>
+            <p className="text-muted-foreground">{t('reportView.empty')}</p>
           </div>
         )}
       </CardContent>

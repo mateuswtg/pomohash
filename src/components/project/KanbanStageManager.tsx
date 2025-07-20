@@ -10,6 +10,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { showError, showSuccess } from '@/utils/toast';
 import { SortableStageItem } from './SortableStageItem';
 import { Plus } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface KanbanStageManagerProps {
   list: TaskList;
@@ -18,6 +19,7 @@ interface KanbanStageManagerProps {
 }
 
 export function KanbanStageManager({ list, onUpdate, children }: KanbanStageManagerProps) {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [stages, setStages] = useState<KanbanStage[]>([]);
   const [newStageName, setNewStageName] = useState('');
@@ -100,7 +102,7 @@ export function KanbanStageManager({ list, onUpdate, children }: KanbanStageMana
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Gerenciar Etapas do Kanban</DialogTitle>
+          <DialogTitle>{t('kanbanStageManager.title')}</DialogTitle>
         </DialogHeader>
         <div className="py-4 space-y-4">
           <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
@@ -119,16 +121,16 @@ export function KanbanStageManager({ list, onUpdate, children }: KanbanStageMana
           </DndContext>
           <div className="flex gap-2 pt-4 border-t">
             <Input
-              placeholder="Nome da nova etapa"
+              placeholder={t('kanbanStageManager.newStagePlaceholder')}
               value={newStageName}
               onChange={(e) => setNewStageName(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleAddStage()}
             />
-            <Button onClick={handleAddStage}><Plus className="h-4 w-4 mr-2" /> Adicionar</Button>
+            <Button onClick={handleAddStage}><Plus className="h-4 w-4 mr-2" /> {t('kanbanStageManager.addButton')}</Button>
           </div>
         </div>
         <DialogFooter>
-          <Button variant="outline" onClick={() => setIsOpen(false)}>Fechar</Button>
+          <Button variant="outline" onClick={() => setIsOpen(false)}>{t('kanbanStageManager.closeButton')}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

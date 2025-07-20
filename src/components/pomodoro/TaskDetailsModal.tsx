@@ -69,7 +69,7 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
         <DialogHeader>
           <DialogTitle>{t('taskDetailsDialog.title')}</DialogTitle>
           <DialogDescription>
-            Edite os detalhes da sua tarefa aqui. Clique em salvar quando terminar.
+            {t('taskDetailsDialog.description')}
           </DialogDescription>
         </DialogHeader>
         <form id="task-details-form" onSubmit={handleSubmit(onSubmit)} className="space-y-4 py-4">
@@ -83,7 +83,7 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
             <Textarea id="notes" {...register('notes')} placeholder={t('taskDetailsDialog.notesPlaceholder')} />
           </div>
           <div className="grid gap-2">
-            <Label>Responsável</Label>
+            <Label>{t('taskDetailsDialog.assigneeLabel')}</Label>
             <Controller
               control={control}
               name="assignee_id"
@@ -98,24 +98,24 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="grid gap-2">
-              <Label>Início</Label>
+              <Label>{t('taskDetailsDialog.startDateLabel')}</Label>
               <Popover>
                 <PopoverTrigger asChild>
                   <Button variant={"outline"} className={cn("w-full justify-start text-left font-normal", !startDate && "text-muted-foreground")}>
                     <CalendarIcon className="mr-2 h-4 w-4" />
-                    {startDate ? format(startDate, "dd/MM/yy") : <span>Escolha</span>}
+                    {startDate ? format(startDate, "dd/MM/yy") : <span>{t('taskDetailsDialog.datePlaceholder')}</span>}
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent className="w-auto p-0"><Calendar mode="single" selected={startDate || undefined} onSelect={(date) => setValue('start_date', date)} initialFocus /></PopoverContent>
               </Popover>
             </div>
             <div className="grid gap-2">
-              <Label>Fim</Label>
+              <Label>{t('taskDetailsDialog.endDateLabel')}</Label>
               <Popover>
                 <PopoverTrigger asChild>
                   <Button variant={"outline"} className={cn("w-full justify-start text-left font-normal", !endDate && "text-muted-foreground")}>
                     <CalendarIcon className="mr-2 h-4 w-4" />
-                    {endDate ? format(endDate, "dd/MM/yy") : <span>Escolha</span>}
+                    {endDate ? format(endDate, "dd/MM/yy") : <span>{t('taskDetailsDialog.datePlaceholder')}</span>}
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent className="w-auto p-0"><Calendar mode="single" selected={endDate || undefined} onSelect={(date) => setValue('end_date', date)} initialFocus /></PopoverContent>
@@ -126,7 +126,7 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
             <>
               <Separator className="my-4" />
               <div className="space-y-2">
-                  <Label>Etiquetas</Label>
+                  <Label>{t('taskDetailsDialog.tagsLabel')}</Label>
                   <TagManager 
                       taskId={task.id}
                       listId={task.list_id}

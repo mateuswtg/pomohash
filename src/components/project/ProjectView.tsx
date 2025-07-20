@@ -15,6 +15,7 @@ import { ReportView } from '@/components/project/ReportView';
 import { PomodoroSettings } from '../pomodoro/SettingsDialog';
 import { Task } from '../pomodoro/TaskItem';
 import { MiniPomodoro } from './MiniPomodoro';
+import { useTranslation } from 'react-i18next';
 
 interface ProjectViewProps {
   lists: ITaskList[];
@@ -41,6 +42,7 @@ export function ProjectView({
   handleUpdateTask,
   handleRenameList,
 }: ProjectViewProps) {
+  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState('list');
 
   const handleDragEnd = (event: DragEndEvent) => {
@@ -89,17 +91,17 @@ export function ProjectView({
           <Tabs defaultValue="list" value={activeTab} onValueChange={setActiveTab} className="w-full">
             <div className="flex justify-between items-center border-b">
               <TabsList className="border-b-0 p-0">
-                <TabsTrigger value="list">Tarefas</TabsTrigger>
-                <TabsTrigger value="kanban">Kanban</TabsTrigger>
-                <TabsTrigger value="table">Tabela</TabsTrigger>
-                <TabsTrigger value="calendar">Calendário</TabsTrigger>
-                <TabsTrigger value="charts">Gráficos</TabsTrigger>
-                <TabsTrigger value="gantt">Gantt</TabsTrigger>
-                <TabsTrigger value="report">Relatório</TabsTrigger>
+                <TabsTrigger value="list">{t('projectView.tabTasks')}</TabsTrigger>
+                <TabsTrigger value="kanban">{t('projectView.tabKanban')}</TabsTrigger>
+                <TabsTrigger value="table">{t('projectView.tabTable')}</TabsTrigger>
+                <TabsTrigger value="calendar">{t('projectView.tabCalendar')}</TabsTrigger>
+                <TabsTrigger value="charts">{t('projectView.tabCharts')}</TabsTrigger>
+                <TabsTrigger value="gantt">{t('projectView.tabGantt')}</TabsTrigger>
+                <TabsTrigger value="report">{t('projectView.tabReport')}</TabsTrigger>
               </TabsList>
               {activeTab === 'kanban' && (
                 <KanbanStageManager list={activeList} onUpdate={fetchLists}>
-                  <Button variant="outline" size="sm">Gerenciar Etapas</Button>
+                  <Button variant="outline" size="sm">{t('projectView.manageStages')}</Button>
                 </KanbanStageManager>
               )}
             </div>
