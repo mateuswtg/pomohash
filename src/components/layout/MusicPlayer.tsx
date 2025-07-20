@@ -2,15 +2,19 @@ import { useMusic } from '@/context/MusicContext';
 import { musicLibrary } from '@/lib/music';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { SkipForward, X } from 'lucide-react';
+import { Slider } from "@/components/ui/slider";
+import { SkipForward, X, Volume1, Volume2, VolumeX } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useState } from 'react';
+import { useState, useRef } from 'react';
+import YouTube from 'react-youtube';
+import type { YouTubePlayer } from 'react-youtube';
 
 export function MusicPlayer() {
   const { t } = useTranslation();
-  const { currentTrack, setCurrentTrack, isPlayerVisible, setIsPlayerVisible } = useMusic();
+  const { currentTrack, setCurrentTrack, isPlayerVisible, setIsPlayerVisible, volume, setVolume } = useMusic();
   const [activeCategory, setActiveCategory] = useState(musicLibrary[0].name);
+  const playerRef = useRef<YouTubePlayer | null>(null);
 
   const playRandomTrack = (categoryName: string) => {
     const category = musicLibrary.find(c => c.name === categoryName);
@@ -23,6 +27,25 @@ export function MusicPlayer() {
   const handleCategoryChange = (categoryName: string) => {
     setActiveCategory(categoryName);
     playRandomTrack(categoryName);
+  };
+
+  const onPlayerReady = (event: { target: YouTubePlayer }) => {
+    playerRef.current = event.target;
+    event.target.setVolume(volume);
+  };
+
+  const handleVolumeChange = (newVolume: number[]) => {
+    const vol = newVolume[0];
+    setVolume(vol);
+    if (playerRef.current) {
+      playerRef.current.setVolume(vol);
+    }
+  };
+
+  const VolumeIcon = () => {
+    if (volume === 0) return <VolumeX className="h-4 w-4" />;
+    if (volume < 50) return <Volume1 className="h-4 w-4" />;
+    return <Volume2 className="h-4 w-4" />;
   };
 
   return (
@@ -56,22 +79,34 @@ export function MusicPlayer() {
                 <div className="pt-4">
                   {currentTrack ? (
                     <div className="space-y-2">
-                      <div className="aspect-video rounded-md overflow-hidden">
-                        <iframe
-                          width="100%"
-                          height="100%"
-                          src={`https://www.youtube.com/embed/${currentTrack.videoId}?autoplay=1`}
-                          title={currentTrack.title}
-                          frameBorder="0"
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                          allowFullScreen
-                        ></iframe>
+                      <div className="aspect-video rounded-md overflow-hidden bg-muted">
+                        <YouTube
+                          videoId={currentTrack.videoId}
+                          opts={{
+                            height: '100%',
+                            width: '100%',
+                            playerVars: { autoplay: 1, controls: 0 },
+                          }}
+                          onReady={onPlayerReady}
+                          className="w-full h-full"
+                        />
                       </div>
-                      <div className="flex justify-between items-center">
-                        <p className="text-sm font-medium truncate">{currentTrack.title}</p>
-                        <Button size="sm" variant="ghost" onClick={() => playRandomTrack(activeCategory)}>
-                          <SkipForward className="h-4 w-4 mr-2" /> {t('musicPlayer.nextButton')}
-                        </Button>
+                      <div className="space-y-2">
+                        <div className="flex justify-between items-center">
+                          <p className="text-sm font-medium truncate pr-2">{currentTrack.title}</p>
+                          <Button size="sm" variant="ghost" onClick={() => playRandomTrack(activeCategory)}>
+                            <SkipForward className="h-4 w-4 mr-2" /> {t('musicPlayer.nextButton')}
+                          </Button>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <VolumeIcon />
+                          <Slider
+                            defaultValue={[volume]}
+                            max={100}
+                            step={1}
+                            onValueChange={handleVolumeChange}
+                          />
+                        </div>
                       </div>
                     </div>
                   ) : (

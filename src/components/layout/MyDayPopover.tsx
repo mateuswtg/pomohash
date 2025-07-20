@@ -1,12 +1,13 @@
 import { useMemo } from 'react';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Button } from '@/components/ui/button';
-import { CalendarCheck } from 'lucide-react';
+import { CalendarCheck, CalendarPlus } from 'lucide-react';
 import { TaskList as ITaskList } from '@/components/pomodoro/TodoList';
 import { Task } from '@/components/pomodoro/TaskItem';
 import { isToday, isWithinInterval } from 'date-fns';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
+import { EmptyState } from '../ui/EmptyState';
 
 interface MyDayPopoverProps {
   lists: ITaskList[];
@@ -65,7 +66,11 @@ export function MyDayPopover({ lists }: MyDayPopoverProps) {
                 </div>
               ))
             ) : (
-              <p className="text-sm text-muted-foreground text-center py-4">{t('myDay.empty')}</p>
+              <EmptyState
+                icon={<CalendarPlus className="h-6 w-6" />}
+                title={t('myDay.emptyTitle')}
+                description={t('myDay.emptyDescription')}
+              />
             )}
           </div>
         </div>
