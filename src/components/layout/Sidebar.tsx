@@ -17,7 +17,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useTranslation } from 'react-i18next';
@@ -44,6 +44,7 @@ interface SidebarProps {
 export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDeleteList, isLoading, onNavigate, className }: SidebarProps) {
   const { t } = useTranslation();
   const location = useLocation();
+  const navigate = useNavigate();
   const isMobile = useIsMobile();
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [newListName, setNewListName] = useState('');
@@ -66,6 +67,16 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
   const resetCreation = () => {
     setNewListName('');
     setSelectedTemplate(null);
+  };
+
+  const handleSelectList = (listId: string) => {
+    onSelectList(listId);
+    if (location.pathname !== '/') {
+      navigate('/');
+    }
+    if (isMobile && onNavigate) {
+      onNavigate();
+    }
   };
 
   const showLoading = isLoading && lists.length === 0;
@@ -190,7 +201,7 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
                     <Button
                       variant={activeListId === list.id && location.pathname !== '/today' ? 'secondary' : 'ghost'}
                       className="justify-start overflow-hidden text-left w-full"
-                      onClick={() => onSelectList(list.id)}
+                      onClick={() => handleSelectList(list.id)}
                     >
                       <span className="truncate">{list.name}</span>
                     </Button>
