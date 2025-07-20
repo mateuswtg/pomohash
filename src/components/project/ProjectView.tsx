@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { TodoList, TaskList as ITaskList } from '@/components/pomodoro/TodoList';
@@ -17,6 +17,7 @@ import { Task } from '../pomodoro/TaskItem';
 import { MiniPomodoro } from './MiniPomodoro';
 import { useTranslation } from 'react-i18next';
 import { TaskDetailsModal } from '../pomodoro/TaskDetailsModal';
+import { FilterBar } from './FilterBar';
 
 interface ProjectViewProps {
   lists: ITaskList[];
@@ -46,6 +47,41 @@ export function ProjectView({
   const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState('list');
   const [editingTask, setEditingTask] = useState<Task | null>(null);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedTags, setSelectedTags] = useState<string[]>([]);
+  const [selectedAssignee, setSelectedAssignee] = useState<string | null>(null);
+
+  const filteredList = useMemo(() => {
+    if (!activeList) return null;
+
+    let filteredTasks = activeList.tasks;
+
+    if (searchTerm) {
+      filteredTasks = filteredTasks.filter(task =>
+        task.text.toLowerCase().includes(searchTerm.toLowerCase())
+      );
+    }
+
+    if (selectedAssignee) {
+      filteredTasks = filteredTasks.filter(task => task.assignee?.id === selectedAssignee);
+    }
+
+    if (selectedTags.length > 0) {
+      filteredTasks = filteredTasks.filter(task =>
+        selectedTags.every(tagId =>
+          task.tags?.some(taskTag => taskTag.id === tagId)
+        )
+      );
+    }
+
+    return { ...activeList, tasks: filteredTasks };
+  }, [activeList, searchTerm, selectedTags, selectedAssignee]);
+
+  const handleClearFilters = () => {
+    setSearchTerm('');
+    setSelectedTags([]);
+    setSelectedAssignee(null);
+  };
 
   const handleDragEnd = (event: DragEndEvent) => {
     const { active, over } = event;
@@ -72,6 +108,8 @@ export function ProjectView({
       handleUpdateTask(activeId, { stage_id: newStageId as string });
     }
   };
+
+  if (!filteredList) return null;
 
   return (
     <>
@@ -119,9 +157,19 @@ export function ProjectView({
                   </KanbanStageManager>
                 )}
               </div>
+              <FilterBar
+                list={activeList}
+                searchTerm={searchTerm}
+                onSearchChange={setSearchTerm}
+                selectedTags={selectedTags}
+                onTagChange={setSelectedTags}
+                selectedAssignee={selectedAssignee}
+                onAssigneeChange={setSelectedAssignee}
+                onClearFilters={handleClearFilters}
+              />
               <TabsContent value="list" className="pt-4">
                 <TodoList 
-                  list={activeList} 
+                  list={filteredList} 
                   onAddTask={handleAddTask} 
                   onToggleTask={handleToggleTask} 
                   onDeleteTask={handleDeleteTask} 
@@ -130,22 +178,22 @@ export function ProjectView({
                 />
               </TabsContent>
               <TabsContent value="kanban" className="pt-4">
-                <KanbanView list={activeList} onDragEnd={handleDragEnd} onTaskClick={setEditingTask} />
+                <KanbanView list={filteredList} onDragEnd={handleDragEnd} onTaskClick={setEditingTask} />
               </TabsContent>
               <TabsContent value="table" className="pt-4">
-                <TableView list={activeList} onToggleTask={handleToggleTask} onUpdateTask={handleUpdateTask} onTaskClick={setEditingTask} onTagsUpdate={fetchLists} />
+                <TableView list={filteredList} onToggleTask={handleToggleTask} onUpdateTask={handleUpdateTask} onTaskClick={setEditingTask} onTagsUpdate={fetchLists} />
               </TabsContent>
               <TabsContent value="calendar" className="pt-4">
-                <CalendarView list={activeList} onTaskClick={setEditingTask} />
+                <CalendarView list={filteredList} onTaskClick={setEditingTask} />
               </TabsContent>
               <TabsContent value="charts" className="pt-4">
-                <ProjectChartsView list={activeList} />
+                <ProjectChartsView list={filteredList} />
               </TabsContent>
               <TabsContent value="gantt" className="pt-4">
-                <GanttChartView list={activeList} />
+                <GanttChartView list={filteredList} />
               </TabsContent>
               <TabsContent value="report" className="pt-4">
-                <ReportView list={activeList} onArchive={fetchLists} />
+                <ReportView list={filteredList} onArchive={fetchLists} />
               </TabsContent>
             </Tabs>
           </CardContent>

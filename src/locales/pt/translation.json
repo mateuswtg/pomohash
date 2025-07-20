@@ -313,5 +313,15 @@
     "title": "Página Não Encontrada",
     "description": "A página que você está procurando não existe.",
     "homeLink": "Voltar para a Página Inicial"
+  },
+  "filterBar": {
+    "searchPlaceholder": "Buscar tarefas...",
+    "filterByTag": "Filtrar por Etiqueta",
+    "filterByAssignee": "Filtrar por Responsável",
+    "clearFilters": "Limpar Filtros",
+    "noTags": "Nenhuma etiqueta no projeto.",
+    "noMembers": "Nenhum membro no projeto.",
+    "selectTags": "Selecionar etiquetas...",
+    "selectAssignee": "Selecionar responsável..."
   }
 }
