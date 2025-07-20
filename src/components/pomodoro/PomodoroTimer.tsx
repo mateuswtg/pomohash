@@ -51,6 +51,15 @@ export function PomodoroTimer() {
     return `${Math.round(hours)}h`;
   };
 
+  const getModeColor = (currentMode: string) => {
+    switch (currentMode) {
+      case 'pomodoro': return 'text-red-500';
+      case 'shortBreak': return 'text-green-500';
+      case 'longBreak': return 'text-blue-500';
+      default: return 'text-foreground';
+    }
+  };
+
   return (
     <motion.div 
       className="flex flex-col items-center gap-6 p-6 border rounded-xl bg-background/80 backdrop-blur-sm shadow-lg w-full"
@@ -60,26 +69,42 @@ export function PomodoroTimer() {
     >
       <Tabs value={mode} onValueChange={(value) => switchMode(value as any)} className="w-full max-w-xs">
         <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="pomodoro">{t('pomodoro.tabs.pomodoro')}</TabsTrigger>
-          <TabsTrigger value="shortBreak">{t('pomodoro.tabs.shortBreak')}</TabsTrigger>
-          <TabsTrigger value="longBreak">{t('pomodoro.tabs.longBreak')}</TabsTrigger>
+          <TabsTrigger value="pomodoro" className="data-[state=active]:text-red-500">
+            {t('pomodoro.tabs.pomodoro')}
+          </TabsTrigger>
+          <TabsTrigger value="shortBreak" className="data-[state=active]:text-green-500">
+            {t('pomodoro.tabs.shortBreak')}
+          </TabsTrigger>
+          <TabsTrigger value="longBreak" className="data-[state=active]:text-blue-500">
+            {t('pomodoro.tabs.longBreak')}
+          </TabsTrigger>
         </TabsList>
       </Tabs>
       
-      <div className="font-sans text-8xl font-bold tracking-tight text-foreground">
+      <div className={`font-sans text-8xl font-bold tracking-tight transition-colors ${getModeColor(mode)}`}>
         <AnimatedDigit digit={minutes[0]} />
         <AnimatedDigit digit={minutes[1]} />
-        :
+        <span className="animate-pulse">:</span>
         <AnimatedDigit digit={seconds[0]} />
         <AnimatedDigit digit={seconds[1]} />
       </div>
       
       <div className="flex items-center justify-center gap-4 w-full">
-        <Button size="lg" variant="secondary" onClick={resetSession} className="w-28">
+        <Button 
+          size="lg" 
+          variant="secondary" 
+          onClick={resetSession} 
+          className="w-28"
+          disabled={isActive}
+        >
           <RotateCcw className="mr-2 h-4 w-4" />
           {t('pomodoro.resetButton')}
         </Button>
-        <Button size="lg" onClick={toggleTimer} className="w-48 text-lg font-bold">
+        <Button 
+          size="lg" 
+          onClick={toggleTimer} 
+          className="w-48 text-lg font-bold shadow-lg hover:shadow-xl transition-shadow"
+        >
           {isActive ? (
             <>
               <Pause className="mr-2 h-5 w-5" /> {t('pomodoro.pauseButton')}

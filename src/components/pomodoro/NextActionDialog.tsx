@@ -27,23 +27,15 @@ export function NextActionDialog({ isOpen, onOpenChange, currentMode, onSelectAc
         </ModalHeader>
         <ModalBody>
           <div className="flex flex-col gap-3">
-            {isBreak ? (
-              <Button size="lg" onClick={() => onSelectAction('pomodoro')}>
-                {t('nextActionDialog.startFocus')}
-              </Button>
-            ) : (
-              <>
-                <Button size="lg" onClick={() => onSelectAction('shortBreak')}>
-                  {t('nextActionDialog.startShortBreak')}
-                </Button>
-                <Button size="lg" variant="secondary" onClick={() => onSelectAction('longBreak')}>
-                  {t('nextActionDialog.startLongBreak')}
-                </Button>
-                <Button size="lg" variant="outline" onClick={() => onSelectAction('pomodoro')}>
-                  {t('nextActionDialog.continueFocus')}
-                </Button>
-              </>
-            )}
+            <Button size="lg" onClick={() => onSelectAction('pomodoro')} variant={isBreak ? "default" : "secondary"}>
+              {t('nextActionDialog.startFocus')}
+            </Button>
+            <Button size="lg" onClick={() => onSelectAction('shortBreak')} variant={!isBreak ? "default" : "secondary"}>
+              {t('nextActionDialog.startShortBreak')}
+            </Button>
+            <Button size="lg" onClick={() => onSelectAction('longBreak')} variant="outline">
+              {t('nextActionDialog.startLongBreak')}
+            </Button>
           </div>
         </ModalBody>
     </ModernModal>

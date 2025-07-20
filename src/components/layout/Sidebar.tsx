@@ -87,15 +87,80 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
     <aside className={cn("h-full flex flex-col bg-background/80 backdrop-blur-xl", className)}>
       {/* Header */}
       <div className="p-4 pb-2">
-        <div className="flex justify-between items-center">
+        <div className="flex justify-between items-center mb-4">
           <h2 className="text-lg font-semibold px-2">{t('sidebar.title')}</h2>
+          {!isMobile && (
+            <Popover open={isCreateOpen} onOpenChange={setIsCreateOpen}>
+              <PopoverTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <Plus className="h-4 w-4" />
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-96 mr-4">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={selectedTemplate ? 'form' : 'templates'}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: 20 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    {selectedTemplate ? (
+                      <div className="grid gap-4">
+                        <div className="space-y-1">
+                          <h4 className="font-medium leading-none">{t('sidebar.createFromTemplate', 'Criar lista "{{name}}"', { name: selectedTemplate.name })}</h4>
+                          <p className="text-sm text-muted-foreground">{t('sidebar.giveListName', 'Dê um nome para sua nova lista.')}</p>
+                        </div>
+                        <div className="grid gap-2">
+                          <Label htmlFor="new-list-name">{t('sidebar.listNameLabel', 'Nome da Lista')}</Label>
+                          <Input
+                            id="new-list-name"
+                            value={newListName}
+                            onChange={(e) => setNewListName(e.target.value)}
+                            onKeyDown={(e) => e.key === 'Enter' && handleCreate()}
+                          />
+                        </div>
+                        <div className="flex justify-end gap-2">
+                          <Button variant="ghost" onClick={resetCreation}>{t('sidebar.backButton', 'Voltar')}</Button>
+                          <Button onClick={handleCreate}>{t('sidebar.createListButton', 'Criar Lista')}</Button>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="grid gap-4">
+                        <div className="space-y-1">
+                          <h4 className="font-medium leading-none">{t('sidebar.createNewList', 'Criar Nova Lista')}</h4>
+                          <p className="text-sm text-muted-foreground">{t('sidebar.startFromScratch', 'Comece do zero ou use um modelo.')}</p>
+                        </div>
+                        <Button variant="outline" onClick={() => onCreateList(t('sidebar.newListDefault', 'Nova Lista'))}>
+                          <Plus className="mr-2 h-4 w-4" /> {t('sidebar.blankList', 'Lista em Branco')}
+                        </Button>
+                        <div className="grid grid-cols-2 gap-2">
+                          {listTemplates.map(template => (
+                            <Button key={template.id} variant="ghost" className="h-auto p-3 flex flex-col gap-2 items-center justify-center" onClick={() => handleSelectTemplate(template)}>
+                              <span className="text-2xl">{template.icon}</span>
+                              <span className="text-xs text-center">{template.name}</span>
+                            </Button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </motion.div>
+                </AnimatePresence>
+              </PopoverContent>
+            </Popover>
+          )}
+        </div>
+
+        {/* Mobile Create Button */}
+        {isMobile && (
           <Popover open={isCreateOpen} onOpenChange={setIsCreateOpen}>
             <PopoverTrigger asChild>
-              <Button variant="ghost" size="icon">
-                <Plus className="h-4 w-4" />
+              <Button className="w-full mb-4" size="sm">
+                <Plus className="mr-2 h-4 w-4" />
+                {t('sidebar.createNewList', 'Criar Nova Lista')}
               </Button>
             </PopoverTrigger>
-            <PopoverContent className="w-96 mr-4">
+            <PopoverContent className="w-80 ml-4">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={selectedTemplate ? 'form' : 'templates'}
@@ -107,31 +172,31 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
                   {selectedTemplate ? (
                     <div className="grid gap-4">
                       <div className="space-y-1">
-                        <h4 className="font-medium leading-none">Criar lista "{selectedTemplate.name}"</h4>
-                        <p className="text-sm text-muted-foreground">Dê um nome para sua nova lista.</p>
+                        <h4 className="font-medium leading-none">{t('sidebar.createFromTemplate', 'Criar lista "{{name}}"', { name: selectedTemplate.name })}</h4>
+                        <p className="text-sm text-muted-foreground">{t('sidebar.giveListName', 'Dê um nome para sua nova lista.')}</p>
                       </div>
                       <div className="grid gap-2">
-                        <Label htmlFor="new-list-name">Nome da Lista</Label>
+                        <Label htmlFor="new-list-name-mobile">{t('sidebar.listNameLabel', 'Nome da Lista')}</Label>
                         <Input
-                          id="new-list-name"
+                          id="new-list-name-mobile"
                           value={newListName}
                           onChange={(e) => setNewListName(e.target.value)}
                           onKeyDown={(e) => e.key === 'Enter' && handleCreate()}
                         />
                       </div>
                       <div className="flex justify-end gap-2">
-                        <Button variant="ghost" onClick={resetCreation}>Voltar</Button>
-                        <Button onClick={handleCreate}>Criar Lista</Button>
+                        <Button variant="ghost" onClick={resetCreation}>{t('sidebar.backButton', 'Voltar')}</Button>
+                        <Button onClick={handleCreate}>{t('sidebar.createListButton', 'Criar Lista')}</Button>
                       </div>
                     </div>
                   ) : (
                     <div className="grid gap-4">
                       <div className="space-y-1">
-                        <h4 className="font-medium leading-none">Criar Nova Lista</h4>
-                        <p className="text-sm text-muted-foreground">Comece do zero ou use um modelo.</p>
+                        <h4 className="font-medium leading-none">{t('sidebar.createNewList', 'Criar Nova Lista')}</h4>
+                        <p className="text-sm text-muted-foreground">{t('sidebar.startFromScratch', 'Comece do zero ou use um modelo.')}</p>
                       </div>
-                      <Button variant="outline" onClick={() => onCreateList('Nova Lista')}>
-                        <Plus className="mr-2 h-4 w-4" /> Lista em Branco
+                      <Button variant="outline" onClick={() => onCreateList(t('sidebar.newListDefault', 'Nova Lista'))}>
+                        <Plus className="mr-2 h-4 w-4" /> {t('sidebar.blankList', 'Lista em Branco')}
                       </Button>
                       <div className="grid grid-cols-2 gap-2">
                         {listTemplates.map(template => (
@@ -147,7 +212,7 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
               </AnimatePresence>
             </PopoverContent>
           </Popover>
-        </div>
+        )}
       </div>
 
       {/* Mobile Actions */}

@@ -7,6 +7,15 @@
   },
   "sidebar": {
     "title": "My Lists",
+    "createNewList": "Create New List",
+    "createFromTemplate": "Create list \"{{name}}\"",
+    "giveListName": "Give your new list a name.",
+    "listNameLabel": "List Name",
+    "backButton": "Back",
+    "createListButton": "Create List",
+    "startFromScratch": "Start from scratch or use a template.",
+    "blankList": "Blank List",
+    "newListDefault": "New List",
     "onboarding": {
       "title": "You don't have any lists yet.",
       "button": "Create your first list"
@@ -210,5 +219,10 @@
     "membersControlDescription": "Allow members to start/stop the timer.",
     "savingButton": "Saving...",
     "saveButton": "Save"
+  },
+  "syncToggle": {
+    "title": "Sync Timer",
+    "syncedDescription": "Your timer is synced with the list.",
+    "localDescription": "You are using your local timer."
   }
 }

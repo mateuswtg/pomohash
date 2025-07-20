@@ -5,7 +5,7 @@ export interface Theme {
 }
 
 export const themes: Theme[] = [
-  { name: 'Padrão', primary: '0 70% 51%', secondary: '260 100% 45%' },
+  { name: 'Padrão', primary: '142 71% 45%', secondary: '142 71% 35%' }, // Verde Perhash
   { name: 'Oceano', primary: '205 90% 40%', secondary: '180 70% 45%' },
   { name: 'Floresta', primary: '120 40% 35%', secondary: '40 50% 40%' },
   { name: 'Pôr do Sol', primary: '25 95% 55%', secondary: '330 80% 60%' },
