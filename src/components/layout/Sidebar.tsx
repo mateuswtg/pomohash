@@ -98,13 +98,15 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
       <div className="overflow-y-auto px-4">
         <nav className="grid items-start gap-1">
           <Link to="/today">
-            <Button
-              variant={location.pathname === '/today' ? 'secondary' : 'ghost'}
-              className="justify-start w-full"
-            >
-              <CalendarCheck className="mr-2 h-4 w-4" />
-              <span>Hoje</span>
-            </Button>
+            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+              <Button
+                variant={location.pathname === '/today' ? 'secondary' : 'ghost'}
+                className="justify-start w-full"
+              >
+                <CalendarCheck className="mr-2 h-4 w-4" />
+                <span>Hoje</span>
+              </Button>
+            </motion.div>
           </Link>
           <Separator className="my-1" />
           {isLoading ? (
@@ -124,13 +126,15 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
                   exit={{ opacity: 0, x: -20, transition: { duration: 0.2 } }}
                   className="group grid grid-cols-[1fr_auto] items-center w-full rounded-lg"
                 >
-                  <Button
-                    variant={activeListId === list.id && location.pathname !== '/today' ? 'secondary' : 'ghost'}
-                    className="justify-start overflow-hidden text-left"
-                    onClick={() => onSelectList(list.id)}
-                  >
-                    <span className="truncate">{list.name}</span>
-                  </Button>
+                  <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }} className="w-full">
+                    <Button
+                      variant={activeListId === list.id && location.pathname !== '/today' ? 'secondary' : 'ghost'}
+                      className="justify-start overflow-hidden text-left w-full"
+                      onClick={() => onSelectList(list.id)}
+                    >
+                      <span className="truncate">{list.name}</span>
+                    </Button>
+                  </motion.div>
                   <Popover>
                     <PopoverTrigger asChild>
                       <Button

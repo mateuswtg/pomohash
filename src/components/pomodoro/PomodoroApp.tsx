@@ -86,7 +86,7 @@ export function PomodoroApp({
   }
 
   return (
-    <div className="w-full max-w-md mx-auto p-4">
+    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
       <Card className="bg-background/50 border-border/50 backdrop-blur-lg shadow-2xl">
         <CardContent className="flex flex-col items-center gap-6 p-6">
           <div className="w-full flex justify-end items-center gap-2">
@@ -110,7 +110,16 @@ export function PomodoroApp({
           )}
           
           <div className="relative w-64 h-64 md:w-72 md:h-72 flex items-center justify-center">
-            <motion.div key={currentMode} initial={{ opacity: 0 }} animate={{ opacity: 0.1, scale: 1 }} className={`absolute w-full h-full rounded-full bg-primary ${currentMode === 'shortBreak' ? 'bg-secondary' : ''} ${currentMode === 'longBreak' ? 'bg-accent' : ''}`} />
+            <motion.div 
+              key={currentMode} 
+              initial={{ opacity: 0, scale: 0.95 }} 
+              animate={{ opacity: 0.1, scale: 1 }} 
+              transition={{ duration: 0.5, ease: 'easeOut' }}
+              className={`absolute w-full h-full rounded-full ${
+                currentMode === 'pomodoro' ? 'bg-primary' :
+                currentMode === 'shortBreak' ? 'bg-secondary' : 'bg-accent'
+              }`} 
+            />
             <div className="absolute w-full h-full flex items-center justify-center text-7xl md:text-8xl font-bold tracking-tighter text-foreground tabular-nums">
               {timeString.split('').map((char, index) => char === ':' ? <span key={index}>:</span> : <AnimatedDigit key={index} digit={char} />)}
             </div>
@@ -122,8 +131,8 @@ export function PomodoroApp({
             </Button>
           </motion.div>
 
-          <div className="text-center text-lg text-muted-foreground">
-            {t('pomodoro.session')} #{currentPomodoros + 1}
+          <div className="text-center text-lg font-medium text-muted-foreground tracking-wider">
+            SESSION #{currentPomodoros + 1}
           </div>
           
           <div className="w-full space-y-4">
@@ -153,6 +162,6 @@ export function PomodoroApp({
         currentMode={currentMode}
         onSelectAction={handleSelectNextAction}
       />
-    </div>
+    </motion.div>
   );
 }
