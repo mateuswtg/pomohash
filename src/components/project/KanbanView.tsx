@@ -1,8 +1,9 @@
-import { useMemo } from 'react';
-import { DndContext, DragEndEvent, closestCenter, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
+import { useState, useMemo } from 'react';
+import { DndContext, DragEndEvent, DragStartEvent, DragOverlay, closestCenter, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { TaskList } from '@/components/pomodoro/TodoList';
 import { Task } from '@/components/pomodoro/TaskItem';
 import { KanbanColumn } from './KanbanColumn';
+import { KanbanCard } from './KanbanCard';
 
 interface KanbanViewProps {
   list: TaskList;
@@ -11,6 +12,8 @@ interface KanbanViewProps {
 }
 
 export function KanbanView({ list, onDragEnd, onTaskClick }: KanbanViewProps) {
+  const [activeTask, setActiveTask] = useState<Task | null>(null);
+
   const sensors = useSensors(
     useSensor(PointerSensor, {
       activationConstraint: {
@@ -34,8 +37,26 @@ export function KanbanView({ list, onDragEnd, onTaskClick }: KanbanViewProps) {
     return stagesMap;
   }, [list.tasks, list.stages]);
 
+  const handleDragStart = (event: DragStartEvent) => {
+    const { active } = event;
+    const task = list.tasks.find(t => t.id === active.id);
+    if (task) {
+      setActiveTask(task);
+    }
+  };
+
+  const handleDragEndInternal = (event: DragEndEvent) => {
+    setActiveTask(null);
+    onDragEnd(event);
+  };
+
   return (
-    <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
+    <DndContext 
+      sensors={sensors} 
+      collisionDetection={closestCenter} 
+      onDragStart={handleDragStart}
+      onDragEnd={handleDragEndInternal}
+    >
       <div className="flex gap-6 overflow-x-auto p-2">
         {list.stages?.map(stage => (
           <KanbanColumn
@@ -47,6 +68,9 @@ export function KanbanView({ list, onDragEnd, onTaskClick }: KanbanViewProps) {
           />
         ))}
       </div>
+      <DragOverlay>
+        {activeTask ? <KanbanCard task={activeTask} onTaskClick={() => {}} /> : null}
+      </DragOverlay>
     </DndContext>
   );
 }

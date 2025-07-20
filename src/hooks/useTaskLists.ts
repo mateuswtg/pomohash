@@ -30,6 +30,8 @@ export function useTaskLists() {
       setLists(listsData);
       if (listsData.length > 0 && !listsData.some(l => l.id === activeListId)) {
         setActiveListId(listsData[0].id);
+      } else if (listsData.length === 0) {
+        setActiveListId(null);
       }
     }
     setLoading(false);
@@ -86,21 +88,31 @@ export function useTaskLists() {
   }, [user, fetchLists, setActiveListId]);
 
   const handleDeleteList = async (listId: string) => {
+    const listToDelete = lists.find(l => l.id === listId);
+    if (!listToDelete) return;
+
+    const wasActive = activeListId === listId;
+    const newLists = lists.filter(l => l.id !== listId);
+
     if (user) {
       const { error } = await supabase.from('task_lists').delete().eq('id', listId);
       if (error) {
         showError(`Erro ao excluir lista: ${error.message}`);
       } else {
-        showSuccess('Lista excluída com sucesso!');
+        showSuccess(`Lista "${listToDelete.name}" excluída.`);
+        if (wasActive) {
+          const newActiveId = newLists.length > 0 ? newLists[0].id : null;
+          setActiveListId(newActiveId);
+        }
         fetchLists();
       }
     } else {
-      const newLists = lists.filter(l => l.id !== listId);
       setLists(newLists);
-      if (activeListId === listId) {
-        setActiveListId(newLists.length > 0 ? newLists[0].id : null);
+      if (wasActive) {
+        const newActiveId = newLists.length > 0 ? newLists[0].id : null;
+        setActiveListId(newActiveId);
       }
-      showSuccess('Lista excluída com sucesso!');
+      showSuccess(`Lista "${listToDelete.name}" excluída.`);
     }
   };
 

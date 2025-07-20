@@ -27,7 +27,7 @@ const TodayContent = () => {
   return (
     <AppLayout
       lists={lists}
-      activeListId={null} // Nenhum lista está ativa nesta página
+      activeListId={null} // Nenhuma lista está ativa nesta página
       onSelectList={handleSelectList}
       onCreateList={handleCreateList}
       onDeleteList={handleDeleteList}
