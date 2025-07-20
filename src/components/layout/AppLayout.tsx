@@ -5,9 +5,9 @@ import { Sheet, SheetContent } from '@/components/ui/sheet';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { TaskList } from '../pomodoro/TodoList';
 import { GridBackground } from './GridBackground';
-import { GlobalTimer } from './GlobalTimer';
 import { usePomodoro } from '@/context/PomodoroContext';
 import { GlobalMusicPlayer } from './GlobalMusicPlayer';
+import { PomodoroTimer } from '../pomodoro/PomodoroTimer';
 
 interface AppLayoutProps {
   children: React.ReactNode;
@@ -55,36 +55,42 @@ export function AppLayout({ children, lists, activeListId, onSelectList, onCreat
     />
   );
 
-  const mainLayout = (
-    <GridBackground>
-      <div className="min-h-screen w-full">
-        {isMobile ? (
-          <>
-            <Header onMenuClick={() => setIsSidebarOpen(true)} showInfo={showInfo} lists={lists} />
-            <Sheet open={isSidebarOpen} onOpenChange={setIsSidebarOpen}>
-              <SheetContent side="left" className="p-0 w-72 bg-background/80 backdrop-blur-xl border-r">
-                {sidebarContent}
-              </SheetContent>
-            </Sheet>
-            <main className="pt-16">{children}</main>
-          </>
-        ) : (
-          <div className="grid grid-cols-[280px_1fr]">
-            <div className="border-r">{sidebarContent}</div>
-            <div className="relative">
-              <Header showInfo={showInfo} lists={lists} />
-              <main className="pt-20">{children}</main>
-            </div>
-          </div>
-        )}
+  const mainContent = (
+    <div className="pt-24 pb-10">
+      <div className="flex flex-col items-center gap-8">
+        <PomodoroTimer />
+        <div className="w-full px-4 sm:px-6">
+          {children}
+        </div>
       </div>
-    </GridBackground>
+    </div>
   );
 
   return (
     <>
-      {mainLayout}
-      <GlobalTimer />
+      <GridBackground>
+        <div className="min-h-screen w-full">
+          {isMobile ? (
+            <div className="flex flex-col">
+              <Header onMenuClick={() => setIsSidebarOpen(true)} showInfo={showInfo} lists={lists} />
+              <Sheet open={isSidebarOpen} onOpenChange={setIsSidebarOpen}>
+                <SheetContent side="left" className="p-0 w-72 bg-background/80 backdrop-blur-xl border-r">
+                  {sidebarContent}
+                </SheetContent>
+              </Sheet>
+              <main>{mainContent}</main>
+            </div>
+          ) : (
+            <div className="grid grid-cols-[280px_1fr]">
+              <div className="border-r">{sidebarContent}</div>
+              <div className="relative h-screen overflow-y-auto">
+                <Header showInfo={showInfo} lists={lists} />
+                <main>{mainContent}</main>
+              </div>
+            </div>
+          )}
+        </div>
+      </GridBackground>
       <GlobalMusicPlayer />
     </>
   );
