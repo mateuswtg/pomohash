@@ -16,7 +16,7 @@ export function PipManager({ children }: { children: React.ReactNode }) {
     }
 
     try {
-      const newPipWindow = await window.documentPictureInPicture.requestWindow({
+      const newPipWindow = await (window.documentPictureInPicture as any).requestWindow({
         width: 300,
         height: 300,
       });

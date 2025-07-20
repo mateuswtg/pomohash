@@ -29,7 +29,7 @@ interface PomodoroContextType {
   isNextActionDialogOpen: boolean;
   isSynced: boolean;
   toggleTimer: () => void;
-  switchMode: (newMode: Mode) => void;
+  switchMode: (newMode: Mode, autoStart?: boolean) => void;
   handleSelectNextAction: (selectedMode: Mode) => void;
   setIsNextActionDialogOpen: (isOpen: boolean) => void;
   formatTime: (seconds: number) => string;
@@ -51,10 +51,13 @@ export const usePomodoro = () => {
 export function PomodoroProvider({ children }: { children: ReactNode }) {
   const { settings } = useSettings();
   const { user } = useAuth();
-  const [mode, setMode] = useState<Mode>('pomodoro');
-  const [isActive, setIsActive] = useState(false);
-  const [time, setTime] = useState(settings.pomodoro * 60);
-  const [pomodoros, setPomodoros] = useState(0);
+  const isPipWindow = !!window.opener;
+
+  const [mode, setMode] = useLocalStorage<Mode>('pomodoro-mode', 'pomodoro');
+  const [isActive, setIsActive] = useLocalStorage<boolean>('pomodoro-isActive', false);
+  const [pomodoros, setPomodoros] = useLocalStorage<number>('pomodoro-pomodoros', 0);
+  const [time, setTime] = useLocalStorage<number>('pomodoro-time', settings.pomodoro * 60);
+  
   const [isNextActionDialogOpen, setIsNextActionDialogOpen] = useState(false);
   const [stats, setStats] = useLocalStorage<PomodoroStats>('pomodoro-stats', initialStats);
   const [isSynced, setIsSynced] = useState(false);
@@ -99,127 +102,108 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
     }));
   }, [stats.lastSessionDate, setStats]);
 
-  // Sincronização inteligente do timer compartilhado
   const syncWithSharedTimer = useCallback(async () => {
     if (!isSynced || !currentListId || !user) return;
-
     try {
-      const { data, error } = await supabase
-        .from('shared_timer_states')
-        .select('*')
-        .eq('list_id', currentListId)
-        .single();
-
+      const { data, error } = await supabase.from('shared_timer_states').select('*').eq('list_id', currentListId).single();
       if (error || !data) return;
-
       const timeDifference = Math.abs(time - data.time_remaining);
       const modeDifference = mode !== data.mode;
       const activeDifference = isActive !== data.is_active;
-
-      // Só sincroniza se houver diferença significativa (>3 segundos) ou mudança de estado
       if (timeDifference > 3 || modeDifference || activeDifference) {
         setTime(data.time_remaining);
         setMode(data.mode as Mode);
         setIsActive(data.is_active);
         setPomodoros(data.pomodoros_completed);
-
-        // Atualiza o worker se necessário
         if (workerRef.current) {
-          if (data.is_active) {
-            workerRef.current.postMessage({ command: 'start', value: data.time_remaining });
-          } else {
-            workerRef.current.postMessage({ command: 'pause' });
-          }
+          if (data.is_active) workerRef.current.postMessage({ command: 'start', value: data.time_remaining });
+          else workerRef.current.postMessage({ command: 'pause' });
         }
-
         lastSyncTimeRef.current = Date.now();
       }
-    } catch (error) {
-      console.error('Erro na sincronização:', error);
-    }
-  }, [isSynced, currentListId, user, time, mode, isActive]);
+    } catch (error) { console.error('Erro na sincronização:', error); }
+  }, [isSynced, currentListId, user, time, mode, isActive, setTime, setMode, setIsActive, setPomodoros]);
 
   const updateSharedTimer = useCallback(async () => {
     if (!isSynced || !currentListId || !user) return;
-
     try {
-      await supabase
-        .from('shared_timer_states')
-        .update({
-          mode,
-          time_remaining: time,
-          is_active: isActive,
-          pomodoros_completed: pomodoros,
-          updated_at: new Date().toISOString(),
-        })
-        .eq('list_id', currentListId);
-    } catch (error) {
-      console.error('Erro ao atualizar timer compartilhado:', error);
-    }
+      await supabase.from('shared_timer_states').update({ mode, time_remaining: time, is_active: isActive, pomodoros_completed: pomodoros, updated_at: new Date().toISOString() }).eq('list_id', currentListId);
+    } catch (error) { console.error('Erro ao atualizar timer compartilhado:', error); }
   }, [isSynced, currentListId, user, mode, time, isActive, pomodoros]);
 
-  // Configurar sincronização quando ativada
   useEffect(() => {
     if (isSynced && currentListId) {
-      // Sincronização inicial
       syncWithSharedTimer();
-      
-      // Sincronização periódica (a cada 5 segundos)
       syncIntervalRef.current = setInterval(syncWithSharedTimer, 5000);
-      
-      return () => {
-        if (syncIntervalRef.current) {
-          clearInterval(syncIntervalRef.current);
-        }
-      };
+      return () => { if (syncIntervalRef.current) clearInterval(syncIntervalRef.current); };
     }
   }, [isSynced, currentListId, syncWithSharedTimer]);
 
-  // Atualizar timer compartilhado quando há mudanças locais
   useEffect(() => {
     if (isSynced && Date.now() - lastSyncTimeRef.current > 1000) {
       updateSharedTimer();
     }
   }, [time, mode, isActive, pomodoros, updateSharedTimer, isSynced]);
 
-  useEffect(() => { setTime(getDuration(mode)); }, [settings, mode, getDuration]);
+  useEffect(() => {
+    if (!isActive) {
+      setTime(getDuration(mode));
+    }
+  }, [settings, mode, getDuration, isActive, setTime]);
+
+  const switchMode = useCallback((newMode: Mode, autoStart = false) => {
+    if (isPipWindow) return;
+    if (mode === 'pomodoro') commitFocusTime();
+    workerRef.current?.postMessage({ command: 'pause' });
+    setIsActive(autoStart);
+    setMode(newMode);
+    const newDuration = getDuration(newMode);
+    setTime(newDuration);
+    if (autoStart) {
+      workerRef.current?.postMessage({ command: 'start', value: newDuration });
+      if (newMode === 'pomodoro') focusSessionStartTimeRef.current = Date.now();
+    }
+  }, [isPipWindow, getDuration, mode, commitFocusTime, setMode, setIsActive, setTime]);
+
+  const handleTimerFinish = useCallback(() => {
+    if (isPipWindow) return;
+    setIsActive(false);
+    if (settings.soundEnabled && audioRef.current) audioRef.current.play().catch(e => console.warn("Could not play sound:", e));
+    if (settings.browserNotificationsEnabled && Notification.permission === 'granted') {
+      const title = mode === 'pomodoro' ? 'Sessão de foco concluída!' : 'A pausa acabou!';
+      const body = mode === 'pomodoro' ? "Hora de fazer uma pausa." : "Hora de voltar ao foco.";
+      new Notification(title, { body, icon: '/favicon.ico', tag: 'pomodoro-timer' });
+    }
+    if (mode === 'pomodoro') {
+      incrementPomodoroCount();
+      commitFocusTime();
+    }
+    const newPomodoroCount = mode === 'pomodoro' ? pomodoros + 1 : pomodoros;
+    setPomodoros(newPomodoroCount);
+    const nextBreakMode = newPomodoroCount > 0 && newPomodoroCount % 4 === 0 ? 'longBreak' : 'shortBreak';
+    const nextMode = mode === 'pomodoro' ? nextBreakMode : 'pomodoro';
+    if (settings.cycleMode === 'auto') {
+      switchMode(nextMode, true);
+    } else {
+      setMode(nextMode);
+      setTime(getDuration(nextMode));
+      if (settings.cycleMode === 'confirm') setIsNextActionDialogOpen(true);
+    }
+  }, [isPipWindow, setIsActive, settings, mode, pomodoros, incrementPomodoroCount, commitFocusTime, setPomodoros, switchMode, setMode, setTime, getDuration]);
 
   useEffect(() => {
+    if (isPipWindow) return;
     workerRef.current = new Worker(new URL('../workers/timer.worker.ts', import.meta.url), { type: 'module' });
     workerRef.current.onmessage = (e: MessageEvent) => {
       const { type: messageType, time: newTime } = e.data;
       if (messageType === 'tick') setTime(newTime);
       else if (messageType === 'finished') handleTimerFinish();
     };
-    const handleTimerFinish = () => {
-      setIsActive(false);
-      if (settings.soundEnabled && audioRef.current) audioRef.current.play().catch(e => console.warn("Could not play sound:", e));
-      if (settings.browserNotificationsEnabled && Notification.permission === 'granted') {
-        const title = mode === 'pomodoro' ? 'Sessão de foco concluída!' : 'A pausa acabou!';
-        const body = mode === 'pomodoro' ? "Hora de fazer uma pausa." : "Hora de voltar ao foco.";
-        new Notification(title, { body, icon: '/favicon.ico', tag: 'pomodoro-timer' });
-      }
-      
-      if (mode === 'pomodoro') {
-        incrementPomodoroCount();
-        commitFocusTime();
-      }
-
-      const newPomodoroCount = mode === 'pomodoro' ? pomodoros + 1 : pomodoros;
-      setPomodoros(newPomodoroCount);
-      const nextBreakMode = newPomodoroCount > 0 && newPomodoroCount % 4 === 0 ? 'longBreak' : 'shortBreak';
-      const nextMode = mode === 'pomodoro' ? nextBreakMode : 'pomodoro';
-      if (settings.cycleMode === 'auto') switchMode(nextMode, true);
-      else {
-        setMode(nextMode);
-        setTime(getDuration(nextMode));
-        if (settings.cycleMode === 'confirm') setIsNextActionDialogOpen(true);
-      }
-    };
-    return () => { workerRef.current?.terminate(); };
-  }, [settings, mode, pomodoros, getDuration, incrementPomodoroCount, commitFocusTime]);
+    return () => { workerRef.current?.terminate(); workerRef.current = null; };
+  }, [isPipWindow, handleTimerFinish, setTime]);
 
   const toggleTimer = useCallback(() => {
+    if (isPipWindow) return;
     if (!isActive && mode === 'pomodoro') {
       focusSessionStartTimeRef.current = Date.now();
     } else if (isActive && mode === 'pomodoro') {
@@ -227,53 +211,39 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
     }
     workerRef.current?.postMessage({ command: isActive ? 'pause' : 'start', value: time });
     setIsActive(!isActive);
-  }, [isActive, time, mode, commitFocusTime]);
-
-  const switchMode = useCallback((newMode: Mode, autoStart = false) => {
-    if (mode === 'pomodoro') commitFocusTime();
-    
-    workerRef.current?.postMessage({ command: 'pause' });
-    setIsActive(autoStart);
-    setMode(newMode);
-    const newDuration = getDuration(newMode);
-    setTime(newDuration);
-    
-    if (autoStart) {
-      workerRef.current?.postMessage({ command: 'start', value: newDuration });
-      if (newMode === 'pomodoro') {
-        focusSessionStartTimeRef.current = Date.now();
-      }
-    }
-  }, [getDuration, mode, commitFocusTime]);
+  }, [isPipWindow, isActive, time, mode, commitFocusTime, setIsActive]);
 
   const handleSelectNextAction = useCallback((selectedMode: Mode) => {
+    if (isPipWindow) return;
     switchMode(selectedMode, true);
     setIsNextActionDialogOpen(false);
-  }, [switchMode]);
+  }, [isPipWindow, switchMode]);
 
   const resetSession = useCallback(() => {
+    if (isPipWindow) return;
     if (mode === 'pomodoro') commitFocusTime();
     workerRef.current?.postMessage({ command: 'pause' });
     setIsActive(false);
     setPomodoros(0);
     setMode('pomodoro');
     setTime(settings.pomodoro * 60);
-  }, [settings.pomodoro, mode, commitFocusTime]);
+  }, [isPipWindow, settings.pomodoro, mode, commitFocusTime, setIsActive, setPomodoros, setMode, setTime]);
 
   const resetStats = useCallback(() => {
+    if (isPipWindow) return;
     setStats(initialStats);
     setPomodoros(0);
-  }, [setStats]);
+  }, [isPipWindow, setStats, setPomodoros]);
 
   const setSyncMode = useCallback((synced: boolean, listId?: string) => {
+    if (isPipWindow) return;
     setIsSynced(synced);
     setCurrentListId(listId || null);
-    
     if (syncIntervalRef.current) {
       clearInterval(syncIntervalRef.current);
       syncIntervalRef.current = null;
     }
-  }, []);
+  }, [isPipWindow]);
 
   const formatTime = useCallback((seconds: number) => {
     const mins = Math.floor(seconds / 60);
@@ -281,11 +251,7 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
     return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
   }, []);
 
-  const value = { 
-    time, mode, isActive, pomodoros, stats, isNextActionDialogOpen, isSynced,
-    toggleTimer, switchMode, handleSelectNextAction, setIsNextActionDialogOpen, 
-    formatTime, resetSession, resetStats, setSyncMode 
-  };
+  const value = { time, mode, isActive, pomodoros, stats, isNextActionDialogOpen, isSynced, toggleTimer, switchMode, handleSelectNextAction, setIsNextActionDialogOpen, formatTime, resetSession, resetStats, setSyncMode };
 
   return <PomodoroContext.Provider value={value}>{children}</PomodoroContext.Provider>;
 }
