@@ -53,7 +53,7 @@ export function Notifications() {
     };
 
     const invitationsChannel = supabase
-      .channel('public:list_invitations')
+      .channel(`user-invitations-${user.id}`)
       .on(
         'postgres_changes',
         {
@@ -95,13 +95,6 @@ export function Notifications() {
     } else {
       showSuccess(accept ? t('notifications.successAccepted') : t('notifications.successDeclined'));
       setInvitations(invs => invs.filter(i => i.id !== invitation.id));
-      if (accept) {
-        supabase.channel('public-db-changes').send({
-          type: 'broadcast',
-          event: 'list-joined',
-          payload: { listId: invitation.list_id },
-        });
-      }
     }
   };
 
