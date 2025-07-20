@@ -37,7 +37,6 @@ const Index = () => {
       onArchiveTask={handleArchiveTask}
       onUpdateTask={handleUpdateTask}
       onRenameList={handleRenameList}
-      onListSettingsChange={fetchLists}
       onArchiveCompleted={handleArchiveCompleted}
       onTasksUpdate={fetchLists}
     />

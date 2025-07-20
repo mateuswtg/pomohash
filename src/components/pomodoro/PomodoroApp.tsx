@@ -9,7 +9,6 @@ import { NextActionDialog } from './NextActionDialog';
 import { ActiveListHeader } from './ActiveListHeader';
 import { useTranslation, Trans } from 'react-i18next';
 import { usePomodoro } from '@/context/PomodoroContext';
-import { useSettings } from '@/context/SettingsContext';
 
 interface PomodoroAppProps {
   activeList: TaskList | null;
@@ -19,7 +18,6 @@ interface PomodoroAppProps {
   onArchiveTask: (taskId: string) => void;
   onUpdateTask: (taskId: string, updates: Partial<Task>) => void;
   onRenameList: (newName: string) => void;
-  onListSettingsChange: () => void;
   onArchiveCompleted: () => void;
   onTasksUpdate: () => void;
 }
@@ -32,13 +30,11 @@ export function PomodoroApp({
   onArchiveTask,
   onUpdateTask,
   onRenameList,
-  onListSettingsChange,
   onArchiveCompleted,
   onTasksUpdate,
 }: PomodoroAppProps) {
   const { t } = useTranslation();
   const { user } = useAuth();
-  const { settings } = useSettings();
   const {
     mode,
     isNextActionDialogOpen,
@@ -73,9 +69,7 @@ export function PomodoroApp({
           <div className="w-full space-y-4">
             <ActiveListHeader 
               activeList={activeList}
-              pomodoroSettings={settings}
               onRenameList={onRenameList}
-              onListSettingsChange={onListSettingsChange}
               onArchiveCompleted={onArchiveCompleted}
               onTasksUpdate={onTasksUpdate}
             />
