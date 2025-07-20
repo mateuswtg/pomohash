@@ -8,6 +8,7 @@ import { SettingsProvider } from '@/context/SettingsContext';
 export function PipManager({ children }: { children: React.ReactNode }) {
   const [pipWindow, setPipWindow] = useState<Window | null>(null);
   const rootRef = useRef<any>(null);
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const openPipWindow = useCallback(async () => {
     if (!('documentPictureInPicture' in window)) {
@@ -15,10 +16,16 @@ export function PipManager({ children }: { children: React.ReactNode }) {
       return;
     }
 
+    if (pipWindow) {
+      console.log('PiP window already open');
+      return;
+    }
+
     try {
+      console.log('Opening PiP window...');
       const newPipWindow = await (window.documentPictureInPicture as any).requestWindow({
-        width: 300,
-        height: 300,
+        width: 320,
+        height: 240,
       });
 
       // Copy stylesheets
@@ -40,8 +47,11 @@ export function PipManager({ children }: { children: React.ReactNode }) {
 
       const pipRootElement = newPipWindow.document.createElement('div');
       pipRootElement.id = 'pip-root';
+      pipRootElement.style.width = '100%';
+      pipRootElement.style.height = '100%';
       newPipWindow.document.body.appendChild(pipRootElement);
       newPipWindow.document.body.style.margin = '0';
+      newPipWindow.document.body.style.padding = '0';
 
       rootRef.current = createRoot(pipRootElement);
       rootRef.current.render(
@@ -55,6 +65,7 @@ export function PipManager({ children }: { children: React.ReactNode }) {
       );
 
       newPipWindow.addEventListener('pagehide', () => {
+        console.log('PiP window closed');
         setPipWindow(null);
         if (rootRef.current) {
           rootRef.current.unmount();
@@ -63,15 +74,36 @@ export function PipManager({ children }: { children: React.ReactNode }) {
       });
 
       setPipWindow(newPipWindow);
+      console.log('PiP window opened successfully');
     } catch (error) {
       console.error('Failed to open PiP window:', error);
     }
-  }, []);
+  }, [pipWindow]);
 
   useEffect(() => {
     const handleVisibilityChange = () => {
-      if (document.visibilityState === 'hidden' && !pipWindow) {
-        openPipWindow();
+      console.log('Visibility changed:', document.visibilityState);
+      
+      if (document.visibilityState === 'hidden') {
+        // Delay para evitar abrir PiP em mudanças rápidas de aba
+        timeoutRef.current = setTimeout(() => {
+          if (document.visibilityState === 'hidden' && !pipWindow) {
+            console.log('Tab hidden for 500ms, opening PiP...');
+            openPipWindow();
+          }
+        }, 500);
+      } else if (document.visibilityState === 'visible') {
+        // Cancelar timeout se voltou para a aba
+        if (timeoutRef.current) {
+          clearTimeout(timeoutRef.current);
+          timeoutRef.current = null;
+        }
+        
+        // Fechar PiP se voltou para a aba principal
+        if (pipWindow) {
+          console.log('Tab visible, closing PiP...');
+          pipWindow.close();
+        }
       }
     };
 
@@ -79,6 +111,9 @@ export function PipManager({ children }: { children: React.ReactNode }) {
 
     return () => {
       document.removeEventListener('visibilitychange', handleVisibilityChange);
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
       if (pipWindow) {
         pipWindow.close();
       }

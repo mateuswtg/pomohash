@@ -45,7 +45,7 @@ export function GlobalMusicPlayer() {
                 bottom: 'auto',
               },
               pip: {
-                width: '320px', height: '208px',
+                width: '400px', height: '300px',
                 bottom: '1.5rem', left: '1.5rem',
                 top: 'auto', x: 0, y: 0,
               }
@@ -93,7 +93,7 @@ export function GlobalMusicPlayer() {
             </div>
 
             {/* The persistent iframe */}
-            <div className="flex-grow h-full">
+            <div className="flex-grow" style={{ minHeight: playerMode === 'pip' ? '250px' : '400px' }}>
               <iframe
                 key={iframeKey}
                 src="https://www.lofi.cafe/"

@@ -70,7 +70,7 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
     }
   }, [user, setLists, activeListId, setActiveListId, lists.length, hasInitialized]);
 
-  const debouncedFetchLists = useDebounce(fetchLists, 500);
+  const debouncedFetchLists = useDebounce(fetchLists, 300);
 
   const handleCreateList = useCallback(async (listName: string, templateId?: string) => {
     const template = listTemplates.find(t => t.id === templateId);
@@ -297,17 +297,54 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     if (user && hasInitialized) {
-      const channel = supabase.channel('public-db-changes')
-        .on('postgres_changes', { event: '*', schema: 'public' }, () => {
+      const channel = supabase.channel('realtime-changes')
+        .on('postgres_changes', { 
+          event: '*', 
+          schema: 'public', 
+          table: 'tasks' 
+        }, () => {
+          console.log('Task change detected, refreshing...');
           fetchLists();
         })
-        .on('broadcast', { event: 'refetch-lists' }, () => fetchLists())
+        .on('postgres_changes', { 
+          event: '*', 
+          schema: 'public', 
+          table: 'task_lists' 
+        }, () => {
+          console.log('List change detected, refreshing...');
+          fetchLists();
+        })
+        .on('postgres_changes', { 
+          event: '*', 
+          schema: 'public', 
+          table: 'list_members' 
+        }, () => {
+          console.log('Member change detected, refreshing...');
+          fetchLists();
+        })
+        .on('postgres_changes', { 
+          event: '*', 
+          schema: 'public', 
+          table: 'list_invitations' 
+        }, () => {
+          console.log('Invitation change detected, refreshing...');
+          fetchLists();
+        })
+        .on('broadcast', { event: 'refetch-lists' }, () => {
+          console.log('Broadcast refetch received, refreshing...');
+          fetchLists();
+        })
         .on('broadcast', { event: 'list-joined' }, (message) => {
+          console.log('List joined broadcast received, refreshing...');
           fetchLists();
           if (message.payload?.listId) setActiveListId(message.payload.listId);
         })
         .subscribe();
-      return () => { supabase.removeChannel(channel); };
+      
+      return () => { 
+        console.log('Cleaning up realtime subscription');
+        supabase.removeChannel(channel); 
+      };
     }
   }, [user, hasInitialized, fetchLists, setActiveListId]);
 
