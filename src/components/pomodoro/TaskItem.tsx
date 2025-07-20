@@ -1,6 +1,6 @@
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
-import { Trash2, Calendar, ChevronDown, ChevronUp, Equal, Archive } from 'lucide-react';
+import { Trash2, Calendar, ChevronDown, ChevronUp, Equal, Archive, AlertCircle, Minus } from 'lucide-react';
 import { cn } from "@/lib/utils";
 import { format, isPast, isToday } from 'date-fns';
 import { Badge } from '@/components/ui/badge';
@@ -32,7 +32,7 @@ export interface Task {
   text: string;
   completed: boolean;
   created_at?: string;
-  priority?: 'low' | 'medium' | 'high' | null;
+  priority?: 'urgent' | 'high' | 'medium' | 'low' | 'none' | null;
   stage_id?: string | null;
   stage?: { id: string; name: string; } | null;
   notes?: string | null;
@@ -53,9 +53,11 @@ interface TaskItemProps {
 }
 
 const priorityIcons = {
-  low: <ChevronDown className="h-4 w-4 text-blue-500" />,
+  urgent: <AlertCircle className="h-4 w-4 text-red-600" />,
+  high: <ChevronUp className="h-4 w-4 text-orange-500" />,
   medium: <Equal className="h-4 w-4 text-yellow-500" />,
-  high: <ChevronUp className="h-4 w-4 text-red-500" />,
+  low: <ChevronDown className="h-4 w-4 text-sky-500" />,
+  none: <Minus className="h-4 w-4 text-gray-400" />,
 };
 
 export function TaskItem({ task, onToggleComplete, onDeleteTask, onArchiveTask }: TaskItemProps) {

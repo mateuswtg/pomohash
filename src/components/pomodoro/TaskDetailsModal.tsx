@@ -42,7 +42,7 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
     start_date: z.date().optional().nullable(),
     end_date: z.date().optional().nullable(),
     assignee_id: z.string().optional().nullable(),
-    priority: z.enum(['low', 'medium', 'high']).optional().nullable(),
+    priority: z.enum(['urgent', 'high', 'medium', 'low', 'none']).optional().nullable(),
   });
   
   type TaskDetailsFormValues = z.infer<typeof taskDetailsSchema>;
@@ -132,9 +132,11 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
                       <SelectValue placeholder={t('taskDetails.priorityPlaceholder')} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="low">{t('taskDetails.priorityLow')}</SelectItem>
-                      <SelectItem value="medium">{t('taskDetails.priorityMedium')}</SelectItem>
+                      <SelectItem value="urgent">{t('taskDetails.priorityUrgent')}</SelectItem>
                       <SelectItem value="high">{t('taskDetails.priorityHigh')}</SelectItem>
+                      <SelectItem value="medium">{t('taskDetails.priorityMedium')}</SelectItem>
+                      <SelectItem value="low">{t('taskDetails.priorityLow')}</SelectItem>
+                      <SelectItem value="none">{t('taskDetails.priorityNone')}</SelectItem>
                     </SelectContent>
                   </Select>
                 )}

@@ -34,7 +34,7 @@ interface TodoListProps {
 
 export function TodoList({ list, onAddTask, onToggleTask, onDeleteTask, onArchiveTask, onUpdateTask, onTagsUpdate }: TodoListProps) {
   const { t } = useTranslation();
-  const [sortOption, setSortOption] = useState<SortOption>('created_at_desc');
+  const [sortOption, setSortOption] = useState<SortOption>('priority_desc');
   const [statusFilter, setStatusFilter] = useState<StatusFilterOption>('all');
   const [assigneeFilter, setAssigneeFilter] = useState<string>('all');
 
@@ -60,8 +60,20 @@ export function TodoList({ list, onAddTask, onToggleTask, onDeleteTask, onArchiv
     }
 
     // Sorting
+    const priorityOrder: { [key: string]: number } = {
+      urgent: 1,
+      high: 2,
+      medium: 3,
+      low: 4,
+      none: 5,
+    };
+
     tasks.sort((a, b) => {
       switch (sortOption) {
+        case 'priority_desc':
+          return (priorityOrder[a.priority!] ?? 6) - (priorityOrder[b.priority!] ?? 6);
+        case 'priority_asc':
+          return (priorityOrder[b.priority!] ?? 0) - (priorityOrder[a.priority!] ?? 0);
         case 'start_date':
           return (a.start_date || 'z') > (b.start_date || 'z') ? 1 : -1;
         case 'end_date':

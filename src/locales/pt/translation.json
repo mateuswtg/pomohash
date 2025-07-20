@@ -170,9 +170,11 @@
     "assigneeLabel": "Responsável",
     "priorityLabel": "Prioridade",
     "priorityPlaceholder": "Definir prioridade",
-    "priorityLow": "Baixa",
-    "priorityMedium": "Média",
+    "priorityUrgent": "Urgente",
     "priorityHigh": "Alta",
+    "priorityMedium": "Média",
+    "priorityLow": "Baixa",
+    "priorityNone": "Nenhuma",
     "startDateLabel": "Data de Início",
     "endDateLabel": "Data de Fim",
     "datePlaceholder": "Escolha uma data",
@@ -289,5 +291,19 @@
     "errorLeaveList": "Erro ao sair da lista.",
     "successLeaveList": "Você saiu da lista com sucesso.",
     "leaveListButton": "Sair da Lista"
+  },
+  "filterSortBar": {
+    "sortBy": "Ordenar por",
+    "priorityDesc": "Prioridade (Mais alta)",
+    "priorityAsc": "Prioridade (Mais baixa)",
+    "recent": "Mais Recente",
+    "oldest": "Mais Antiga",
+    "startDate": "Data de Início",
+    "endDate": "Data de Entrega",
+    "filterBy": "Filtrar por",
+    "allStatuses": "Todos Status",
+    "pending": "Pendentes",
+    "completed": "Concluídas",
+    "allAssignees": "Todos Responsáveis"
   }
 }
