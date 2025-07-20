@@ -22,13 +22,16 @@ import { MusicPlayer } from './MusicPlayer';
 import { useTranslation } from 'react-i18next';
 import { LanguageSelector } from './LanguageSelector';
 import { FeedbackButton } from './FeedbackButton';
+import { MyDayPopover } from './MyDayPopover';
+import { TaskList } from '../pomodoro/TodoList';
 
 interface HeaderProps {
   showInfo?: boolean;
   onMenuClick?: () => void;
+  lists: TaskList[];
 }
 
-export function Header({ showInfo = false, onMenuClick }: HeaderProps) {
+export function Header({ showInfo = false, onMenuClick, lists }: HeaderProps) {
   const { t } = useTranslation();
   const { user } = useAuth();
   const { profile } = useProfile();
@@ -68,6 +71,7 @@ export function Header({ showInfo = false, onMenuClick }: HeaderProps) {
         <MusicPlayer />
         <ThemeCustomizer />
         {showInfo && <PomodoroInfo />}
+        {user && <MyDayPopover lists={lists} />}
         {user ? (
           <>
             <Notifications />

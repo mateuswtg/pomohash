@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
-import { Trash2, Calendar } from 'lucide-react';
+import { Trash2, Calendar, ChevronDown, ChevronUp, Equal } from 'lucide-react';
 import { cn } from "@/lib/utils";
 import { TaskDetailsModal } from './TaskDetailsModal';
 import { format, isPast, isToday } from 'date-fns';
@@ -32,6 +32,7 @@ export interface Task {
   list_id: string;
   text: string;
   completed: boolean;
+  priority?: 'low' | 'medium' | 'high' | null;
   stage_id?: string | null;
   stage?: { id: string; name: string; } | null;
   notes?: string | null;
@@ -48,6 +49,12 @@ interface TaskItemProps {
   onUpdateTask: (taskId: string, updates: Partial<Task>) => void;
   onTagsUpdate?: () => void;
 }
+
+const priorityIcons = {
+  low: <ChevronDown className="h-4 w-4 text-blue-500" />,
+  medium: <Equal className="h-4 w-4 text-yellow-500" />,
+  high: <ChevronUp className="h-4 w-4 text-red-500" />,
+};
 
 export function TaskItem({ task, onToggleComplete, onDeleteTask, onUpdateTask, onTagsUpdate }: TaskItemProps) {
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
@@ -81,7 +88,7 @@ export function TaskItem({ task, onToggleComplete, onDeleteTask, onUpdateTask, o
   };
 
   return (
-    <div className="flex items-center space-x-4 p-2 rounded-md hover:bg-accent group">
+    <div className={cn("flex items-center space-x-4 p-2 rounded-md hover:bg-accent group transition-opacity", task.completed && "opacity-50")}>
       <Checkbox
         id={`task-${task.id}`}
         checked={task.completed}
@@ -95,16 +102,19 @@ export function TaskItem({ task, onToggleComplete, onDeleteTask, onUpdateTask, o
         onTagsUpdate={onTagsUpdate}
       >
         <div className="flex-1 cursor-pointer space-y-1">
-          <label
-            htmlFor={`task-${task.id}`}
-            className={cn(
-              "text-sm font-medium leading-none cursor-pointer transition-all duration-300",
-              task.completed && "line-through text-muted-foreground"
-            )}
-          >
-            {task.text}
-          </label>
-          <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            {task.priority && priorityIcons[task.priority]}
+            <label
+              htmlFor={`task-${task.id}`}
+              className={cn(
+                "text-sm font-medium leading-none cursor-pointer transition-all duration-300",
+                task.completed && "line-through text-muted-foreground"
+              )}
+            >
+              {task.text}
+            </label>
+          </div>
+          <div className="flex items-center justify-between pl-6">
             <div className="flex items-center gap-2">
               <DateRange />
               {task.tags && task.tags.length > 0 && (

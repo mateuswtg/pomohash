@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription, DialogFooter } from "@/components/ui/dialog";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { CalendarIcon } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
@@ -35,11 +36,12 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
     start_date: z.date().optional().nullable(),
     end_date: z.date().optional().nullable(),
     assignee_id: z.string().optional().nullable(),
+    priority: z.enum(['low', 'medium', 'high']).optional().nullable(),
   });
   
   type TaskDetailsFormValues = z.infer<typeof taskDetailsSchema>;
 
-  const { register, handleSubmit, setValue, watch, control, formState: { errors } } = useForm<TaskDetailsFormValues>({
+  const { register, handleSubmit, watch, control, formState: { errors } } = useForm<TaskDetailsFormValues>({
     resolver: zodResolver(taskDetailsSchema),
     defaultValues: {
       text: task.text,
@@ -47,6 +49,7 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
       start_date: task.start_date ? new Date(task.start_date) : null,
       end_date: task.end_date ? new Date(task.end_date) : null,
       assignee_id: task.assignee?.id,
+      priority: task.priority,
     },
   });
 
@@ -82,44 +85,77 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
             <Label htmlFor="notes">{t('taskDetailsDialog.notesLabel')}</Label>
             <Textarea id="notes" {...register('notes')} placeholder={t('taskDetailsDialog.notesPlaceholder')} />
           </div>
-          <div className="grid gap-2">
-            <Label>{t('taskDetailsDialog.assigneeLabel')}</Label>
-            <Controller
-              control={control}
-              name="assignee_id"
-              render={({ field }) => (
-                <AssigneeSelector
-                  listId={task.list_id}
-                  currentAssignee={task.assignee}
-                  onSelectAssignee={(assigneeId) => field.onChange(assigneeId)}
-                />
-              )}
-            />
+          <div className="grid grid-cols-2 gap-4">
+            <div className="grid gap-2">
+              <Label>{t('taskDetailsDialog.assigneeLabel')}</Label>
+              <Controller
+                control={control}
+                name="assignee_id"
+                render={({ field }) => (
+                  <AssigneeSelector
+                    listId={task.list_id}
+                    currentAssignee={task.assignee}
+                    onSelectAssignee={(assigneeId) => field.onChange(assigneeId)}
+                  />
+                )}
+              />
+            </div>
+            <div className="grid gap-2">
+              <Label>{t('taskDetailsDialog.priorityLabel')}</Label>
+              <Controller
+                control={control}
+                name="priority"
+                render={({ field }) => (
+                  <Select onValueChange={field.onChange} defaultValue={field.value || undefined}>
+                    <SelectTrigger>
+                      <SelectValue placeholder={t('taskDetailsDialog.priorityPlaceholder')} />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="low">{t('taskDetailsDialog.priorityLow')}</SelectItem>
+                      <SelectItem value="medium">{t('taskDetailsDialog.priorityMedium')}</SelectItem>
+                      <SelectItem value="high">{t('taskDetailsDialog.priorityHigh')}</SelectItem>
+                    </SelectContent>
+                  </Select>
+                )}
+              />
+            </div>
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="grid gap-2">
               <Label>{t('taskDetailsDialog.startDateLabel')}</Label>
-              <Popover>
-                <PopoverTrigger asChild>
-                  <Button variant={"outline"} className={cn("w-full justify-start text-left font-normal", !startDate && "text-muted-foreground")}>
-                    <CalendarIcon className="mr-2 h-4 w-4" />
-                    {startDate ? format(startDate, "dd/MM/yy") : <span>{t('taskDetailsDialog.datePlaceholder')}</span>}
-                  </Button>
-                </PopoverTrigger>
-                <PopoverContent className="w-auto p-0"><Calendar mode="single" selected={startDate || undefined} onSelect={(date) => setValue('start_date', date)} initialFocus /></PopoverContent>
-              </Popover>
+              <Controller
+                control={control}
+                name="start_date"
+                render={({ field }) => (
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <Button variant={"outline"} className={cn("w-full justify-start text-left font-normal", !field.value && "text-muted-foreground")}>
+                        <CalendarIcon className="mr-2 h-4 w-4" />
+                        {field.value ? format(field.value, "dd/MM/yy") : <span>{t('taskDetailsDialog.datePlaceholder')}</span>}
+                      </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0"><Calendar mode="single" selected={field.value || undefined} onSelect={field.onChange} initialFocus /></PopoverContent>
+                  </Popover>
+                )}
+              />
             </div>
             <div className="grid gap-2">
               <Label>{t('taskDetailsDialog.endDateLabel')}</Label>
-              <Popover>
-                <PopoverTrigger asChild>
-                  <Button variant={"outline"} className={cn("w-full justify-start text-left font-normal", !endDate && "text-muted-foreground")}>
-                    <CalendarIcon className="mr-2 h-4 w-4" />
-                    {endDate ? format(endDate, "dd/MM/yy") : <span>{t('taskDetailsDialog.datePlaceholder')}</span>}
-                  </Button>
-                </PopoverTrigger>
-                <PopoverContent className="w-auto p-0"><Calendar mode="single" selected={endDate || undefined} onSelect={(date) => setValue('end_date', date)} initialFocus /></PopoverContent>
-              </Popover>
+              <Controller
+                control={control}
+                name="end_date"
+                render={({ field }) => (
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <Button variant={"outline"} className={cn("w-full justify-start text-left font-normal", !field.value && "text-muted-foreground")}>
+                        <CalendarIcon className="mr-2 h-4 w-4" />
+                        {field.value ? format(field.value, "dd/MM/yy") : <span>{t('taskDetailsDialog.datePlaceholder')}</span>}
+                      </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0"><Calendar mode="single" selected={field.value || undefined} onSelect={field.onChange} initialFocus /></PopoverContent>
+                  </Popover>
+                )}
+              />
             </div>
           </div>
           {onTagsUpdate && (

@@ -135,9 +135,19 @@
     "endDateLabel": "Fim",
     "datePlaceholder": "Escolha",
     "tagsLabel": "Etiquetas",
+    "priorityLabel": "Prioridade",
+    "priorityPlaceholder": "Definir prioridade",
+    "priorityLow": "Baixa",
+    "priorityMedium": "Média",
+    "priorityHigh": "Alta",
     "cancelButton": "Cancelar",
     "saveButton": "Salvar Alterações",
     "emptyTaskError": "O nome da tarefa não pode estar vazio."
+  },
+  "myDay": {
+    "title": "Meu Dia",
+    "description": "Suas tarefas agendadas para hoje.",
+    "empty": "Nenhuma tarefa para hoje. Aproveite!"
   },
   "projectView": {
     "tabTasks": "Tarefas",

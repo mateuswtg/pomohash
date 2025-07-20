@@ -5,22 +5,36 @@ import { MessageSquare } from 'lucide-react';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { pushToDataLayer } from '@/lib/gtm';
-import { showSuccess } from '@/utils/toast';
+import { showError, showSuccess } from '@/utils/toast';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/context/AuthContext';
 
 export function FeedbackButton() {
+  const { user } = useAuth();
   const [feedback, setFeedback] = useState('');
   const [isOpen, setIsOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (feedback.trim()) {
-      pushToDataLayer({
-        event_name: 'feedback_submit',
-        feedback_length: feedback.length,
+      setIsSubmitting(true);
+      const { error } = await supabase.from('feedback').insert({
+        content: feedback,
+        user_id: user?.id,
       });
-      console.log('Feedback submitted:', feedback);
-      showSuccess('Obrigado pelo seu feedback!');
-      setFeedback('');
-      setIsOpen(false);
+      setIsSubmitting(false);
+
+      if (error) {
+        showError('Erro ao enviar feedback. Tente novamente.');
+      } else {
+        pushToDataLayer({
+          event_name: 'feedback_submit',
+          feedback_length: feedback.length,
+        });
+        showSuccess('Obrigado pelo seu feedback!');
+        setFeedback('');
+        setIsOpen(false);
+      }
     }
   };
 
@@ -48,7 +62,9 @@ export function FeedbackButton() {
               onChange={(e) => setFeedback(e.target.value)}
             />
           </div>
-          <Button onClick={handleSubmit} data-gtm-id="submit-feedback">Enviar Feedback</Button>
+          <Button onClick={handleSubmit} data-gtm-id="submit-feedback" disabled={isSubmitting}>
+            {isSubmitting ? 'Enviando...' : 'Enviar Feedback'}
+          </Button>
         </div>
       </PopoverContent>
     </Popover>
