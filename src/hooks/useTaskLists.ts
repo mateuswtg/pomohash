@@ -5,6 +5,7 @@ import { useAuth } from '@/context/AuthContext';
 import { showError, showSuccess } from '@/utils/toast';
 import type { TaskList } from '@/components/pomodoro/TodoList';
 import type { Task } from '@/components/pomodoro/TaskItem';
+import { generateUUID } from '@/lib/utils';
 
 export function useTaskLists() {
   const { user } = useAuth();
@@ -47,7 +48,7 @@ export function useTaskLists() {
         setActiveListId(data.id);
       }
     } else {
-      const newList: TaskList = { id: crypto.randomUUID(), name: listName, owner_id: 'local', tasks: [], list_type: listType, stages: [] };
+      const newList: TaskList = { id: generateUUID(), name: listName, owner_id: 'local', tasks: [], list_type: listType, stages: [] };
       setLists([...lists, newList]);
       setActiveListId(newList.id);
     }
@@ -58,7 +59,7 @@ export function useTaskLists() {
       fetchLists();
     } else {
       if (lists.length === 0 || !activeListId) {
-        const localListId = crypto.randomUUID();
+        const localListId = generateUUID();
         const defaultLocalList: TaskList = { id: localListId, name: 'Minha Lista de Tarefas', owner_id: 'local', tasks: [], list_type: 'standard' };
         setLists([defaultLocalList]);
         setActiveListId(localListId);
@@ -123,7 +124,7 @@ export function useTaskLists() {
       if (error) showError(`Erro ao adicionar tarefa: ${error.message}`);
       else fetchLists();
     } else {
-      const newTask: Task = { id: crypto.randomUUID(), list_id: activeListId, completed: false, created_at: new Date().toISOString(), ...taskData };
+      const newTask: Task = { id: generateUUID(), list_id: activeListId, completed: false, created_at: new Date().toISOString(), ...taskData };
       const updatedLists = lists.map(list => 
         list.id === activeListId ? { ...list, tasks: [...list.tasks, newTask] } : list
       );
