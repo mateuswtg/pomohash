@@ -3,7 +3,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
 import { Trash2, Calendar } from 'lucide-react';
 import { cn } from "@/lib/utils";
-import { TaskDetailsDialog } from './TaskDetailsDialog';
+import { TaskDetailsModal } from './TaskDetailsModal';
 import { format, isPast, isToday } from 'date-fns';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -87,7 +87,7 @@ export function TaskItem({ task, onToggleComplete, onDeleteTask, onUpdateTask, o
         checked={task.completed}
         onCheckedChange={() => onToggleComplete(task.id)}
       />
-      <TaskDetailsDialog 
+      <TaskDetailsModal 
         task={task}
         isOpen={isDetailsOpen}
         onOpenChange={setIsDetailsOpen}
@@ -133,7 +133,7 @@ export function TaskItem({ task, onToggleComplete, onDeleteTask, onUpdateTask, o
             )}
           </div>
         </div>
-      </TaskDetailsDialog>
+      </TaskDetailsModal>
       <Button variant="ghost" size="icon" onClick={() => onDeleteTask(task.id)} className="opacity-0 group-hover:opacity-100 transition-opacity">
         <Trash2 className="h-4 w-4 text-muted-foreground" />
       </Button>
