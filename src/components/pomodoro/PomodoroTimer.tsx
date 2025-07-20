@@ -39,7 +39,7 @@ export function PomodoroTimer() {
         </TabsList>
       </Tabs>
       
-      <div className="font-mono text-8xl font-bold tracking-tighter text-foreground">
+      <div className="font-sans text-8xl font-bold tracking-tight text-foreground">
         <AnimatedDigit digit={minutes[0]} />
         <AnimatedDigit digit={minutes[1]} />
         :
