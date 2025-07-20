@@ -170,9 +170,11 @@
     "assigneeLabel": "सौंपा गया",
     "priorityLabel": "प्राथमिकता",
     "priorityPlaceholder": "प्राथमिकता निर्धारित करें",
-    "priorityLow": "कम",
-    "priorityMedium": "मध्यम",
+    "priorityUrgent": "अत्यावश्यक",
     "priorityHigh": "उच्च",
+    "priorityMedium": "मध्यम",
+    "priorityLow": "कम",
+    "priorityNone": "कोई नहीं",
     "startDateLabel": "प्रारंभ तिथि",
     "endDateLabel": "अंतिम तिथि",
     "datePlaceholder": "एक तारीख चुनें",
@@ -289,5 +291,19 @@
     "errorLeaveList": "सूची छोड़ने में त्रुटि।",
     "successLeaveList": "आप सफलतापूर्वक सूची छोड़ चुके हैं।",
     "leaveListButton": "सूची छोड़ें"
+  },
+  "filterSortBar": {
+    "sortBy": "क्रमबद्ध करें",
+    "priorityDesc": "प्राथमिकता (उच्चतम)",
+    "priorityAsc": "प्राथमिकता (न्यूनतम)",
+    "recent": "नवीनतम",
+    "oldest": "सबसे पुराना",
+    "startDate": "प्रारंभ तिथि",
+    "endDate": "अंतिम तिथि",
+    "filterBy": "फ़िल्टर करें",
+    "allStatuses": "सभी स्थितियाँ",
+    "pending": "लंबित",
+    "completed": "पूर्ण",
+    "allAssignees": "सभी सौंपे गए"
   }
 }

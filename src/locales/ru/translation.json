@@ -170,9 +170,11 @@
     "assigneeLabel": "Исполнитель",
     "priorityLabel": "Приоритет",
     "priorityPlaceholder": "Установить приоритет",
-    "priorityLow": "Низкий",
-    "priorityMedium": "Средний",
+    "priorityUrgent": "Срочный",
     "priorityHigh": "Высокий",
+    "priorityMedium": "Средний",
+    "priorityLow": "Низкий",
+    "priorityNone": "Нет",
     "startDateLabel": "Дата начала",
     "endDateLabel": "Дата окончания",
     "datePlaceholder": "Выберите дату",
@@ -289,5 +291,19 @@
     "errorLeaveList": "Ошибка при выходе из списка.",
     "successLeaveList": "Вы успешно покинули список.",
     "leaveListButton": "Покинуть список"
+  },
+  "filterSortBar": {
+    "sortBy": "Сортировать по",
+    "priorityDesc": "Приоритет (самый высокий)",
+    "priorityAsc": "Приоритет (самый низкий)",
+    "recent": "Самые новые",
+    "oldest": "Самые старые",
+    "startDate": "Дата начала",
+    "endDate": "Дата окончания",
+    "filterBy": "Фильтровать по",
+    "allStatuses": "Все статусы",
+    "pending": "В ожидании",
+    "completed": "Завершенные",
+    "allAssignees": "Все исполнители"
   }
 }

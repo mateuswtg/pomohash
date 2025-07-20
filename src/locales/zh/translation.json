@@ -170,9 +170,11 @@
     "assigneeLabel": "负责人",
     "priorityLabel": "优先级",
     "priorityPlaceholder": "设置优先级",
-    "priorityLow": "低",
-    "priorityMedium": "中",
+    "priorityUrgent": "紧急",
     "priorityHigh": "高",
+    "priorityMedium": "中",
+    "priorityLow": "低",
+    "priorityNone": "无",
     "startDateLabel": "开始日期",
     "endDateLabel": "结束日期",
     "datePlaceholder": "选择一个日期",
@@ -289,5 +291,19 @@
     "errorLeaveList": "离开列表时出错。",
     "successLeaveList": "您已成功离开列表。",
     "leaveListButton": "离开列表"
+  },
+  "filterSortBar": {
+    "sortBy": "排序方式",
+    "priorityDesc": "优先级 (最高)",
+    "priorityAsc": "优先级 (最低)",
+    "recent": "最新",
+    "oldest": "最旧",
+    "startDate": "开始日期",
+    "endDate": "结束日期",
+    "filterBy": "筛选方式",
+    "allStatuses": "所有状态",
+    "pending": "待处理",
+    "completed": "已完成",
+    "allAssignees": "所有负责人"
   }
 }

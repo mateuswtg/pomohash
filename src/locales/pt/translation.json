@@ -299,11 +299,11 @@
     "recent": "Mais Recente",
     "oldest": "Mais Antiga",
     "startDate": "Data de Início",
-    "endDate": "Data de Entrega",
+    "endDate": "Data de Fim",
     "filterBy": "Filtrar por",
-    "allStatuses": "Todos Status",
+    "allStatuses": "Todos os Status",
     "pending": "Pendentes",
     "completed": "Concluídas",
-    "allAssignees": "Todos Responsáveis"
+    "allAssignees": "Todos os Responsáveis"
   }
 }

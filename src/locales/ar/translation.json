@@ -170,9 +170,11 @@
     "assigneeLabel": "مُعين إلى",
     "priorityLabel": "الأولوية",
     "priorityPlaceholder": "تحديد الأولوية",
-    "priorityLow": "منخفضة",
-    "priorityMedium": "متوسطة",
+    "priorityUrgent": "عاجل",
     "priorityHigh": "عالية",
+    "priorityMedium": "متوسطة",
+    "priorityLow": "منخفضة",
+    "priorityNone": "لا شيء",
     "startDateLabel": "تاريخ البدء",
     "endDateLabel": "تاريخ الانتهاء",
     "datePlaceholder": "اختر تاريخًا",
@@ -289,5 +291,19 @@
     "errorLeaveList": "خطأ في مغادرة القائمة.",
     "successLeaveList": "لقد غادرت القائمة بنجاح.",
     "leaveListButton": "مغادرة القائمة"
+  },
+  "filterSortBar": {
+    "sortBy": "فرز حسب",
+    "priorityDesc": "الأولوية (الأعلى)",
+    "priorityAsc": "الأولوية (الأدنى)",
+    "recent": "الأحدث",
+    "oldest": "الأقدم",
+    "startDate": "تاريخ البدء",
+    "endDate": "تاريخ الانتهاء",
+    "filterBy": "تصفية حسب",
+    "allStatuses": "كل الحالات",
+    "pending": "قيد الانتظار",
+    "completed": "مكتملة",
+    "allAssignees": "كل المسؤولين"
   }
 }
