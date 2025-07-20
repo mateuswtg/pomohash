@@ -328,5 +328,20 @@
     "title": "Tarefas para {{date}}",
     "noDateSelected": "Nenhuma data selecionada",
     "noTasks": "Nenhuma tarefa para esta data."
+  },
+  "shareListDialog": {
+    "title": "Compartilhar '{{listName}}'",
+    "description": "Convide outros para colaborar nesta lista.",
+    "usernameLabel": "Nome de usuário",
+    "usernamePlaceholder": "ex: joao_silva",
+    "inviteErrorUserNotFound": "Usuário não encontrado.",
+    "inviteErrorSelf": "Você não pode convidar a si mesmo.",
+    "inviteErrorAlreadyMember": "Este usuário já é um membro da lista.",
+    "inviteErrorCheck": "Erro ao verificar convite existente: {{message}}",
+    "inviteSuccessPending": "Um convite já está pendente para este usuário.",
+    "inviteErrorResend": "Erro ao reenviar convite: {{message}}",
+    "inviteSuccessResent": "Convite para {{username}} reenviado!",
+    "inviteErrorSend": "Erro ao enviar convite: {{message}}",
+    "inviteSuccessSent": "Convite enviado para {{username}}!"
   }
 }

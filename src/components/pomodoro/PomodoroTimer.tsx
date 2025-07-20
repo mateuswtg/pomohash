@@ -81,7 +81,7 @@ export function PomodoroTimer() {
         </TabsList>
       </Tabs>
       
-      <div className={`font-sans text-8xl font-bold tracking-tight transition-colors ${getModeColor(mode)}`}>
+      <div className={`font-sans text-7xl sm:text-8xl font-bold tracking-tight transition-colors ${getModeColor(mode)}`}>
         <AnimatedDigit digit={minutes[0]} />
         <AnimatedDigit digit={minutes[1]} />
         <span className="animate-pulse">:</span>
@@ -94,7 +94,7 @@ export function PomodoroTimer() {
           size="lg" 
           variant="secondary" 
           onClick={resetSession} 
-          className="w-28"
+          className="w-24 sm:w-28"
           disabled={isActive}
           data-gtm-id="click-timer-reset"
         >
@@ -104,7 +104,7 @@ export function PomodoroTimer() {
         <Button 
           size="lg" 
           onClick={toggleTimer} 
-          className="w-48 text-lg font-bold shadow-lg hover:shadow-xl transition-shadow"
+          className="w-40 sm:w-48 text-lg font-bold shadow-lg hover:shadow-xl transition-shadow"
           data-gtm-id="click-timer-toggle"
         >
           {isActive ? (

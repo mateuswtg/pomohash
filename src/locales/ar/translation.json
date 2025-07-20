@@ -317,5 +317,31 @@
     "deletingButton": "جارٍ الحذف...",
     "error": "فشل حذف الحساب: {{message}}",
     "success": "تم حذف حسابك بنجاح."
+  },
+  "index": {
+    "tabs": {
+      "list": "قائمة",
+      "calendar": "تقويم"
+    }
+  },
+  "calendarView": {
+    "title": "مهام لـ {{date}}",
+    "noDateSelected": "لم يتم تحديد تاريخ",
+    "noTasks": "لا توجد مهام لهذا التاريخ."
+  },
+  "shareListDialog": {
+    "title": "مشاركة '{{listName}}'",
+    "description": "دعوة الآخرين للتعاون في هذه القائمة.",
+    "usernameLabel": "اسم المستخدم",
+    "usernamePlaceholder": "مثال: john_doe",
+    "inviteErrorUserNotFound": "لم يتم العثور على المستخدم.",
+    "inviteErrorSelf": "لا يمكنك دعوة نفسك.",
+    "inviteErrorAlreadyMember": "هذا المستخدم عضو بالفعل في القائمة.",
+    "inviteErrorCheck": "خطأ في التحقق من الدعوة الحالية: {{message}}",
+    "inviteSuccessPending": "هناك دعوة معلقة بالفعل لهذا المستخدم.",
+    "inviteErrorResend": "خطأ في إعادة إرسال الدعوة: {{message}}",
+    "inviteSuccessResent": "تمت إعادة إرسال الدعوة إلى {{username}}!",
+    "inviteErrorSend": "خطأ في إرسال الدعوة: {{message}}",
+    "inviteSuccessSent": "تم إرسال الدعوة إلى {{username}}!"
   }
 }

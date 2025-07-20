@@ -41,7 +41,7 @@ export function PomodoroSettingsComponent() {
     <div className="grid gap-6 pt-4">
       <div>
         <h4 className="font-semibold text-sm text-muted-foreground mb-2">{t('pomodoroSettings.durationLabel')}</h4>
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="grid gap-2">
             <Label htmlFor="pomodoro">{t('pomodoroSettings.pomodoroLabel')}</Label>
             <Input id="pomodoro" type="number" value={currentSettings.pomodoro} onChange={(e) => setCurrentSettings({ ...currentSettings, pomodoro: Number(e.target.value) })} />
@@ -64,7 +64,7 @@ export function PomodoroSettingsComponent() {
           <div className="flex items-center space-x-2"><RadioGroupItem value="single" id="single" /><Label htmlFor="single" className="font-normal">{t('pomodoroSettings.cycleModeSingle')}</Label></div>
         </RadioGroup>
       </div>
-      <div className="grid grid-cols-2 gap-6 pt-6 border-t">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t">
         <div className="flex items-center justify-between">
           <Label htmlFor="soundEnabled" className="font-semibold">{t('pomodoroSettings.soundLabel')}</Label>
           <Switch id="soundEnabled" checked={currentSettings.soundEnabled} onCheckedChange={(checked) => setCurrentSettings({ ...currentSettings, soundEnabled: checked })} />

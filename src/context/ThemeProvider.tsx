@@ -30,7 +30,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     if (primaryHsl) {
       const { h, s } = primaryHsl;
       if (mode === 'light') {
-        root.style.setProperty('--background-values', `${h} ${Math.min(s, 30)}% 97%`);
+        root.style.setProperty('--background-values', `${h} ${Math.min(s, 15)}% 98%`);
         root.style.setProperty('--card', `hsl(${h} ${Math.min(s, 25)}% 99%)`);
         root.style.setProperty('--popover', `hsl(${h} ${Math.min(s, 25)}% 99%)`);
         root.style.setProperty('--muted', `hsl(${h} ${Math.min(s, 25)}% 96%)`);
@@ -39,7 +39,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         root.style.setProperty('--input', `hsl(${h} ${Math.min(s, 20)}% 90%)`);
       } else { // dark mode
         root.style.setProperty('--background-values', `${h} ${Math.min(s, 15)}% 5%`);
-        // Reset light mode overrides, let CSS handle dark mode defaults
         root.style.removeProperty('--card');
         root.style.removeProperty('--popover');
         root.style.removeProperty('--muted');

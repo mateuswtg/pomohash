@@ -106,7 +106,7 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
             <Label htmlFor="notes">{t('taskDetails.notesLabel')}</Label>
             <Textarea id="notes" {...register('notes')} placeholder={t('taskDetails.notesPlaceholder')} />
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="grid gap-2">
               <Label htmlFor="category">Categoria</Label>
               <Controller
@@ -143,7 +143,7 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
               />
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="grid gap-2">
               <Label>{t('taskDetails.assigneeLabel')}</Label>
               <Controller
@@ -177,8 +177,8 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
               />
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-4">
-            <div className="grid gap-2 col-start-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid gap-2 sm:col-start-2">
               <Label>{t('taskDetails.endDateLabel')}</Label>
               <Controller
                 control={control}

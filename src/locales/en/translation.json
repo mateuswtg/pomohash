@@ -328,5 +328,20 @@
     "title": "Tasks for {{date}}",
     "noDateSelected": "No date selected",
     "noTasks": "No tasks for this date."
+  },
+  "shareListDialog": {
+    "title": "Share '{{listName}}'",
+    "description": "Invite others to collaborate on this list.",
+    "usernameLabel": "Username",
+    "usernamePlaceholder": "e.g. john_doe",
+    "inviteErrorUserNotFound": "User not found.",
+    "inviteErrorSelf": "You cannot invite yourself.",
+    "inviteErrorAlreadyMember": "This user is already a member of the list.",
+    "inviteErrorCheck": "Error checking for existing invitation: {{message}}",
+    "inviteSuccessPending": "An invitation is already pending for this user.",
+    "inviteErrorResend": "Error resending invitation: {{message}}",
+    "inviteSuccessResent": "Invitation to {{username}} resent!",
+    "inviteErrorSend": "Error sending invitation: {{message}}",
+    "inviteSuccessSent": "Invitation sent to {{username}}!"
   }
 }

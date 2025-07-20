@@ -328,5 +328,20 @@
     "title": "Задачи на {{date}}",
     "noDateSelected": "Дата не выбрана",
     "noTasks": "На эту дату задач нет."
+  },
+  "shareListDialog": {
+    "title": "Поделиться '{{listName}}'",
+    "description": "Пригласите других для совместной работы над этим списком.",
+    "usernameLabel": "Имя пользователя",
+    "usernamePlaceholder": "например, ivan_ivanov",
+    "inviteErrorUserNotFound": "Пользователь не найден.",
+    "inviteErrorSelf": "Вы не можете пригласить самого себя.",
+    "inviteErrorAlreadyMember": "Этот пользователь уже является участником списка.",
+    "inviteErrorCheck": "Ошибка при проверке существующего приглашения: {{message}}",
+    "inviteSuccessPending": "Приглашение для этого пользователя уже ожидает ответа.",
+    "inviteErrorResend": "Ошибка при повторной отправке приглашения: {{message}}",
+    "inviteSuccessResent": "Приглашение для {{username}} отправлено повторно!",
+    "inviteErrorSend": "Ошибка при отправке приглашения: {{message}}",
+    "inviteSuccessSent": "Приглашение отправлено {{username}}!"
   }
 }

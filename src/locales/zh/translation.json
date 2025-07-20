@@ -328,5 +328,20 @@
     "title": "{{date}} 的任务",
     "noDateSelected": "未选择日期",
     "noTasks": "此日期没有任务。"
+  },
+  "shareListDialog": {
+    "title": "分享 '{{listName}}'",
+    "description": "邀请他人协作此列表。",
+    "usernameLabel": "用户名",
+    "usernamePlaceholder": "例如 zhang_wei",
+    "inviteErrorUserNotFound": "未找到用户。",
+    "inviteErrorSelf": "您不能邀请自己。",
+    "inviteErrorAlreadyMember": "此用户已经是该列表的成员。",
+    "inviteErrorCheck": "检查现有邀请时出错：{{message}}",
+    "inviteSuccessPending": "此用户已有待处理的邀请。",
+    "inviteErrorResend": "重新发送邀请时出错：{{message}}",
+    "inviteSuccessResent": "已重新发送邀请给 {{username}}！",
+    "inviteErrorSend": "发送邀请时出错：{{message}}",
+    "inviteSuccessSent": "已发送邀请给 {{username}}！"
   }
 }
