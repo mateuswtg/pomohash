@@ -9,6 +9,7 @@ import { ListSettingsDialog } from './ListSettingsDialog';
 import { useAuth } from '@/context/AuthContext';
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
 import { ListMembersManager } from './ListMembersManager';
+import { ArchivedTasksDialog } from './ArchivedTasksDialog';
 
 interface ActiveListHeaderProps {
   activeList: TaskList;
@@ -16,9 +17,10 @@ interface ActiveListHeaderProps {
   onRenameList: (newName: string) => void;
   onListSettingsChange: () => void;
   onArchiveCompleted: () => void;
+  onTasksUpdate: () => void;
 }
 
-export function ActiveListHeader({ activeList, pomodoroSettings, onRenameList, onListSettingsChange, onArchiveCompleted }: ActiveListHeaderProps) {
+export function ActiveListHeader({ activeList, pomodoroSettings, onRenameList, onListSettingsChange, onArchiveCompleted, onTasksUpdate }: ActiveListHeaderProps) {
   const { user } = useAuth();
   const isOwner = user?.id === activeList.owner_id;
   const [isMembersOpen, setIsMembersOpen] = useState(false);
@@ -34,11 +36,11 @@ export function ActiveListHeader({ activeList, pomodoroSettings, onRenameList, o
         inputClassName="text-xl"
       />
       <div className="flex items-center gap-1">
-        {activeList.list_type === 'standard' && hasCompletedTasks && (
-          <Button variant="ghost" size="icon" onClick={onArchiveCompleted}>
+        <ArchivedTasksDialog listId={activeList.id} onUpdate={onTasksUpdate}>
+          <Button variant="ghost" size="icon">
             <Archive className="h-5 w-5 text-muted-foreground" />
           </Button>
-        )}
+        </ArchivedTasksDialog>
         {user && (
           <>
             <Popover open={isMembersOpen} onOpenChange={setIsMembersOpen}>

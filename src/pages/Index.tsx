@@ -1,12 +1,13 @@
+import { useState } from "react";
 import { PomodoroApp } from "@/components/pomodoro/PomodoroApp";
-import { useSettings } from "@/context/SettingsContext";
-import { cn } from "@/lib/utils";
 import { useTaskList } from "@/context/TaskListContext";
 import { PomodoroTimer } from "@/components/pomodoro/PomodoroTimer";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { CalendarView } from "@/components/project/CalendarView";
+import { useTaskModal } from "@/context/TaskModalContext";
 
 const Index = () => {
   const {
-    lists,
     activeList,
     activeListId,
     fetchLists,
@@ -17,26 +18,41 @@ const Index = () => {
     handleRenameList,
     handleArchiveCompleted,
   } = useTaskList();
-
-  const { settings } = useSettings();
+  
+  const { openModal } = useTaskModal();
+  const [viewMode, setViewMode] = useState('list');
 
   return (
     <div className="flex flex-col items-center gap-8 px-4 sm:px-6 lg:px-8">
       <div className="w-full max-w-2xl">
         <PomodoroTimer />
       </div>
-      <div className="w-full max-w-2xl">
-        <PomodoroApp 
-          key={activeListId}
-          activeList={activeList}
-          onAddTask={handleAddTask}
-          onToggleTask={handleToggleTask}
-          onDeleteTask={handleDeleteTask}
-          onUpdateTask={handleUpdateTask}
-          onRenameList={handleRenameList}
-          onListSettingsChange={fetchLists}
-          onArchiveCompleted={handleArchiveCompleted}
-        />
+      <div className="w-full max-w-4xl">
+        <Tabs value={viewMode} onValueChange={setViewMode} className="w-full">
+          <TabsList className="grid w-full grid-cols-2 mb-4">
+            <TabsTrigger value="list">Lista</TabsTrigger>
+            <TabsTrigger value="calendar">Calendário</TabsTrigger>
+          </TabsList>
+          <TabsContent value="list">
+            <div className="w-full max-w-2xl mx-auto">
+              <PomodoroApp 
+                key={activeListId}
+                activeList={activeList}
+                onAddTask={handleAddTask}
+                onToggleTask={handleToggleTask}
+                onDeleteTask={handleDeleteTask}
+                onUpdateTask={handleUpdateTask}
+                onRenameList={handleRenameList}
+                onListSettingsChange={fetchLists}
+                onArchiveCompleted={handleArchiveCompleted}
+                onTasksUpdate={fetchLists}
+              />
+            </div>
+          </TabsContent>
+          <TabsContent value="calendar">
+            {activeList && <CalendarView list={activeList} onTaskClick={openModal} />}
+          </TabsContent>
+        </Tabs>
       </div>
     </div>
   );

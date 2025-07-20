@@ -20,6 +20,7 @@ interface PomodoroAppProps {
   onRenameList: (newName: string) => void;
   onListSettingsChange: () => void;
   onArchiveCompleted: () => void;
+  onTasksUpdate: () => void;
 }
 
 export function PomodoroApp({
@@ -31,6 +32,7 @@ export function PomodoroApp({
   onRenameList,
   onListSettingsChange,
   onArchiveCompleted,
+  onTasksUpdate,
 }: PomodoroAppProps) {
   const { t } = useTranslation();
   const { user } = useAuth();
@@ -73,13 +75,14 @@ export function PomodoroApp({
               onRenameList={onRenameList}
               onListSettingsChange={onListSettingsChange}
               onArchiveCompleted={onArchiveCompleted}
+              onTasksUpdate={onTasksUpdate}
             />
             <TodoList list={activeList} onAddTask={onAddTask} onToggleTask={onToggleTask} onDeleteTask={onDeleteTask} onUpdateTask={onUpdateTask} />
             {!user && (
                <div className="text-center text-muted-foreground text-sm pt-6 border-t mt-4">
                 <p className="mb-2">
                   <Trans i18nKey="pomodoro.loginPrompt">
-                    Gostando do app? <Link to="/login" className="underline text-primary">Faça login</Link> ou <Link to="/signup" className="underline text-primary">crie uma conta</Link> para salvar suas tarefas e acessá-las de qualquer lugar.
+                    Gostando do app? <a href="/login" className="underline text-primary">Faça login</a> ou <a href="/signup" className="underline text-primary">crie uma conta</a> para salvar suas tarefas e acessá-las de qualquer lugar.
                   </Trans>
                 </p>
               </div>

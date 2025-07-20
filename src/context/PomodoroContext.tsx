@@ -1,13 +1,12 @@
 import { createContext, useContext, useState, useEffect, ReactNode, useCallback, useRef } from 'react';
 import { useSettings } from './SettingsContext';
-import { pushToDataLayer } from '@/lib/gtm';
 import useLocalStorage from '@/hooks/useLocalStorage';
 
 type Mode = 'pomodoro' | 'shortBreak' | 'longBreak';
 
 interface PomodoroStats {
   totalPomodoros: number;
-  totalFocusTime: number; // em minutos
+  totalFocusTime: number; // em segundos
   streak: number;
   lastSessionDate: string;
 }
@@ -53,6 +52,7 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
 
   const workerRef = useRef<Worker | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const focusSessionStartTimeRef = useRef<number | null>(null);
 
   useEffect(() => {
     if (settings.soundEnabled && settings.timerSound) {
@@ -63,18 +63,29 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
 
   const getDuration = useCallback((m: Mode) => (settings[m] || settings.pomodoro) * 60, [settings]);
 
-  const updateStats = useCallback((completedMode: Mode) => {
-    if (completedMode === 'pomodoro') {
-      const today = new Date().toDateString();
-      const isNewDay = stats.lastSessionDate !== today;
-      setStats(prev => ({
-        totalPomodoros: prev.totalPomodoros + 1,
-        totalFocusTime: prev.totalFocusTime + settings.pomodoro,
-        streak: isNewDay ? 1 : prev.streak + 1,
-        lastSessionDate: today,
-      }));
+  const commitFocusTime = useCallback(() => {
+    if (focusSessionStartTimeRef.current) {
+      const elapsedSeconds = Math.floor((Date.now() - focusSessionStartTimeRef.current) / 1000);
+      if (elapsedSeconds > 0) {
+        setStats(prev => ({
+          ...prev,
+          totalFocusTime: prev.totalFocusTime + elapsedSeconds,
+        }));
+      }
+      focusSessionStartTimeRef.current = null;
     }
-  }, [stats.lastSessionDate, settings.pomodoro, setStats]);
+  }, [setStats]);
+
+  const incrementPomodoroCount = useCallback(() => {
+    const today = new Date().toDateString();
+    const isNewDay = stats.lastSessionDate !== today;
+    setStats(prev => ({
+      ...prev,
+      totalPomodoros: prev.totalPomodoros + 1,
+      streak: isNewDay ? 1 : prev.streak + 1,
+      lastSessionDate: today,
+    }));
+  }, [stats.lastSessionDate, setStats]);
 
   useEffect(() => { setTime(getDuration(mode)); }, [settings, mode, getDuration]);
 
@@ -93,7 +104,12 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
         const body = mode === 'pomodoro' ? "Hora de fazer uma pausa." : "Hora de voltar ao foco.";
         new Notification(title, { body, icon: '/favicon.ico', tag: 'pomodoro-timer' });
       }
-      updateStats(mode);
+      
+      if (mode === 'pomodoro') {
+        incrementPomodoroCount();
+        commitFocusTime(); // Commit any remaining time
+      }
+
       const newPomodoroCount = mode === 'pomodoro' ? pomodoros + 1 : pomodoros;
       setPomodoros(newPomodoroCount);
       const nextBreakMode = newPomodoroCount > 0 && newPomodoroCount % 4 === 0 ? 'longBreak' : 'shortBreak';
@@ -106,21 +122,34 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
       }
     };
     return () => { workerRef.current?.terminate(); };
-  }, [settings, mode, pomodoros, getDuration, updateStats]);
+  }, [settings, mode, pomodoros, getDuration, incrementPomodoroCount, commitFocusTime]);
 
   const toggleTimer = useCallback(() => {
+    if (!isActive && mode === 'pomodoro') {
+      focusSessionStartTimeRef.current = Date.now();
+    } else if (isActive && mode === 'pomodoro') {
+      commitFocusTime();
+    }
     workerRef.current?.postMessage({ command: isActive ? 'pause' : 'start', value: time });
     setIsActive(!isActive);
-  }, [isActive, time]);
+  }, [isActive, time, mode, commitFocusTime]);
 
   const switchMode = useCallback((newMode: Mode, autoStart = false) => {
+    if (mode === 'pomodoro') commitFocusTime();
+    
     workerRef.current?.postMessage({ command: 'pause' });
     setIsActive(autoStart);
     setMode(newMode);
     const newDuration = getDuration(newMode);
     setTime(newDuration);
-    if (autoStart) workerRef.current?.postMessage({ command: 'start', value: newDuration });
-  }, [getDuration]);
+    
+    if (autoStart) {
+      workerRef.current?.postMessage({ command: 'start', value: newDuration });
+      if (newMode === 'pomodoro') {
+        focusSessionStartTimeRef.current = Date.now();
+      }
+    }
+  }, [getDuration, mode, commitFocusTime]);
 
   const handleSelectNextAction = useCallback((selectedMode: Mode) => {
     switchMode(selectedMode, true);
@@ -128,12 +157,13 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
   }, [switchMode]);
 
   const resetSession = useCallback(() => {
+    if (mode === 'pomodoro') commitFocusTime();
     workerRef.current?.postMessage({ command: 'pause' });
     setIsActive(false);
     setPomodoros(0);
     setMode('pomodoro');
     setTime(settings.pomodoro * 60);
-  }, [settings.pomodoro]);
+  }, [settings.pomodoro, mode, commitFocusTime]);
 
   const formatTime = useCallback((seconds: number) => {
     const mins = Math.floor(seconds / 60);

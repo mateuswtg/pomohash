@@ -24,11 +24,12 @@ export function PomodoroTimer() {
   const timeString = formatTime(time);
   const [minutes, seconds] = timeString.split(':');
 
-  const formatFocusTime = (minutes: number) => {
-    if (minutes < 60) {
-      return `${minutes}m`;
+  const formatFocusTime = (totalSeconds: number) => {
+    const totalMinutes = totalSeconds / 60;
+    if (totalMinutes < 60) {
+      return `${Math.floor(totalMinutes)}m`;
     }
-    const hours = minutes / 60;
+    const hours = totalMinutes / 60;
     if (hours < 10) {
       return `${hours.toFixed(1)}h`;
     }
