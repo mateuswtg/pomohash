@@ -18,6 +18,7 @@ import { TaskListProvider, useTaskList } from "./context/TaskListContext";
 import { AppLayout } from "./components/layout/AppLayout";
 import { Skeleton } from "./components/ui/skeleton";
 import { ViewProvider } from "./context/ViewContext";
+import { PipManager } from "./components/layout/PipManager";
 
 // Lazy loading das páginas
 const Index = lazy(() => import("./pages/Index"));
@@ -127,7 +128,9 @@ const App = () => {
                       <ViewProvider>
                         <TaskListProvider>
                           <AuthHandler>
-                            <AppRoutes />
+                            <PipManager>
+                              <AppRoutes />
+                            </PipManager>
                           </AuthHandler>
                         </TaskListProvider>
                       </ViewProvider>
