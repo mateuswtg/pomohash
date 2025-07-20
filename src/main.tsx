@@ -5,7 +5,7 @@ import "./globals.css";
 import './i18n';
 
 createRoot(document.getElementById("root")!).render(
-  <React.Suspense fallback="loading...">
+  <React.StrictMode>
     <App />
-  </React.Suspense>
+  </React.StrictMode>
 );
