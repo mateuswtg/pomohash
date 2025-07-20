@@ -58,67 +58,69 @@ export function AppLayout({ children, lists, activeListId, onSelectList, onCreat
     />
   );
 
-  if (viewMode === 'timerOnly') {
-    return (
-      <GridBackground>
-        <div className="flex items-center justify-center min-h-screen w-full p-4">
-          <div className="w-full max-w-2xl">
-            <PomodoroTimer />
-          </div>
-        </div>
-      </GridBackground>
-    );
-  }
-
-  if (viewMode === 'focus') {
-    return (
-      <GridBackground>
-        <div className="flex flex-col items-center justify-center min-h-screen w-full gap-8 p-4 sm:p-6 lg:p-8">
-          <div className="w-full max-w-2xl">
-            <PomodoroTimer />
-          </div>
-          <FocusListSelector 
-            lists={lists}
-            activeListId={activeListId}
-            onSelectList={onSelectList}
-          />
-          <div className="w-full max-w-4xl">
-            {children}
-          </div>
-        </div>
-      </GridBackground>
-    );
-  }
-
-  const mainLayout = (
-    <GridBackground>
-      <div className="min-h-screen w-full">
-        {isMobile ? (
-          <>
-            <Header onMenuClick={() => setIsSidebarOpen(true)} showInfo={showInfo} lists={lists} />
-            <Sheet open={isSidebarOpen} onOpenChange={setIsSidebarOpen}>
-              <SheetContent side="left" className="p-0 w-72 bg-background/80 backdrop-blur-xl border-r">
-                {sidebarContent}
-              </SheetContent>
-            </Sheet>
-            <main className="pt-16">{children}</main>
-          </>
-        ) : (
-          <div className="grid grid-cols-[280px_1fr]">
-            <div className="border-r">{sidebarContent}</div>
-            <div className="relative">
-              <Header showInfo={showInfo} lists={lists} />
-              <main className="pt-20">{children}</main>
+  const renderContent = () => {
+    if (viewMode === 'timerOnly') {
+      return (
+        <GridBackground>
+          <div className="flex items-center justify-center min-h-screen w-full p-4">
+            <div className="w-full max-w-2xl">
+              <PomodoroTimer />
             </div>
           </div>
-        )}
-      </div>
-    </GridBackground>
-  );
+        </GridBackground>
+      );
+    }
+  
+    if (viewMode === 'focus') {
+      return (
+        <GridBackground>
+          <div className="flex flex-col items-center justify-center min-h-screen w-full gap-8 p-4 sm:p-6 lg:p-8">
+            <div className="w-full max-w-2xl">
+              <PomodoroTimer />
+            </div>
+            <FocusListSelector 
+              lists={lists}
+              activeListId={activeListId}
+              onSelectList={onSelectList}
+            />
+            <div className="w-full max-w-4xl">
+              {children}
+            </div>
+          </div>
+        </GridBackground>
+      );
+    }
+  
+    return (
+      <GridBackground>
+        <div className="min-h-screen w-full">
+          {isMobile ? (
+            <>
+              <Header onMenuClick={() => setIsSidebarOpen(true)} showInfo={showInfo} lists={lists} />
+              <Sheet open={isSidebarOpen} onOpenChange={setIsSidebarOpen}>
+                <SheetContent side="left" className="p-0 w-72 bg-background/80 backdrop-blur-xl border-r">
+                  {sidebarContent}
+                </SheetContent>
+              </Sheet>
+              <main className="pt-16">{children}</main>
+            </>
+          ) : (
+            <div className="grid grid-cols-[280px_1fr]">
+              <div className="border-r">{sidebarContent}</div>
+              <div className="relative">
+                <Header showInfo={showInfo} lists={lists} />
+                <main className="pt-20">{children}</main>
+              </div>
+            </div>
+          )}
+        </div>
+      </GridBackground>
+    );
+  }
 
   return (
     <>
-      {mainLayout}
+      {renderContent()}
       <GlobalMusicPlayer />
     </>
   );
