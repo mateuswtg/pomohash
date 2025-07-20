@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
-import { Switch } from '@/components/ui/switch';
 import { themes } from '@/lib/themes';
 import { useTheme } from '@/context/ThemeProvider';
 import { hexToHSL, generateSecondaryColor, parseHslString, hslToHex } from '@/lib/utils';
@@ -10,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 
 export function ThemeSettings() {
   const { t } = useTranslation();
-  const { theme: currentTheme, setTheme, mode, setMode } = useTheme();
+  const { theme: currentTheme, setTheme } = useTheme();
   
   const [customPrimaryHex, setCustomPrimaryHex] = useState(() => {
     const hsl = parseHslString(currentTheme.primary);
@@ -43,19 +42,20 @@ export function ThemeSettings() {
     'Lavanda': t('themeSettings.themeLavender'),
     'Monocromático': t('themeSettings.themeMono'),
     'Rosa': t('themeSettings.themePink'),
+    'Cyberpunk': t('themeSettings.themeCyberpunk'),
+    'Halloween': t('themeSettings.themeHalloween'),
+    'Terroso': t('themeSettings.themeEarthy'),
+    'Matte': t('themeSettings.themeMatte'),
+    'Pastel': t('themeSettings.themePastel'),
+    'Vampiro': t('themeSettings.themeVampire'),
+    'Synthwave': t('themeSettings.themeSynthwave'),
+    'Profundezas': t('themeSettings.themeDepths'),
+    'Ártico': t('themeSettings.themeArctic'),
+    'Dourado': t('themeSettings.themeGolden'),
   };
 
   return (
     <div className="grid gap-6 pt-4">
-      <div className="flex items-center justify-between rounded-lg border p-3">
-        <Label htmlFor="dark-mode" className="font-semibold text-sm">{t('themeSettings.darkModeLabel')}</Label>
-        <Switch
-          id="dark-mode"
-          checked={mode === 'dark'}
-          onCheckedChange={(checked) => setMode(checked ? 'dark' : 'light')}
-          data-gtm-id="toggle-darkmode"
-        />
-      </div>
       <div>
         <h4 className="font-semibold text-xs text-muted-foreground mb-3 uppercase tracking-wider">{t('themeSettings.themesLabel')}</h4>
         <div className="grid grid-cols-4 gap-2">
