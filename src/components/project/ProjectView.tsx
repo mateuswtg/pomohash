@@ -18,7 +18,6 @@ import { MiniPomodoro } from './MiniPomodoro';
 import { useTranslation } from 'react-i18next';
 import { TaskDetailsModal } from '../pomodoro/TaskDetailsModal';
 import { FilterBar } from './FilterBar';
-import useLocalStorage from '@/hooks/useLocalStorage';
 
 interface ProjectViewProps {
   lists: ITaskList[];
@@ -48,7 +47,7 @@ export function ProjectView({
   handleArchiveCompleted,
 }: ProjectViewProps) {
   const { t } = useTranslation();
-  const [activeTab, setActiveTab] = useLocalStorage(`project-tab-${activeList.id}`, 'list');
+  const [activeTab, setActiveTab] = useState('list');
   const [editingTask, setEditingTask] = useState<Task | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
