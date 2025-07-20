@@ -12,11 +12,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { CalendarIcon } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
-import { Task } from './TaskItem';
+import { Task, Assignee } from './TaskItem';
 import { useTranslation } from 'react-i18next';
 import { TagManager } from './TagManager';
 import { Separator } from '../ui/separator';
 import { AssigneeSelector } from '../project/AssigneeSelector';
+import { useState, useEffect, useMemo } from 'react';
+import { supabase } from '@/integrations/supabase/client';
 
 interface TaskDetailsModalProps {
   task: Task;
@@ -29,6 +31,7 @@ interface TaskDetailsModalProps {
 
 export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpdate, children }: TaskDetailsModalProps) {
   const { t } = useTranslation();
+  const [members, setMembers] = useState<Assignee[]>([]);
 
   const taskDetailsSchema = z.object({
     text: z.string().min(1, t('taskDetails.emptyTaskError')),
@@ -53,8 +56,22 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
     },
   });
 
-  const startDate = watch('start_date');
-  const endDate = watch('end_date');
+  useEffect(() => {
+    const fetchMembers = async () => {
+      const { data, error } = await supabase.rpc('get_list_members', { p_list_id: task.list_id });
+      if (!error && data) {
+        setMembers(data.map((m: any) => ({ id: m.user_id, username: m.username, full_name: m.full_name })));
+      }
+    };
+    if (isOpen) {
+      fetchMembers();
+    }
+  }, [task.list_id, isOpen]);
+
+  const assigneeId = watch('assignee_id');
+  const selectedAssignee = useMemo(() => {
+    return members.find(m => m.id === assigneeId) || null;
+  }, [assigneeId, members]);
 
   const onSubmit = (values: TaskDetailsFormValues) => {
     onSave(task.id, {
@@ -93,8 +110,8 @@ export function TaskDetailsModal({ task, isOpen, onOpenChange, onSave, onTagsUpd
                 name="assignee_id"
                 render={({ field }) => (
                   <AssigneeSelector
-                    listId={task.list_id}
-                    currentAssignee={task.assignee}
+                    members={members}
+                    currentAssignee={selectedAssignee}
                     onSelectAssignee={(assigneeId) => field.onChange(assigneeId)}
                   />
                 )}

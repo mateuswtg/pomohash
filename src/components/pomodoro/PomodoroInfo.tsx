@@ -2,9 +2,17 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Button } from "@/components/ui/button";
 import { HelpCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useSettings } from "@/context/SettingsContext";
+import { showSuccess } from "@/utils/toast";
 
 export function PomodoroInfo() {
   const { t } = useTranslation();
+  const { applyRecommendedSettings } = useSettings();
+
+  const handleApplySettings = () => {
+    applyRecommendedSettings();
+    showSuccess(t('pomodoroInfo.recommendedApplied'));
+  };
 
   return (
     <Popover>
@@ -20,6 +28,22 @@ export function PomodoroInfo() {
             <p className="text-sm text-muted-foreground">
               {t('pomodoroInfo.description')}
             </p>
+          </div>
+          <div className="text-sm text-muted-foreground space-y-2">
+            <p>{t('pomodoroInfo.explanation')}</p>
+            <ul className="list-disc list-inside space-y-1">
+              <li>{t('pomodoroInfo.step1')}</li>
+              <li>{t('pomodoroInfo.step2')}</li>
+              <li>{t('pomodoroInfo.step3')}</li>
+              <li>{t('pomodoroInfo.step4')}</li>
+            </ul>
+          </div>
+          <div className="p-3 bg-muted/50 rounded-lg">
+            <h5 className="font-semibold text-sm mb-2">{t('pomodoroInfo.recommendedTitle')}</h5>
+            <p className="text-sm text-muted-foreground mb-3">
+              {t('pomodoroInfo.recommendedText')}
+            </p>
+            <Button onClick={handleApplySettings} className="w-full">{t('pomodoroInfo.applyButton')}</Button>
           </div>
           <div className="grid gap-2">
             <h5 className="font-medium">{t('pomodoroInfo.shortcuts.title')}</h5>

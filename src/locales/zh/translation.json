@@ -69,8 +69,17 @@
     "successDeclined": "已拒绝邀请。"
   },
   "pomodoroInfo": {
-    "title": "番茄钟与快捷键",
-    "description": "用这些技巧提高您的生产力。",
+    "title": "关于番茄工作法",
+    "description": "一种提高注意力和生产力的时间管理方法。",
+    "explanation": "该技术使用计时器将工作分解为多个时间段，传统上为25分钟，中间穿插短暂休息。",
+    "step1": "专注25分钟。",
+    "step2": "短暂休息5分钟。",
+    "step3": "四个番茄钟后，进行15-30分钟的长时间休息。",
+    "step4": "重复此循环。",
+    "recommendedTitle": "推荐设置",
+    "recommendedText": "25分钟专注，5分钟短暂休息，15分钟长时间休息。",
+    "applyButton": "应用推荐设置",
+    "recommendedApplied": "已应用推荐设置！",
     "shortcuts": {
       "title": "快捷键",
       "spacebar": {
@@ -185,5 +194,21 @@
     "submitButton": "更新密码",
     "submitButtonLoading": "更新中...",
     "successMessage": "您的密码已成功更新。"
+  },
+  "assigneeSelector": {
+    "buttonText": "分配",
+    "searchPlaceholder": "搜索成员...",
+    "empty": "未找到成员。",
+    "unassigned": "未分配"
+  },
+  "listSettingsDialog": {
+    "title": "列表设置",
+    "description": "管理此列表的设置。",
+    "sharedTimerLabel": "共享计时器",
+    "sharedTimerDescription": "与所有成员同步计时器。",
+    "membersControlLabel": "成员可以控制",
+    "membersControlDescription": "允许成员启动/停止计时器。",
+    "savingButton": "保存中...",
+    "saveButton": "保存"
   }
 }

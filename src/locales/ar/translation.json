@@ -69,8 +69,17 @@
     "successDeclined": "تم رفض الدعوة."
   },
   "pomodoroInfo": {
-    "title": "بومودورو والاختصارات",
-    "description": "عزز إنتاجيتك بهذه النصائح.",
+    "title": "حول تقنية بومودورو",
+    "description": "طريقة لإدارة الوقت لتحسين التركيز والإنتاجية.",
+    "explanation": "تستخدم هذه التقنية مؤقتًا لتقسيم العمل إلى فترات، مدتها عادة 25 دقيقة، تفصل بينها فترات راحة قصيرة.",
+    "step1": "ركز لمدة 25 دقيقة.",
+    "step2": "خذ استراحة قصيرة لمدة 5 دقائق.",
+    "step3": "بعد أربع جلسات بومودورو، خذ استراحة أطول من 15-30 دقيقة.",
+    "step4": "كرر الدورة.",
+    "recommendedTitle": "الإعدادات الموصى بها",
+    "recommendedText": "25 دقيقة تركيز، 5 دقائق استراحة قصيرة، 15 دقيقة استراحة طويلة.",
+    "applyButton": "تطبيق الإعدادات الموصى بها",
+    "recommendedApplied": "تم تطبيق الإعدادات الموصى بها!",
     "shortcuts": {
       "title": "الاختصارات",
       "spacebar": {
@@ -185,5 +194,21 @@
     "submitButton": "تحديث كلمة المرور",
     "submitButtonLoading": "جارٍ التحديث...",
     "successMessage": "تم تحديث كلمة المرور بنجاح."
+  },
+  "assigneeSelector": {
+    "buttonText": "تعيين",
+    "searchPlaceholder": "بحث عن عضو...",
+    "empty": "لم يتم العثور على أعضاء.",
+    "unassigned": "غير معين"
+  },
+  "listSettingsDialog": {
+    "title": "إعدادات القائمة",
+    "description": "إدارة إعدادات هذه القائمة.",
+    "sharedTimerLabel": "مؤقت مشترك",
+    "sharedTimerDescription": "مزامنة المؤقت مع جميع الأعضاء.",
+    "membersControlLabel": "يمكن للأعضاء التحكم",
+    "membersControlDescription": "السماح للأعضاء ببدء/إيقاف المؤقت.",
+    "savingButton": "جارٍ الحفظ...",
+    "saveButton": "حفظ"
   }
 }

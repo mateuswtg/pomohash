@@ -69,8 +69,17 @@
     "successDeclined": "Invitation declined."
   },
   "pomodoroInfo": {
-    "title": "Pomodoro & Shortcuts",
-    "description": "Boost your productivity with these tips.",
+    "title": "About the Pomodoro Technique",
+    "description": "A time management method to improve focus and productivity.",
+    "explanation": "The technique uses a timer to break down work into intervals, traditionally 25 minutes in length, separated by short breaks.",
+    "step1": "Focus for 25 minutes.",
+    "step2": "Take a short 5-minute break.",
+    "step3": "After four pomodoros, take a longer 15-30 minute break.",
+    "step4": "Repeat the cycle.",
+    "recommendedTitle": "Recommended Settings",
+    "recommendedText": "25 min focus, 5 min short break, 15 min long break.",
+    "applyButton": "Apply Recommended Settings",
+    "recommendedApplied": "Recommended settings applied!",
     "shortcuts": {
       "title": "Shortcuts",
       "spacebar": {
@@ -185,5 +194,21 @@
     "submitButton": "Update Password",
     "submitButtonLoading": "Updating...",
     "successMessage": "Your password has been updated successfully."
+  },
+  "assigneeSelector": {
+    "buttonText": "Assign",
+    "searchPlaceholder": "Search member...",
+    "empty": "No members found.",
+    "unassigned": "Unassigned"
+  },
+  "listSettingsDialog": {
+    "title": "List Settings",
+    "description": "Manage settings for this list.",
+    "sharedTimerLabel": "Shared Timer",
+    "sharedTimerDescription": "Sync timer with all members.",
+    "membersControlLabel": "Members Can Control",
+    "membersControlDescription": "Allow members to start/stop the timer.",
+    "savingButton": "Saving...",
+    "saveButton": "Save"
   }
 }

@@ -4,7 +4,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSettings, PomodoroSettings } from '@/context/SettingsContext';
 import { showSuccess } from '@/utils/toast';
@@ -15,6 +15,7 @@ export function PomodoroSettingsComponent() {
   const { t } = useTranslation();
   const { settings, setSettings } = useSettings();
   const [currentSettings, setCurrentSettings] = useState<PomodoroSettings>(settings);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     setCurrentSettings(settings);
@@ -27,8 +28,12 @@ export function PomodoroSettingsComponent() {
 
   const playSound = () => {
     if (currentSettings.timerSound) {
-      const audio = new Audio(currentSettings.timerSound);
-      audio.play().catch(e => console.error("Error playing sound:", e));
+      if (!audioRef.current) {
+        audioRef.current = new Audio(currentSettings.timerSound);
+      } else {
+        audioRef.current.src = currentSettings.timerSound;
+      }
+      audioRef.current.play().catch(e => console.error("Error playing sound:", e));
     }
   };
 
@@ -65,7 +70,7 @@ export function PomodoroSettingsComponent() {
           <Switch id="soundEnabled" checked={currentSettings.soundEnabled} onCheckedChange={(checked) => setCurrentSettings({ ...currentSettings, soundEnabled: checked })} />
         </div>
         <div className="grid gap-2">
-          <Label htmlFor="timerSound">{t('pomodoroSettings.alarmSoundLabel', 'Alarm Sound')}</Label>
+          <Label htmlFor="timerSound">{t('pomodoroSettings.alarmSoundLabel')}</Label>
           <div className="flex items-center gap-2">
             <Select
               value={currentSettings.timerSound}

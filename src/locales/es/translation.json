@@ -69,8 +69,17 @@
     "successDeclined": "Invitación rechazada."
   },
   "pomodoroInfo": {
-    "title": "Pomodoro y Atajos",
-    "description": "Aumenta tu productividad con estos consejos.",
+    "title": "Sobre la Técnica Pomodoro",
+    "description": "Un método de gestión del tiempo para mejorar el enfoque y la productividad.",
+    "explanation": "La técnica utiliza un temporizador para dividir el trabajo en intervalos, tradicionalmente de 25 minutos, separados por pausas cortas.",
+    "step1": "Concéntrate durante 25 minutos.",
+    "step2": "Toma una pausa corta de 5 minutos.",
+    "step3": "Después de cuatro pomodoros, toma una pausa más larga de 15-30 minutos.",
+    "step4": "Repite el ciclo.",
+    "recommendedTitle": "Ajustes Recomendados",
+    "recommendedText": "25 min de enfoque, 5 min de pausa corta, 15 min de pausa larga.",
+    "applyButton": "Aplicar Ajustes Recomendados",
+    "recommendedApplied": "¡Ajustes recomendados aplicados!",
     "shortcuts": {
       "title": "Atajos",
       "spacebar": {
@@ -185,5 +194,21 @@
     "submitButton": "Actualizar Contraseña",
     "submitButtonLoading": "Actualizando...",
     "successMessage": "Tu contraseña ha sido actualizada con éxito."
+  },
+  "assigneeSelector": {
+    "buttonText": "Asignar",
+    "searchPlaceholder": "Buscar miembro...",
+    "empty": "No se encontraron miembros.",
+    "unassigned": "Sin asignar"
+  },
+  "listSettingsDialog": {
+    "title": "Ajustes de la Lista",
+    "description": "Gestiona los ajustes para esta lista.",
+    "sharedTimerLabel": "Temporizador Compartido",
+    "sharedTimerDescription": "Sincronizar temporizador con todos los miembros.",
+    "membersControlLabel": "Los Miembros Pueden Controlar",
+    "membersControlDescription": "Permitir a los miembros iniciar/detener el temporizador.",
+    "savingButton": "Guardando...",
+    "saveButton": "Guardar"
   }
 }
