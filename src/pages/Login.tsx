@@ -11,6 +11,8 @@ import { showError, showSuccess } from '@/utils/toast';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { pushToDataLayer } from '@/lib/gtm';
+import { GridBackground } from '@/components/layout/GridBackground';
+import { motion } from 'framer-motion';
 
 const loginFormSchema = z.object({
   identifier: z.string(),
@@ -83,41 +85,53 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-background">
-      <Card className="w-full max-w-md bg-muted/50 border-border/50 backdrop-blur-sm">
-        <CardHeader>
-          <CardTitle className="text-center text-2xl font-bold text-foreground">{t('login.title')}</CardTitle>
-          <CardDescription className="text-center">
-            {t('login.description')}{' '}
-            <Link to="/signup" className="text-primary hover:underline" data-gtm-id="navigate-signup-from-login">
-              {t('login.signupLink')}
-            </Link>
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="identifier">{t('login.identifierLabel')}</Label>
-              <Input id="identifier" type="text" placeholder={t('login.identifierPlaceholder')} {...register('identifier')} />
-              {errors.identifier && <p className="text-sm text-red-500">{errors.identifier.message}</p>}
+    <GridBackground>
+      <motion.div
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        className="w-full max-w-md"
+      >
+        <Card className="bg-card/80 border-border/50 backdrop-blur-lg shadow-2xl">
+          <CardHeader>
+            <div className="text-center mb-4">
+              <Link to="/" className="text-3xl font-bold text-primary">
+                Pomodoro
+              </Link>
             </div>
-            <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                    <Label htmlFor="password">{t('login.passwordLabel')}</Label>
-                    <Link to="/forgot-password" className="text-sm text-primary hover:underline" data-gtm-id="navigate-forgot-password">
-                        {t('login.forgotPasswordLink')}
-                    </Link>
-                </div>
-              <Input id="password" type="password" {...register('password')} />
-              {errors.password && <p className="text-sm text-red-500">{errors.password.message}</p>}
-            </div>
-            <Button type="submit" className="w-full" disabled={loading} data-gtm-id="submit-login">
-              {loading ? t('login.submitButtonLoading') : t('login.submitButton')}
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
-    </div>
+            <CardTitle className="text-center text-2xl font-bold text-foreground">{t('login.title')}</CardTitle>
+            <CardDescription className="text-center">
+              {t('login.description')}{' '}
+              <Link to="/signup" className="text-primary hover:underline" data-gtm-id="navigate-signup-from-login">
+                {t('login.signupLink')}
+              </Link>
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="identifier">{t('login.identifierLabel')}</Label>
+                <Input id="identifier" type="text" placeholder={t('login.identifierPlaceholder')} {...register('identifier')} />
+                {errors.identifier && <p className="text-sm text-red-500">{errors.identifier.message}</p>}
+              </div>
+              <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                      <Label htmlFor="password">{t('login.passwordLabel')}</Label>
+                      <Link to="/forgot-password" className="text-sm text-primary hover:underline" data-gtm-id="navigate-forgot-password">
+                          {t('login.forgotPasswordLink')}
+                      </Link>
+                  </div>
+                <Input id="password" type="password" {...register('password')} />
+                {errors.password && <p className="text-sm text-red-500">{errors.password.message}</p>}
+              </div>
+              <Button type="submit" className="w-full" disabled={loading} data-gtm-id="submit-login">
+                {loading ? t('login.submitButtonLoading') : t('login.submitButton')}
+              </Button>
+            </form>
+          </CardContent>
+        </Card>
+      </motion.div>
+    </GridBackground>
   );
 };
 

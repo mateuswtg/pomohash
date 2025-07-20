@@ -6,6 +6,17 @@ import { TaskList } from '@/components/pomodoro/TodoList';
 import { Plus, Trash2, CalendarCheck, List as ListIcon, KanbanSquare } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -135,8 +146,8 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
                       <span className="truncate">{list.name}</span>
                     </Button>
                   </motion.div>
-                  <Popover>
-                    <PopoverTrigger asChild>
+                  <AlertDialog>
+                    <AlertDialogTrigger asChild>
                       <Button
                         variant="ghost"
                         size="icon"
@@ -144,21 +155,22 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
                       >
                         <Trash2 className="h-4 w-4 text-muted-foreground" />
                       </Button>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-60 mr-4">
-                      <div className="grid gap-4">
-                        <div className="space-y-1">
-                          <h4 className="font-medium leading-none">{t('sidebar.deleteListPopover.title')}</h4>
-                          <p className="text-sm text-muted-foreground">
-                            {t('sidebar.deleteListPopover.description', { listName: list.name })}
-                          </p>
-                        </div>
-                        <Button variant="destructive" className="w-full" onClick={() => onDeleteList(list.id)}>
-                          {t('sidebar.deleteListPopover.confirm')}
-                        </Button>
-                      </div>
-                    </PopoverContent>
-                  </Popover>
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                      <AlertDialogHeader>
+                        <AlertDialogTitle>{t('sidebar.deleteListDialog.title', 'Tem certeza?')}</AlertDialogTitle>
+                        <AlertDialogDescription>
+                          {t('sidebar.deleteListDialog.description', 'Esta ação não pode ser desfeita. Isso excluirá permanentemente a lista "{{listName}}".', { listName: list.name })}
+                        </AlertDialogDescription>
+                      </AlertDialogHeader>
+                      <AlertDialogFooter>
+                        <AlertDialogCancel>{t('sidebar.deleteListDialog.cancel', 'Cancelar')}</AlertDialogCancel>
+                        <AlertDialogAction onClick={() => onDeleteList(list.id)} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+                          {t('sidebar.deleteListDialog.confirm', 'Excluir')}
+                        </AlertDialogAction>
+                      </AlertDialogFooter>
+                    </AlertDialogContent>
+                  </AlertDialog>
                 </motion.div>
               ))}
             </AnimatePresence>

@@ -12,6 +12,7 @@ import { showSuccess, showError } from '@/utils/toast';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { motion } from 'framer-motion';
 
 const Profile = () => {
   const { t } = useTranslation();
@@ -68,48 +69,55 @@ const Profile = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 bg-background">
-      <Card className="w-full max-w-md bg-muted/50 border-border/50 backdrop-blur-sm">
-        <CardHeader>
-          <CardTitle className="text-center text-2xl font-bold text-foreground">{t('profile.title')}</CardTitle>
-          <CardDescription className="text-center">
-            {t('profile.description')}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          {loading ? (
-            <div className="space-y-4">
-              <Skeleton className="h-10 w-full" />
-              <Skeleton className="h-10 w-full" />
-              <Skeleton className="h-10 w-full" />
+      <motion.div
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        className="w-full max-w-md"
+      >
+        <Card className="bg-card/80 border-border/50 backdrop-blur-lg shadow-2xl">
+          <CardHeader>
+            <CardTitle className="text-center text-2xl font-bold text-foreground">{t('profile.title')}</CardTitle>
+            <CardDescription className="text-center">
+              {t('profile.description')}
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            {loading ? (
+              <div className="space-y-4">
+                <Skeleton className="h-10 w-full" />
+                <Skeleton className="h-10 w-full" />
+                <Skeleton className="h-10 w-full" />
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="email">{t('profile.emailLabel')}</Label>
+                  <Input id="email" type="email" value={user?.email || ''} disabled />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="username">{t('profile.usernameLabel')}</Label>
+                  <Input id="username" {...register('username')} />
+                  {errors.username && <p className="text-sm text-red-500">{errors.username.message}</p>}
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="full_name">{t('profile.fullNameLabel')}</Label>
+                  <Input id="full_name" {...register('full_name')} />
+                  {errors.full_name && <p className="text-sm text-red-500">{errors.full_name.message}</p>}
+                </div>
+                <Button type="submit" className="w-full" disabled={saving}>
+                  {saving ? t('profile.submitButtonLoading') : t('profile.submitButton')}
+                </Button>
+              </form>
+            )}
+            <div className="mt-4 text-center text-sm">
+              <Link to="/" className="underline text-primary">
+                {t('profile.backToPomodoro')}
+              </Link>
             </div>
-          ) : (
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="email">{t('profile.emailLabel')}</Label>
-                <Input id="email" type="email" value={user?.email || ''} disabled />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="username">{t('profile.usernameLabel')}</Label>
-                <Input id="username" {...register('username')} />
-                {errors.username && <p className="text-sm text-red-500">{errors.username.message}</p>}
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="full_name">{t('profile.fullNameLabel')}</Label>
-                <Input id="full_name" {...register('full_name')} />
-                {errors.full_name && <p className="text-sm text-red-500">{errors.full_name.message}</p>}
-              </div>
-              <Button type="submit" className="w-full" disabled={saving}>
-                {saving ? t('profile.submitButtonLoading') : t('profile.submitButton')}
-              </Button>
-            </form>
-          )}
-           <div className="mt-4 text-center text-sm">
-            <Link to="/" className="underline text-primary">
-              {t('profile.backToPomodoro')}
-            </Link>
-          </div>
-        </CardContent>
-      </Card>
+          </CardContent>
+        </Card>
+      </motion.div>
     </div>
   );
 };

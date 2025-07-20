@@ -10,6 +10,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { showSuccess, showError } from '@/utils/toast';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { GridBackground } from '@/components/layout/GridBackground';
+import { motion } from 'framer-motion';
 
 const ForgotPassword = () => {
   const { t } = useTranslation();
@@ -40,34 +42,46 @@ const ForgotPassword = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-background">
-      <Card className="w-full max-w-md bg-muted/50 border-border/50 backdrop-blur-sm">
-        <CardHeader>
-          <CardTitle className="text-center text-2xl font-bold text-foreground">{t('forgotPassword.title')}</CardTitle>
-          <CardDescription className="text-center">
-            {t('forgotPassword.description')}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="email">{t('forgotPassword.emailLabel')}</Label>
-              <Input id="email" type="email" placeholder={t('forgotPassword.emailPlaceholder')} {...register('email')} />
-              {errors.email && <p className="text-sm text-red-500">{errors.email.message}</p>}
+    <GridBackground>
+      <motion.div
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        className="w-full max-w-md"
+      >
+        <Card className="bg-card/80 border-border/50 backdrop-blur-lg shadow-2xl">
+          <CardHeader>
+            <div className="text-center mb-4">
+              <Link to="/" className="text-3xl font-bold text-primary">
+                Pomodoro
+              </Link>
             </div>
-            <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? t('forgotPassword.submitButtonLoading') : t('forgotPassword.submitButton')}
-            </Button>
-          </form>
-          <div className="mt-4 text-center text-sm">
-            {t('forgotPassword.backToLogin')}{' '}
-            <Link to="/login" className="underline text-primary">
-              {t('forgotPassword.loginLink')}
-            </Link>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
+            <CardTitle className="text-center text-2xl font-bold text-foreground">{t('forgotPassword.title')}</CardTitle>
+            <CardDescription className="text-center">
+              {t('forgotPassword.description')}
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="email">{t('forgotPassword.emailLabel')}</Label>
+                <Input id="email" type="email" placeholder={t('forgotPassword.emailPlaceholder')} {...register('email')} />
+                {errors.email && <p className="text-sm text-red-500">{errors.email.message}</p>}
+              </div>
+              <Button type="submit" className="w-full" disabled={loading}>
+                {loading ? t('forgotPassword.submitButtonLoading') : t('forgotPassword.submitButton')}
+              </Button>
+            </form>
+            <div className="mt-4 text-center text-sm">
+              {t('forgotPassword.backToLogin')}{' '}
+              <Link to="/login" className="underline text-primary">
+                {t('forgotPassword.loginLink')}
+              </Link>
+            </div>
+          </CardContent>
+        </Card>
+      </motion.div>
+    </GridBackground>
   );
 };
 
