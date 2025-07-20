@@ -1,4 +1,26 @@
 {
+  "header": {
+    "profile": "Perfil",
+    "settings": "Configurações",
+    "logout": "Sair",
+    "login": "Entrar"
+  },
+  "sidebar": {
+    "title": "Minhas Listas",
+    "onboarding": {
+      "title": "Você ainda não tem nenhuma lista.",
+      "button": "Criar sua primeira lista"
+    },
+    "deleteListDialog": {
+      "title": "Você tem certeza?",
+      "description": "Esta ação não pode ser desfeita. Isso excluirá permanentemente a lista \"{{listName}}\" e todas as suas tarefas.",
+      "cancel": "Cancelar",
+      "confirm": "Excluir"
+    },
+    "footer": {
+      "text": "Ferramenta feita por <1>Perhash</1>. Construa a sua hoje."
+    }
+  },
   "pomodoro": {
     "tabs": {
       "pomodoro": "Pomodoro",
@@ -7,19 +29,63 @@
     },
     "startButton": "Iniciar",
     "pauseButton": "Pausar",
-    "resetButton": "Reiniciar"
+    "resetButton": "Reiniciar",
+    "loginPrompt": "Gostando do app? <1>Faça login</1> ou <3>crie uma conta</3> para salvar suas tarefas e acessá-las de qualquer lugar."
   },
-  "sidebar": {
-    "title": "Minhas Listas",
-    "deleteListDialog": {
-      "title": "Você tem certeza?",
-      "description": "Esta ação não pode ser desfeita. Isso excluirá permanentemente a lista \"{{listName}}\" e todas as suas tarefas.",
-      "cancel": "Cancelar",
-      "confirm": "Excluir"
-    },
-    "onboarding": {
-      "title": "Você ainda não tem nenhuma lista.",
-      "button": "Criar sua primeira lista"
+  "pomodoroApp": {
+    "noListSelected": "Selecione uma lista para começar ou crie uma nova."
+  },
+  "todoList": {
+    "empty": {
+      "title": "Nenhuma tarefa ainda",
+      "description": "Adicione uma tarefa para começar."
     }
+  },
+  "addTaskForm": {
+    "placeholder": "Adicionar uma nova tarefa..."
+  },
+  "nextActionDialog": {
+    "breakTitle": "A pausa acabou!",
+    "focusTitle": "Sessão de foco concluída!",
+    "description": "O que você gostaria de fazer agora?",
+    "startFocus": "Iniciar Sessão de Foco",
+    "startShortBreak": "Iniciar Pausa Curta",
+    "startLongBreak": "Iniciar Pausa Longa",
+    "continueFocus": "Continuar Focando"
+  },
+  "notifications": {
+    "title": "Convites",
+    "invitationText": "<0>{{inviter}}</0> convidou você para colaborar na lista <2>{{listName}}</2>.",
+    "inviterUnknown": "Alguém",
+    "listDeleted": "uma lista excluída",
+    "declineButton": "Recusar",
+    "acceptButton": "Aceitar",
+    "empty": "Você não tem novos convites.",
+    "errorFetch": "Erro ao buscar convites.",
+    "successNewInvite": "Você tem um novo convite de lista!",
+    "errorAccept": "Erro ao aceitar o convite.",
+    "errorRespond": "Erro ao responder ao convite.",
+    "successAccepted": "Convite aceito!",
+    "successDeclined": "Convite recusado."
+  },
+  "pomodoroInfo": {
+    "title": "Pomodoro & Atalhos",
+    "description": "Aumente sua produtividade com estas dicas.",
+    "shortcuts": {
+      "title": "Atalhos",
+      "spacebar": {
+        "key": "Barra de Espaço",
+        "action": "Iniciar ou pausar o timer"
+      },
+      "n": {
+        "key": "N",
+        "action": "Focar no campo de nova tarefa"
+      }
+    }
+  },
+  "myDay": {
+    "title": "Meu Dia",
+    "description": "Tarefas agendadas para hoje.",
+    "empty": "Nenhuma tarefa para hoje. Aproveite o dia!"
   }
 }

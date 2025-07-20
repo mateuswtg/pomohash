@@ -1,6 +1,6 @@
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
-import { Users } from "lucide-react";
+import { HelpCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 export function PomodoroInfo() {
@@ -10,7 +10,7 @@ export function PomodoroInfo() {
     <Popover>
       <PopoverTrigger asChild>
         <Button variant="ghost" size="icon">
-          <Users className="h-5 w-5" />
+          <HelpCircle className="h-5 w-5" />
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-80" align="end">

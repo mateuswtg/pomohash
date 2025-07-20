@@ -249,7 +249,9 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     if (user && hasInitialized) {
       const channel = supabase.channel('public-db-changes')
-        .on('postgres_changes', { event: '*', schema: 'public' }, () => debouncedFetchLists())
+        .on('postgres_changes', { event: '*', schema: 'public' }, () => {
+          fetchLists();
+        })
         .on('broadcast', { event: 'refetch-lists' }, () => fetchLists())
         .on('broadcast', { event: 'list-joined' }, (message) => {
           fetchLists();
@@ -258,7 +260,7 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
         .subscribe();
       return () => { supabase.removeChannel(channel); };
     }
-  }, [user, hasInitialized, debouncedFetchLists, fetchLists, setActiveListId]);
+  }, [user, hasInitialized, fetchLists, setActiveListId]);
 
   const value = useMemo(() => ({
     lists, setLists, activeList, activeListId, loading, setActiveListId, fetchLists,

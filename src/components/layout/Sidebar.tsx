@@ -20,7 +20,7 @@ import {
 import { useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useTranslation } from 'react-i18next';
+import { useTranslation, Trans } from 'react-i18next';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { FeedbackButton } from './FeedbackButton';
 import { LanguageSelector } from './LanguageSelector';
@@ -240,9 +240,9 @@ export function Sidebar({ lists, activeListId, onSelectList, onCreateList, onDel
 
       {/* Footer */}
       <div className="p-4 border-t text-center text-xs text-muted-foreground">
-        Ferramenta feita por <a href="https://perhash.com.br" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Perhash</a>.
-        <br />
-        Construa a sua hoje.
+        <Trans i18nKey="sidebar.footer.text">
+          Tool made by <a href="https://perhash.com.br" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Perhash</a>. Build yours today.
+        </Trans>
       </div>
     </aside>
   );
