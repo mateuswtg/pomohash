@@ -14,7 +14,6 @@ import { Button } from '@/components/ui/button';
 import { ReportView } from '@/components/project/ReportView';
 import { PomodoroSettings } from '../pomodoro/SettingsDialog';
 import { Task } from '../pomodoro/TaskItem';
-import { MiniPomodoro } from './MiniPomodoro';
 import { useTranslation } from 'react-i18next';
 import { FilterBar } from './FilterBar';
 import { useTaskModal } from '@/context/TaskModalContext';
@@ -127,7 +126,6 @@ export function ProjectView({
                 onArchiveCompleted={handleArchiveCompleted}
               />
             </div>
-            <MiniPomodoro />
           </div>
         </CardHeader>
         <CardContent>

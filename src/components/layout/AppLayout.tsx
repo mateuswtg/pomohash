@@ -1,10 +1,12 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Header } from './Header';
 import { Sidebar } from './Sidebar';
 import { Sheet, SheetContent } from '@/components/ui/sheet';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { TaskList } from '../pomodoro/TodoList';
 import { GridBackground } from './GridBackground';
+import { GlobalTimer } from './GlobalTimer';
+import { usePomodoro } from '@/context/PomodoroContext';
 
 interface AppLayoutProps {
   children: React.ReactNode;
@@ -20,6 +22,22 @@ interface AppLayoutProps {
 export function AppLayout({ children, lists, activeListId, onSelectList, onCreateList, onDeleteList, isLoading, showInfo }: AppLayoutProps) {
   const isMobile = useIsMobile();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const { time, mode, formatTime, toggleTimer } = usePomodoro();
+
+  useEffect(() => {
+    document.title = `${formatTime(time)} - ${mode === 'pomodoro' ? 'Foco' : 'Pausa'}`;
+  }, [time, mode, formatTime]);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.code === 'Space' && e.target === document.body) {
+        e.preventDefault();
+        toggleTimer();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [toggleTimer]);
 
   const sidebarContent = (
     <Sidebar
@@ -41,11 +59,12 @@ export function AppLayout({ children, lists, activeListId, onSelectList, onCreat
         <div className="min-h-screen w-full">
           <Header onMenuClick={() => setIsSidebarOpen(true)} showInfo={showInfo} lists={lists} />
           <Sheet open={isSidebarOpen} onOpenChange={setIsSidebarOpen}>
-            <SheetContent side="left" className="p-0 w-72 bg-transparent border-none">
+            <SheetContent side="left" className="p-0 w-72 bg-background/80 backdrop-blur-xl border-r">
               {sidebarContent}
             </SheetContent>
           </Sheet>
           <main className="pt-16">{children}</main>
+          <GlobalTimer />
         </div>
       </GridBackground>
     );
@@ -60,6 +79,7 @@ export function AppLayout({ children, lists, activeListId, onSelectList, onCreat
         <div className="relative">
           <Header showInfo={showInfo} lists={lists} />
           <main className="pt-20">{children}</main>
+          <GlobalTimer />
         </div>
       </div>
     </GridBackground>
