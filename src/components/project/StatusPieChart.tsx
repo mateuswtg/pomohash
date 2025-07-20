@@ -7,9 +7,27 @@ interface StatusPieChartProps {
   list: TaskList;
 }
 
-const COLORS = [
-  '#3b82f6', '#84cc16', '#f97316', '#ec4899', '#14b8a6', '#eab308', '#6366f1'
-];
+const PALETTE = ["#0ea5e9", "#84cc16", "#f97316", "#a855f7", "#ec4899", "#14b8a6"];
+
+const CustomTooltip = ({ active, payload }: any) => {
+  if (active && payload && payload.length) {
+    return (
+      <div className="rounded-lg border bg-background p-2 shadow-sm">
+        <div className="grid grid-cols-1 gap-1">
+          <div className="flex flex-col">
+            <span className="text-[0.70rem] uppercase text-muted-foreground">
+              {payload[0].name}
+            </span>
+            <span className="font-bold text-foreground">
+              {payload[0].value} {payload[0].value === 1 ? 'tarefa' : 'tarefas'}
+            </span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  return null;
+};
 
 export function StatusPieChart({ list }: StatusPieChartProps) {
   const chartData = useMemo(() => {
@@ -22,14 +40,15 @@ export function StatusPieChart({ list }: StatusPieChartProps) {
       return acc;
     }, {} as Record<string, number>);
 
-    return list.stages.map((stage, index) => ({
-      name: stage.name,
-      value: tasksByStage[stage.id] || 0,
-      color: COLORS[index % COLORS.length],
-    }));
+    return list.stages
+      .map((stage) => ({
+        name: stage.name,
+        value: tasksByStage[stage.id] || 0,
+      }))
+      .filter(item => item.value > 0);
   }, [list]);
 
-  if (list.tasks.length === 0) {
+  if (chartData.length === 0) {
     return (
       <Card>
         <CardHeader>
@@ -51,32 +70,24 @@ export function StatusPieChart({ list }: StatusPieChartProps) {
         <div style={{ width: '100%', height: 300 }}>
           <ResponsiveContainer>
             <PieChart>
+              <Tooltip content={<CustomTooltip />} cursor={{ fill: 'hsl(var(--muted))' }} />
               <Pie
                 data={chartData}
                 cx="50%"
                 cy="50%"
                 labelLine={false}
-                outerRadius={80}
-                fill="#8884d8"
+                innerRadius={70}
+                outerRadius={100}
+                paddingAngle={5}
                 dataKey="value"
                 nameKey="name"
-                label={({ cx, cy, midAngle, innerRadius, outerRadius, percent }) => {
-                  const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
-                  const x = cx + radius * Math.cos(-midAngle * (Math.PI / 180));
-                  const y = cy + radius * Math.sin(-midAngle * (Math.PI / 180));
-                  return (
-                    <text x={x} y={y} fill="white" textAnchor={x > cx ? 'start' : 'end'} dominantBaseline="central">
-                      {`${(percent * 100).toFixed(0)}%`}
-                    </text>
-                  );
-                }}
+                cornerRadius={8}
               >
                 {chartData.map((entry, index) => (
-                  <Cell key={`cell-${index}`} fill={entry.color} />
+                  <Cell key={`cell-${index}`} fill={PALETTE[index % PALETTE.length]} />
                 ))}
               </Pie>
-              <Tooltip />
-              <Legend />
+              <Legend iconSize={12} />
             </PieChart>
           </ResponsiveContainer>
         </div>
