@@ -7,6 +7,15 @@
   },
   "sidebar": {
     "title": "Mes Listes",
+    "createNewList": "Créer une nouvelle liste",
+    "createFromTemplate": "Créer la liste \"{{name}}\"",
+    "giveListName": "Donnez un nom à votre nouvelle liste.",
+    "listNameLabel": "Nom de la liste",
+    "backButton": "Retour",
+    "createListButton": "Créer la liste",
+    "startFromScratch": "Commencez de zéro ou utilisez un modèle.",
+    "blankList": "Liste vide",
+    "newListDefault": "Nouvelle liste",
     "onboarding": {
       "title": "Vous n'avez pas encore de listes.",
       "button": "Créez votre première liste"
@@ -210,5 +219,13 @@
     "membersControlDescription": "Autoriser les membres à démarrer/arrêter le minuteur.",
     "savingButton": "Enregistrement...",
     "saveButton": "Enregistrer"
+  },
+  "syncToggle": {
+    "title": "Synchroniser le Minuteur",
+    "syncedDescription": "Votre minuteur est synchronisé avec la liste.",
+    "localDescription": "Vous utilisez votre minuteur local."
+  },
+  "focusListSelector": {
+    "placeholder": "Sélectionnez une liste sur laquelle vous concentrer..."
   }
 }

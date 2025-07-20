@@ -224,5 +224,8 @@
     "title": "Sync Timer",
     "syncedDescription": "Your timer is synced with the list.",
     "localDescription": "You are using your local timer."
+  },
+  "focusListSelector": {
+    "placeholder": "Select a list to focus on..."
   }
 }

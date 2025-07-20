@@ -7,6 +7,15 @@
   },
   "sidebar": {
     "title": "मेरी सूचियाँ",
+    "createNewList": "नई सूची बनाएँ",
+    "createFromTemplate": "सूची बनाएँ \"{{name}}\"",
+    "giveListName": "अपनी नई सूची को एक नाम दें।",
+    "listNameLabel": "सूची का नाम",
+    "backButton": "वापस",
+    "createListButton": "सूची बनाएँ",
+    "startFromScratch": "शून्य से शुरू करें या एक टेम्पलेट का उपयोग करें।",
+    "blankList": "खाली सूची",
+    "newListDefault": "नई सूची",
     "onboarding": {
       "title": "आपके पास अभी तक कोई सूची नहीं है।",
       "button": "अपनी पहली सूची बनाएँ"
@@ -210,5 +219,13 @@
     "membersControlDescription": "सदस्यों को टाइमर शुरू/बंद करने की अनुमति दें।",
     "savingButton": "सहेज रहा है...",
     "saveButton": "सहेजें"
+  },
+  "syncToggle": {
+    "title": "टाइमर सिंक करें",
+    "syncedDescription": "आपका टाइमर सूची के साथ सिंक है।",
+    "localDescription": "आप अपने स्थानीय टाइमर का उपयोग कर रहे हैं।"
+  },
+  "focusListSelector": {
+    "placeholder": "फोकस करने के लिए एक सूची चुनें..."
   }
 }

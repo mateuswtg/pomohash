@@ -7,6 +7,15 @@
   },
   "sidebar": {
     "title": "Мои списки",
+    "createNewList": "Создать новый список",
+    "createFromTemplate": "Создать список \"{{name}}\"",
+    "giveListName": "Дайте вашему новому списку имя.",
+    "listNameLabel": "Название списка",
+    "backButton": "Назад",
+    "createListButton": "Создать список",
+    "startFromScratch": "Начните с нуля или используйте шаблон.",
+    "blankList": "Пустой список",
+    "newListDefault": "Новый список",
     "onboarding": {
       "title": "У вас еще нет списков.",
       "button": "Создайте свой первый список"
@@ -210,5 +219,13 @@
     "membersControlDescription": "Разрешить участникам запускать/останавливать таймер.",
     "savingButton": "Сохранение...",
     "saveButton": "Сохранить"
+  },
+  "syncToggle": {
+    "title": "Синхронизировать таймер",
+    "syncedDescription": "Ваш таймер синхронизирован со списком.",
+    "localDescription": "Вы используете свой локальный таймер."
+  },
+  "focusListSelector": {
+    "placeholder": "Выберите список для концентрации..."
   }
 }

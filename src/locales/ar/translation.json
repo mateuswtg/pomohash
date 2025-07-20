@@ -7,6 +7,15 @@
   },
   "sidebar": {
     "title": "قوائمي",
+    "createNewList": "إنشاء قائمة جديدة",
+    "createFromTemplate": "إنشاء قائمة \"{{name}}\"",
+    "giveListName": "أعط اسمًا لقائمتك الجديدة.",
+    "listNameLabel": "اسم القائمة",
+    "backButton": "رجوع",
+    "createListButton": "إنشاء قائمة",
+    "startFromScratch": "ابدأ من الصفر أو استخدم قالبًا.",
+    "blankList": "قائمة فارغة",
+    "newListDefault": "قائمة جديدة",
     "onboarding": {
       "title": "ليس لديك أي قوائم بعد.",
       "button": "أنشئ قائمتك الأولى"
@@ -210,5 +219,13 @@
     "membersControlDescription": "السماح للأعضاء ببدء/إيقاف المؤقت.",
     "savingButton": "جارٍ الحفظ...",
     "saveButton": "حفظ"
+  },
+  "syncToggle": {
+    "title": "مزامنة المؤقت",
+    "syncedDescription": "المؤقت الخاص بك متزامن مع القائمة.",
+    "localDescription": "أنت تستخدم المؤقت المحلي الخاص بك."
+  },
+  "focusListSelector": {
+    "placeholder": "اختر قائمة للتركيز عليها..."
   }
 }

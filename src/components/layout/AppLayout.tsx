@@ -9,6 +9,7 @@ import { usePomodoro } from '@/context/PomodoroContext';
 import { GlobalMusicPlayer } from './GlobalMusicPlayer';
 import { useView } from '@/context/ViewContext';
 import { PomodoroTimer } from '../pomodoro/PomodoroTimer';
+import { FocusListSelector } from './FocusListSelector';
 
 interface AppLayoutProps {
   children: React.ReactNode;
@@ -76,6 +77,11 @@ export function AppLayout({ children, lists, activeListId, onSelectList, onCreat
           <div className="w-full max-w-2xl">
             <PomodoroTimer />
           </div>
+          <FocusListSelector 
+            lists={lists}
+            activeListId={activeListId}
+            onSelectList={onSelectList}
+          />
           <div className="w-full max-w-4xl">
             {children}
           </div>

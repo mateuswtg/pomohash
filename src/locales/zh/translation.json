@@ -7,6 +7,15 @@
   },
   "sidebar": {
     "title": "我的列表",
+    "createNewList": "创建新列表",
+    "createFromTemplate": "创建列表 “{{name}}”",
+    "giveListName": "为您的新列表命名。",
+    "listNameLabel": "列表名称",
+    "backButton": "返回",
+    "createListButton": "创建列表",
+    "startFromScratch": "从头开始或使用模板。",
+    "blankList": "空白列表",
+    "newListDefault": "新列表",
     "onboarding": {
       "title": "您还没有任何列表。",
       "button": "创建您的第一个列表"
@@ -210,5 +219,13 @@
     "membersControlDescription": "允许成员启动/停止计时器。",
     "savingButton": "保存中...",
     "saveButton": "保存"
+  },
+  "syncToggle": {
+    "title": "同步计时器",
+    "syncedDescription": "您的计时器已与列表同步。",
+    "localDescription": "您正在使用本地计时器。"
+  },
+  "focusListSelector": {
+    "placeholder": "选择一个要专注的列表..."
   }
 }

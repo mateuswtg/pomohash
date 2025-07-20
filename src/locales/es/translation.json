@@ -7,6 +7,15 @@
   },
   "sidebar": {
     "title": "Mis Listas",
+    "createNewList": "Crear Nueva Lista",
+    "createFromTemplate": "Crear lista \"{{name}}\"",
+    "giveListName": "Dale un nombre a tu nueva lista.",
+    "listNameLabel": "Nombre de la Lista",
+    "backButton": "Volver",
+    "createListButton": "Crear Lista",
+    "startFromScratch": "Empieza de cero o usa una plantilla.",
+    "blankList": "Lista en Blanco",
+    "newListDefault": "Nueva Lista",
     "onboarding": {
       "title": "Aún no tienes listas.",
       "button": "Crea tu primera lista"
@@ -210,5 +219,13 @@
     "membersControlDescription": "Permitir a los miembros iniciar/detener el temporizador.",
     "savingButton": "Guardando...",
     "saveButton": "Guardar"
+  },
+  "syncToggle": {
+    "title": "Sincronizar Temporizador",
+    "syncedDescription": "Tu temporizador está sincronizado con la lista.",
+    "localDescription": "Estás usando tu temporizador local."
+  },
+  "focusListSelector": {
+    "placeholder": "Selecciona una lista en la que centrarte..."
   }
 }
