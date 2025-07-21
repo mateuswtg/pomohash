@@ -41,7 +41,7 @@ const SignUp = () => {
       email: values.email,
       password: values.password,
       options: {
-        emailRedirectTo: 'https://pomohash.com',
+        emailRedirectTo: window.location.origin,
         data: {
           full_name: values.fullName,
           username: values.username,
