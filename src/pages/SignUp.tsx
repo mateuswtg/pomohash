@@ -26,7 +26,7 @@ const SignUp = () => {
     email: z.string().email(t('signup.invalidEmail')),
     password: z.string().min(6, t('signup.passwordMinChars')),
     dateOfBirth: z.string().refine((val) => !isNaN(Date.parse(val)), { message: t('signup.invalidDob') }),
-    referralSource: z.string({ required_error: t('signup.referralRequired') }),
+    referralSource: z.string().min(1, { message: t('signup.referralRequired') }),
   });
 
   type SignUpFormValues = z.infer<typeof signUpSchema>;
