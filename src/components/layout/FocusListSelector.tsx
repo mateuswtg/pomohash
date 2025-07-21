@@ -5,7 +5,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { TaskList } from '@/components/pomodoro/TodoList';
+import { TaskList } from '../pomodoro/TodoList';
 import { useTranslation } from 'react-i18next';
 
 interface FocusListSelectorProps {

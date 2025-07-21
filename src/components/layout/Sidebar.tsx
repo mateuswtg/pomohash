@@ -22,12 +22,12 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useTranslation, Trans } from 'react-i18next';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { FeedbackButton } from '@/components/layout/FeedbackButton';
-import { LanguageSelector } from '@/components/layout/LanguageSelector';
-import { ThemeCustomizer } from '@/components/layout/ThemeCustomizer';
-import { Notifications } from '@/components/layout/Notifications';
-import { MyDayPopover } from '@/components/layout/MyDayPopover';
-import { MusicPlayerButton } from '@/components/layout/MusicPlayerButton';
+import { FeedbackButton } from './FeedbackButton';
+import { LanguageSelector } from './LanguageSelector';
+import { ThemeCustomizer } from './ThemeCustomizer';
+import { Notifications } from './Notifications';
+import { MyDayPopover } from './MyDayPopover';
+import { MusicPlayerButton } from './MusicPlayerButton';
 import { listTemplates, ListTemplate } from '@/lib/templates';
 
 interface SidebarProps {

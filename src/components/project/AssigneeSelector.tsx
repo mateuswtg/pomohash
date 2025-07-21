@@ -7,7 +7,7 @@ import { Check, UserPlus, X } from 'lucide-react';
 import { Assignee } from '@/components/pomodoro/TaskItem';
 import { cn } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
-import { Badge } from '@/components/ui/badge';
+import { Badge } from '../ui/badge';
 
 interface AssigneeSelectorProps {
   members: Assignee[];

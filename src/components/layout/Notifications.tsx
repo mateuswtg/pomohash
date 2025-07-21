@@ -1,3 +1,4 @@
+import { useState, useEffect, useCallback } from 'react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -9,10 +10,12 @@ import {
 import { Button } from "@/components/ui/button";
 import { Users } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/context/AuthContext';
+import { showError, showSuccess } from '@/utils/toast';
 import { useTranslation, Trans } from 'react-i18next';
-import { useTaskList } from "@/context/TaskListContext";
 
-export interface Invitation {
+interface Invitation {
   id: string;
   list_id: string;
   list_name: string | null;
@@ -21,7 +24,86 @@ export interface Invitation {
 
 export function Notifications() {
   const { t } = useTranslation();
-  const { invitations, handleInvitationResponse } = useTaskList();
+  const { user } = useAuth();
+  const [invitations, setInvitations] = useState<Invitation[]>([]);
+
+  const fetchInvitations = useCallback(async () => {
+    if (!user) return;
+    const { data, error } = await supabase.rpc('get_my_invitations');
+    
+    if (error) {
+      showError(t('notifications.errorFetch'));
+    } else {
+      setInvitations(data || []);
+    }
+  }, [user, t]);
+
+  useEffect(() => {
+    fetchInvitations();
+  }, [fetchInvitations]);
+
+  useEffect(() => {
+    if (!user) return;
+
+    const handleInviteChange = (payload: any) => {
+      fetchInvitations();
+      if (payload.eventType === 'INSERT') {
+        showSuccess(t('notifications.successNewInvite'));
+      }
+    };
+
+    const invitationsChannel = supabase
+      .channel('public:list_invitations')
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'list_invitations',
+          filter: `invitee_id=eq.${user.id}`,
+        },
+        handleInviteChange
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(invitationsChannel);
+    };
+  }, [user, fetchInvitations, t]);
+
+  const handleResponse = async (invitation: Invitation, accept: boolean) => {
+    if (!user) return;
+
+    if (accept) {
+      const { error: memberError } = await supabase
+        .from('list_members')
+        .insert({ list_id: invitation.list_id, user_id: user.id });
+
+      if (memberError) {
+        showError(t('notifications.errorAccept'));
+        return;
+      }
+    }
+
+    const { error: updateError } = await supabase
+      .from('list_invitations')
+      .update({ status: accept ? 'accepted' : 'declined' })
+      .eq('id', invitation.id);
+    
+    if (updateError) {
+      showError(t('notifications.errorRespond'));
+    } else {
+      showSuccess(accept ? t('notifications.successAccepted') : t('notifications.successDeclined'));
+      setInvitations(invs => invs.filter(i => i.id !== invitation.id));
+      if (accept) {
+        supabase.channel('public-db-changes').send({
+          type: 'broadcast',
+          event: 'list-joined',
+          payload: { listId: invitation.list_id },
+        });
+      }
+    }
+  };
 
   return (
     <DropdownMenu>
@@ -51,8 +133,8 @@ export function Notifications() {
                 />
               </p>
               <div className="flex gap-2 self-end">
-                <Button size="sm" variant="outline" onClick={() => handleInvitationResponse(inv, false)} data-gtm-id={`click-decline-invite-${inv.id}`}>{t('notifications.declineButton')}</Button>
-                <Button size="sm" onClick={() => handleInvitationResponse(inv, true)} disabled={!inv.list_name} data-gtm-id={`click-accept-invite-${inv.id}`}>{t('notifications.acceptButton')}</Button>
+                <Button size="sm" variant="outline" onClick={() => handleResponse(inv, false)} data-gtm-id={`click-decline-invite-${inv.id}`}>{t('notifications.declineButton')}</Button>
+                <Button size="sm" onClick={() => handleResponse(inv, true)} disabled={!inv.list_name} data-gtm-id={`click-accept-invite-${inv.id}`}>{t('notifications.acceptButton')}</Button>
               </div>
             </DropdownMenuItem>
           ))

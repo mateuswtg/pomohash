@@ -1,11 +1,11 @@
 import { usePomodoro } from '@/context/PomodoroContext';
-import { Button } from '@/components/ui/button';
+import { Button } from '../ui/button';
 import { Play, Pause, RotateCcw, BarChart3, Maximize, Minimize, Settings } from 'lucide-react';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Tabs, TabsList, TabsTrigger } from '../ui/tabs';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { AnimatedDigit } from '@/components/pomodoro/AnimatedDigit';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { AnimatedDigit } from './AnimatedDigit';
+import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -18,7 +18,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { useView } from '@/context/ViewContext';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../ui/dropdown-menu';
 import { useNavigate } from 'react-router-dom';
 
 export function PomodoroTimer() {

@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/context/AuthContext';
-import { TaskList } from '@/components/pomodoro/TodoList';
+import { TaskList } from './TodoList';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -20,15 +20,6 @@ interface ListMembersManagerProps {
   onClose: () => void;
   onListUpdate: () => void;
 }
-
-const broadcastUpdate = () => {
-  const channel = supabase.channel('realtime-app');
-  channel.send({
-    type: 'broadcast',
-    event: 'update',
-    payload: { message: 'A change occurred' },
-  });
-};
 
 export function ListMembersManager({ list, onClose, onListUpdate }: ListMembersManagerProps) {
   const { t } = useTranslation();
@@ -62,19 +53,21 @@ export function ListMembersManager({ list, onClose, onListUpdate }: ListMembersM
     } else {
       showSuccess(t('listMembersManager.successRemoveMember'));
       fetchMembers(); // Refresh the list
-      broadcastUpdate();
     }
   };
 
   const handleLeaveList = async () => {
     if (!currentUser) return;
-    const { error } = await supabase.rpc('leave_list', { p_list_id: list.id });
+    const { error } = await supabase
+      .from('list_members')
+      .delete()
+      .eq('list_id', list.id)
+      .eq('user_id', currentUser.id);
 
     if (error) {
       showError(t('listMembersManager.errorLeaveList'));
     } else {
       showSuccess(t('listMembersManager.successLeaveList'));
-      broadcastUpdate();
       onListUpdate();
       onClose();
     }

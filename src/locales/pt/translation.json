@@ -223,6 +223,16 @@
     "empty": "Nenhum membro encontrado.",
     "unassigned": "Não atribuído"
   },
+  "listSettingsDialog": {
+    "title": "Configurações da Lista",
+    "description": "Gerencie as configurações para esta lista.",
+    "sharedTimerLabel": "Timer Compartilhado",
+    "sharedTimerDescription": "Sincronize o timer com todos os membros.",
+    "membersControlLabel": "Membros Podem Controlar",
+    "membersControlDescription": "Permitir que membros iniciem/parem o timer.",
+    "savingButton": "Salvando...",
+    "saveButton": "Salvar"
+  },
   "syncToggle": {
     "title": "Sincronizar Timer",
     "syncedDescription": "Seu timer está sincronizado com a lista.",
@@ -331,6 +341,7 @@
     "noTasks": "Nenhuma tarefa para esta data."
   },
   "shareListDialog": {
+    "title": "Compartilhar '{{listName}}'",
     "description": "Convide outros para colaborar nesta lista.",
     "usernameLabel": "Nome de usuário",
     "usernamePlaceholder": "ex: joao_silva",
@@ -343,10 +354,5 @@
     "inviteSuccessResent": "Convite para {{username}} reenviado!",
     "inviteErrorSend": "Erro ao enviar convite: {{message}}",
     "inviteSuccessSent": "Convite enviado para {{username}}!"
-  },
-  "shareAndMembersDialog": {
-    "title": "Gerenciar '{{listName}}'",
-    "membersTab": "Membros",
-    "inviteTab": "Convidar"
   }
 }

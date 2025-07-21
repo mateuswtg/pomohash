@@ -48,6 +48,8 @@ interface TaskItemProps {
   onToggleComplete: (id: string) => void;
   onDeleteTask: (id: string) => void;
   onArchiveTask: (id: string) => void;
+  onUpdateTask: (taskId: string, updates: Partial<Task>) => void;
+  onTagsUpdate?: () => void;
 }
 
 const priorityIcons = {

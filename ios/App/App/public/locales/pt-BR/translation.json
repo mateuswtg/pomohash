@@ -1,0 +1,64 @@
+{
+  "sidebar": {
+    "title": "Minhas Listas",
+    "createListPopover": {
+      "title": "Criar Nova Lista",
+      "description": "Comece do zero ou use um modelo.",
+      "label": "Nome da Lista",
+      "placeholder": "Ex: Tarefas do Trabalho",
+      "cancel": "Cancelar",
+      "create": "Criar Lista"
+    },
+    "listType": "Tipo de Lista",
+    "listTypeStandard": "Padrão",
+    "listTypeStandardDesc": "Uma lista de tarefas simples.",
+    "listTypeProject": "Projeto",
+    "listTypeProjectDesc": "Uma lista com quadros Kanban.",
+    "onboarding": {
+      "title": "Você ainda não tem nenhuma lista.",
+      "button": "Criar sua primeira lista"
+    },
+    "deleteListDialog": {
+      "title": "Você tem certeza?",
+      "description": "Esta ação não pode ser desfeita. Isso excluirá permanentemente a lista \"{{listName}}\" e todas as suas tarefas.",
+      "cancel": "Cancelar",
+      "confirm": "Excluir"
+    }
+  },
+  "pomodoro": {
+    "tabs": {
+      "pomodoro": "Pomodoro",
+      "shortBreak": "Pausa Curta",
+      "longBreak": "Pausa Longa"
+    },
+    "startButton": "Iniciar",
+    "pauseButton": "Pausar",
+    "resetButton": "Reiniciar"
+  },
+  "settings": {
+    "title": "Configurações",
+    "backToApp": "Voltar ao app",
+    "pomodoro": {
+      "title": "Pomodoro",
+      "description": "Ajuste os tempos de foco e pausa."
+    },
+    "appearance": {
+      "title": "Aparência",
+      "description": "Personalize as cores e o tema do aplicativo."
+    }
+  },
+  "settingsDialog": {
+    "saveSuccess": "Configurações salvas com sucesso!",
+    "durationLabel": "Duração (minutos)",
+    "pomodoroLabel": "Pomodoro",
+    "shortBreakLabel": "Pausa Curta",
+    "longBreakLabel": "Pausa Longa",
+    "cycleModeLabel": "Modo de Ciclo",
+    "cycleModeAuto": "Iniciar próximo ciclo automaticamente",
+    "cycleModeConfirm": "Confirmar antes de iniciar o próximo ciclo",
+    "cycleModeSingle": "Apenas um ciclo por vez",
+    "soundLabel": "Som",
+    "browserNotificationLabel": "Notificações do Navegador",
+    "saveButton": "Salvar"
+  }
+}

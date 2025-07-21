@@ -1,20 +1,29 @@
-import { TaskList } from '@/components/pomodoro/TodoList';
+import { useState } from 'react';
+import { TaskList } from './TodoList';
+import { PomodoroSettings } from '@/context/SettingsContext';
 import { EditableText } from '@/components/ui/EditableText';
 import { Button } from '@/components/ui/button';
-import { Users, Archive, ArchiveX, RefreshCw } from 'lucide-react';
+import { Share2, Users, Settings, Archive, ArchiveX } from 'lucide-react';
+import { ShareListDialog } from './ShareListDialog';
+import { ListSettingsDialog } from './ListSettingsDialog';
 import { useAuth } from '@/context/AuthContext';
-import { ArchivedTasksDialog } from '@/components/pomodoro/ArchivedTasksDialog';
-import { ShareAndMembersDialog } from '@/components/pomodoro/ShareAndMembersDialog';
+import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
+import { ListMembersManager } from './ListMembersManager';
+import { ArchivedTasksDialog } from './ArchivedTasksDialog';
 
 interface ActiveListHeaderProps {
   activeList: TaskList;
+  pomodoroSettings: PomodoroSettings;
   onRenameList: (newName: string) => void;
+  onListSettingsChange: () => void;
   onArchiveCompleted: () => void;
   onTasksUpdate: () => void;
 }
 
-export function ActiveListHeader({ activeList, onRenameList, onArchiveCompleted, onTasksUpdate }: ActiveListHeaderProps) {
+export function ActiveListHeader({ activeList, pomodoroSettings, onRenameList, onListSettingsChange, onArchiveCompleted, onTasksUpdate }: ActiveListHeaderProps) {
   const { user } = useAuth();
+  const isOwner = user?.id === activeList.owner_id;
+  const [isMembersOpen, setIsMembersOpen] = useState(false);
   const hasCompletedTasks = activeList.tasks.some(task => task.completed);
 
   return (
@@ -27,9 +36,6 @@ export function ActiveListHeader({ activeList, onRenameList, onArchiveCompleted,
         inputClassName="text-xl"
       />
       <div className="flex items-center gap-1">
-        <Button variant="ghost" size="icon" onClick={onTasksUpdate} data-gtm-id="click-refresh-list">
-          <RefreshCw className="h-5 w-5 text-muted-foreground" />
-        </Button>
         {hasCompletedTasks && (
           <Button variant="ghost" size="icon" onClick={onArchiveCompleted} data-gtm-id="click-archive-completed">
             <ArchiveX className="h-5 w-5 text-muted-foreground" />
@@ -41,11 +47,37 @@ export function ActiveListHeader({ activeList, onRenameList, onArchiveCompleted,
           </Button>
         </ArchivedTasksDialog>
         {user && (
-          <ShareAndMembersDialog list={activeList} onListUpdate={onTasksUpdate}>
-            <Button variant="ghost" size="icon" data-gtm-id="open-share-members-dialog">
-              <Users className="h-5 w-5 text-muted-foreground" />
-            </Button>
-          </ShareAndMembersDialog>
+          <>
+            <Popover open={isMembersOpen} onOpenChange={setIsMembersOpen}>
+              <PopoverTrigger asChild>
+                <Button variant="ghost" size="icon" data-gtm-id="open-members-popover">
+                  <Users className="h-5 w-5 text-muted-foreground" />
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-80" align="end">
+                <ListMembersManager 
+                  list={activeList} 
+                  onClose={() => setIsMembersOpen(false)} 
+                  onListUpdate={onTasksUpdate}
+                />
+              </PopoverContent>
+            </Popover>
+
+            {isOwner && (
+              <>
+                <ListSettingsDialog list={activeList} pomodoroSettings={pomodoroSettings} onSettingsChange={onListSettingsChange}>
+                  <Button variant="ghost" size="icon" data-gtm-id="open-listsettings-dialog">
+                    <Settings className="h-5 w-5 text-muted-foreground" />
+                  </Button>
+                </ListSettingsDialog>
+                <ShareListDialog list={activeList}>
+                  <Button variant="ghost" size="icon" data-gtm-id="open-sharelist-dialog">
+                    <Share2 className="h-5 w-5 text-muted-foreground" />
+                  </Button>
+                </ShareListDialog>
+              </>
+            )}
+          </>
         )}
       </div>
     </div>

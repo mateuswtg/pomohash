@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
 function useLocalStorage<T>(key: string, initialValue: T): [T, React.Dispatch<React.SetStateAction<T>>] {
   // Função para ler do localStorage com tratamento de erro
@@ -19,17 +19,11 @@ function useLocalStorage<T>(key: string, initialValue: T): [T, React.Dispatch<Re
   // Estado com lazy initialization
   const [storedValue, setStoredValue] = useState<T>(readValue);
 
-  // Ref para manter o valor mais recente e estabilizar a função setValue
-  const storedValueRef = useRef<T>(storedValue);
-  useEffect(() => {
-    storedValueRef.current = storedValue;
-  }, [storedValue]);
-
-  // Função para escrever no localStorage (agora estável)
+  // Função para escrever no localStorage
   const setValue: React.Dispatch<React.SetStateAction<T>> = useCallback((value) => {
     try {
-      // Permite que value seja uma função, usando a ref para obter o estado mais recente
-      const valueToStore = value instanceof Function ? value(storedValueRef.current) : value;
+      // Permite que value seja uma função como no useState padrão
+      const valueToStore = value instanceof Function ? value(storedValue) : value;
       
       // Salva no estado
       setStoredValue(valueToStore);
@@ -46,7 +40,7 @@ function useLocalStorage<T>(key: string, initialValue: T): [T, React.Dispatch<Re
     } catch (error) {
       console.warn(`Error setting localStorage key "${key}":`, error);
     }
-  }, [key]);
+  }, [key, storedValue]);
 
   // Escuta mudanças no localStorage de outras abas
   useEffect(() => {

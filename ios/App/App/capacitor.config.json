@@ -1,0 +1,6 @@
+{
+	"appId": "com.example.pomodoro",
+	"appName": "pomodoro",
+	"webDir": "dist",
+	"packageClassList": []
+}

@@ -14,16 +14,16 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { LogOut, User as UserIcon, Menu, Settings } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { Notifications } from '@/components/layout/Notifications';
-import { ThemeCustomizer } from '@/components/layout/ThemeCustomizer';
+import { Notifications } from './Notifications';
+import { ThemeCustomizer } from './ThemeCustomizer';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { PomodoroInfo } from '@/components/pomodoro/PomodoroInfo';
+import { PomodoroInfo } from '../pomodoro/PomodoroInfo';
 import { useTranslation } from 'react-i18next';
-import { LanguageSelector } from '@/components/layout/LanguageSelector';
-import { FeedbackButton } from '@/components/layout/FeedbackButton';
-import { MyDayPopover } from '@/components/layout/MyDayPopover';
-import { TaskList } from '@/components/pomodoro/TodoList';
-import { MusicPlayerButton } from '@/components/layout/MusicPlayerButton';
+import { LanguageSelector } from './LanguageSelector';
+import { FeedbackButton } from './FeedbackButton';
+import { MyDayPopover } from './MyDayPopover';
+import { TaskList } from '../pomodoro/TodoList';
+import { MusicPlayerButton } from './MusicPlayerButton';
 
 interface HeaderProps {
   showInfo?: boolean;

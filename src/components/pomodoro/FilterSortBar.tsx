@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { ListFilter, ArrowUpDown } from "lucide-react";
-import { Assignee } from "@/components/pomodoro/TaskItem";
+import { Assignee } from "./TaskItem";
 import { useTranslation } from "react-i18next";
 
 export type SortOption = 'created_at_desc' | 'created_at_asc' | 'start_date' | 'end_date' | 'priority_desc' | 'priority_asc';
