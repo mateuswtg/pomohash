@@ -8,6 +8,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { showError, showSuccess } from '@/utils/toast';
 import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { useTaskList } from '@/context/TaskListContext';
 
 interface Member {
   user_id: string;
@@ -24,6 +25,7 @@ interface ListMembersManagerProps {
 export function ListMembersManager({ list, onClose, onListUpdate }: ListMembersManagerProps) {
   const { t } = useTranslation();
   const { user: currentUser } = useAuth();
+  const { handleLeaveList: contextHandleLeaveList } = useTaskList();
   const [members, setMembers] = useState<Member[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -52,25 +54,14 @@ export function ListMembersManager({ list, onClose, onListUpdate }: ListMembersM
       showError(t('listMembersManager.errorRemoveMember', { message: error.message }));
     } else {
       showSuccess(t('listMembersManager.successRemoveMember'));
-      fetchMembers(); // Refresh the list
+      fetchMembers();
+      onListUpdate();
     }
   };
 
   const handleLeaveList = async () => {
-    if (!currentUser) return;
-    const { error } = await supabase
-      .from('list_members')
-      .delete()
-      .eq('list_id', list.id)
-      .eq('user_id', currentUser.id);
-
-    if (error) {
-      showError(t('listMembersManager.errorLeaveList'));
-    } else {
-      showSuccess(t('listMembersManager.successLeaveList'));
-      onListUpdate();
-      onClose();
-    }
+    await contextHandleLeaveList(list.id);
+    onClose();
   };
 
   const getInitials = (name: string) => name.charAt(0).toUpperCase();

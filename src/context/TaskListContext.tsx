@@ -18,6 +18,7 @@ interface TaskListContextType {
   fetchLists: () => Promise<void>;
   handleCreateList: (listName: string, templateId?: string) => Promise<void>;
   handleDeleteList: (listId: string) => Promise<void>;
+  handleLeaveList: (listId: string) => Promise<void>;
   handleAddTask: (taskData: Partial<Task> & { text: string }) => Promise<void>;
   handleToggleTask: (taskId: string) => Promise<void>;
   handleDeleteTask: (taskId: string) => Promise<void>;
@@ -153,27 +154,58 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
   const handleDeleteList = useCallback(async (listId: string) => {
     const listToDelete = lists.find(l => l.id === listId);
     if (!listToDelete) return;
-    const wasActive = activeListId === listId;
+
+    const originalLists = lists;
+    const newLists = lists.filter(l => l.id !== listId);
+    
+    setLists(newLists);
+    if (activeListId === listId) {
+      setActiveListId(newLists.length > 0 ? newLists[0].id : null);
+    }
+
     if (user) {
       try {
         const { error } = await supabase.from('task_lists').delete().eq('id', listId);
         if (error) throw error;
         showSuccess(`Lista "${listToDelete.name}" excluída.`);
-        await fetchLists();
-        if (wasActive) {
-          const remainingLists = lists.filter(l => l.id !== listId);
-          setActiveListId(remainingLists.length > 0 ? remainingLists[0].id : null);
-        }
       } catch (error: any) {
         showError(`Erro ao excluir lista: ${error.message}`);
+        setLists(originalLists);
+        if (activeListId === listId) {
+          setActiveListId(listId);
+        }
       }
     } else {
-      const newLists = lists.filter(l => l.id !== listId);
-      setLists(newLists);
-      if (wasActive) setActiveListId(newLists.length > 0 ? newLists[0].id : null);
       showSuccess(`Lista "${listToDelete.name}" excluída.`);
     }
-  }, [lists, activeListId, user, fetchLists, setLists, setActiveListId]);
+  }, [lists, activeListId, user, setLists, setActiveListId]);
+
+  const handleLeaveList = useCallback(async (listId: string) => {
+    const listToLeave = lists.find(l => l.id === listId);
+    if (!listToLeave) return;
+
+    const originalLists = lists;
+    const newLists = lists.filter(l => l.id !== listId);
+    
+    setLists(newLists);
+    if (activeListId === listId) {
+      setActiveListId(newLists.length > 0 ? newLists[0].id : null);
+    }
+
+    if (user) {
+      try {
+        const { error } = await supabase.rpc('leave_list', { p_list_id: listId });
+        if (error) throw error;
+        showSuccess(`Você saiu da lista "${listToLeave.name}".`);
+      } catch (error: any) {
+        showError(`Erro ao sair da lista: ${error.message}`);
+        setLists(originalLists);
+        if (activeListId === listId) {
+          setActiveListId(listId);
+        }
+      }
+    }
+  }, [lists, activeListId, user, setLists, setActiveListId]);
 
   const handleAddTask = useCallback(async (taskData: Partial<Task> & { text: string }) => {
     if (!activeListId) return;
@@ -297,27 +329,34 @@ export const TaskListProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     if (user && hasInitialized) {
-      const channel = supabase.channel('public-db-changes')
-        .on('postgres_changes', { event: '*', schema: 'public' }, () => {
-          fetchLists();
-        })
-        .on('broadcast', { event: 'refetch-lists' }, () => fetchLists())
-        .on('broadcast', { event: 'list-joined' }, (message) => {
-          fetchLists();
-          if (message.payload?.listId) setActiveListId(message.payload.listId);
-        })
+      const handleDbChange = () => {
+        fetchLists();
+      };
+  
+      const taskListsChannel = supabase
+        .channel('public:task_lists')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'task_lists' }, handleDbChange)
         .subscribe();
-      return () => { supabase.removeChannel(channel); };
+  
+      const listMembersChannel = supabase
+        .channel('public:list_members')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'list_members', filter: `user_id=eq.${user.id}` }, handleDbChange)
+        .subscribe();
+  
+      return () => {
+        supabase.removeChannel(taskListsChannel);
+        supabase.removeChannel(listMembersChannel);
+      };
     }
-  }, [user, hasInitialized, fetchLists, setActiveListId]);
+  }, [user, hasInitialized, fetchLists]);
 
   const value = useMemo(() => ({
     lists, setLists, activeList, activeListId, loading, setActiveListId, fetchLists,
-    handleCreateList, handleDeleteList, handleAddTask, handleToggleTask, handleDeleteTask,
+    handleCreateList, handleDeleteList, handleLeaveList, handleAddTask, handleToggleTask, handleDeleteTask,
     handleArchiveTask, handleUpdateTask, handleRenameList, handleArchiveCompleted,
   }), [
     lists, setLists, activeList, activeListId, loading, setActiveListId, fetchLists,
-    handleCreateList, handleDeleteList, handleAddTask, handleToggleTask, handleDeleteTask,
+    handleCreateList, handleDeleteList, handleLeaveList, handleAddTask, handleToggleTask, handleDeleteTask,
     handleArchiveTask, handleUpdateTask, handleRenameList, handleArchiveCompleted,
   ]);
 
