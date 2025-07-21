@@ -9,6 +9,11 @@ export function AuthHandler({ children }: { children: React.ReactNode }) {
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
       if (event === 'PASSWORD_RECOVERY') {
         navigate('/update-password');
+      } else if (event === 'SIGNED_IN') {
+        const authRoutes = ['/login', '/signup', '/forgot-password'];
+        if (authRoutes.includes(window.location.pathname)) {
+          navigate('/');
+        }
       }
     });
 

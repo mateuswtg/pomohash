@@ -14,6 +14,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { DeleteAccount } from '@/components/settings/DeleteAccount';
+import { ChangePassword } from '@/components/settings/ChangePassword';
 
 const Profile = () => {
   const { t } = useTranslation();
@@ -118,6 +119,9 @@ const Profile = () => {
             </div>
           </CardContent>
         </Card>
+        <div className="mt-8">
+          <ChangePassword />
+        </div>
         <div className="mt-8">
           <DeleteAccount />
         </div>
