@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef, useCallback } from 'react';
 import { createRoot } from 'react-dom/client';
-import { PictureInPictureView } from '../pomodoro/PictureInPictureView';
+import { PictureInPictureView } from '@/components/pomodoro/PictureInPictureView';
 import { PomodoroProvider } from '@/context/PomodoroContext';
 import { ThemeProvider } from '@/context/ThemeProvider';
 import { SettingsProvider } from '@/context/SettingsContext';

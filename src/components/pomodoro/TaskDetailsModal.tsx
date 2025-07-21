@@ -14,12 +14,12 @@ import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { Task, Assignee } from './TaskItem';
 import { useTranslation } from 'react-i18next';
-import { TagManager } from './TagManager';
-import { Separator } from '../ui/separator';
-import { AssigneeSelector } from '../project/AssigneeSelector';
+import { TagManager } from '@/components/pomodoro/TagManager';
+import { Separator } from '@/components/ui/separator';
+import { AssigneeSelector } from '@/components/project/AssigneeSelector';
 import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
-import { CategorySelector } from './CategorySelector';
+import { CategorySelector } from '@/components/pomodoro/CategorySelector';
 
 interface TaskDetailsModalProps {
   task: Task;

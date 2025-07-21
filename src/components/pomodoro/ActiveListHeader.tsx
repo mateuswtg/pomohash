@@ -1,10 +1,10 @@
-import { TaskList } from './TodoList';
+import { TaskList } from '@/components/pomodoro/TodoList';
 import { EditableText } from '@/components/ui/EditableText';
 import { Button } from '@/components/ui/button';
 import { Users, Archive, ArchiveX, RefreshCw } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
-import { ArchivedTasksDialog } from './ArchivedTasksDialog';
-import { ShareAndMembersDialog } from './ShareAndMembersDialog';
+import { ArchivedTasksDialog } from '@/components/pomodoro/ArchivedTasksDialog';
+import { ShareAndMembersDialog } from '@/components/pomodoro/ShareAndMembersDialog';
 
 interface ActiveListHeaderProps {
   activeList: TaskList;

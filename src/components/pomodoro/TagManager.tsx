@@ -4,7 +4,7 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 import { Badge } from '@/components/ui/badge';
 import { X } from 'lucide-react';
 import { showError } from '@/utils/toast';
-import { Tag } from './TaskItem';
+import { Tag } from '@/components/pomodoro/TaskItem';
 
 interface TagManagerProps {
   taskId: string;

@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect, ReactNode, useCallback, useRef } from 'react';
-import { useSettings } from './SettingsContext';
+import { useSettings } from '@/context/SettingsContext';
 import useLocalStorage from '@/hooks/useLocalStorage';
 
 type Mode = 'pomodoro' | 'shortBreak' | 'longBreak';

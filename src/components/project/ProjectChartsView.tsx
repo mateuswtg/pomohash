@@ -1,6 +1,6 @@
 import { TaskList } from '@/components/pomodoro/TodoList';
-import { StatusPieChart } from './StatusPieChart';
-import { AssigneeBarChart } from './AssigneeBarChart';
+import { StatusPieChart } from '@/components/project/StatusPieChart';
+import { AssigneeBarChart } from '@/components/project/AssigneeBarChart';
 
 interface ProjectChartsViewProps {
   list: TaskList;

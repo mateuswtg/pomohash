@@ -2,8 +2,8 @@ import { useState, useMemo } from 'react';
 import { DndContext, DragEndEvent, DragStartEvent, DragOverlay, closestCenter, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { TaskList } from '@/components/pomodoro/TodoList';
 import { Task } from '@/components/pomodoro/TaskItem';
-import { KanbanColumn } from './KanbanColumn';
-import { KanbanCard } from './KanbanCard';
+import { KanbanColumn } from '@/components/project/KanbanColumn';
+import { KanbanCard } from '@/components/project/KanbanCard';
 
 interface KanbanViewProps {
   list: TaskList;

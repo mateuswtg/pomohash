@@ -14,7 +14,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { Task } from '@/components/pomodoro/TaskItem';
-import { TaskList } from '../pomodoro/TodoList';
+import { TaskList } from '@/components/pomodoro/TodoList';
 import { useTranslation } from 'react-i18next';
 
 interface AddProjectTaskProps {

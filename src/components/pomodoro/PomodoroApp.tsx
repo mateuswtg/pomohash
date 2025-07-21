@@ -3,8 +3,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useTaskList } from '@/context/TaskListContext';
-import { TodoList } from './TodoList';
-import { Skeleton } from '../ui/skeleton';
+import { TodoList } from '@/components/pomodoro/TodoList';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const POMODORO_DURATION = 25 * 60;
 const SHORT_BREAK_DURATION = 5 * 60;
@@ -18,6 +18,7 @@ export function PomodoroApp() {
     handleAddTask, 
     handleToggleTask, 
     handleDeleteTask, 
+    handleArchiveTask,
     handleArchiveCompleted,
     handleUpdateTask,
     handleRenameList,
@@ -126,6 +127,7 @@ export function PomodoroApp() {
             onAddTask={handleAddTask}
             onToggleTask={handleToggleTask}
             onDeleteTask={handleDeleteTask}
+            onArchiveTask={handleArchiveTask}
             onArchiveCompleted={handleArchiveCompleted}
             onUpdateTask={handleUpdateTask}
             onRenameList={handleRenameList}

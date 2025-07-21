@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { TaskItem, Task } from './TaskItem';
+import { TaskItem, Task, KanbanStage } from '@/components/pomodoro/TaskItem';
 import { MoreHorizontal, PlusCircle } from 'lucide-react';
 import {
   DropdownMenu,
@@ -11,8 +11,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useTranslation } from 'react-i18next';
-import { ListMembersManager } from './ListMembersManager';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '../ui/dialog';
+import { ListMembersManager } from '@/components/pomodoro/ListMembersManager';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { useTaskList } from '@/context/TaskListContext';
 
 export interface TaskList {
@@ -20,7 +20,10 @@ export interface TaskList {
   name: string;
   owner_id: string;
   tasks: Task[];
-  list_type: 'standard' | 'shared';
+  list_type: 'standard' | 'project';
+  stages?: KanbanStage[];
+  shared_timer_enabled?: boolean;
+  members_can_control_timer?: boolean;
 }
 
 export interface TodoListProps {
@@ -28,6 +31,7 @@ export interface TodoListProps {
   onAddTask: (taskData: Partial<Task> & { text: string }) => Promise<void>;
   onToggleTask: (taskId: string) => Promise<void>;
   onDeleteTask: (taskId: string) => Promise<void>;
+  onArchiveTask: (taskId: string) => Promise<void>;
   onArchiveCompleted: () => Promise<void>;
   onUpdateTask: (taskId: string, updates: Partial<Task> & { assignee_ids?: string[] }) => Promise<void>;
   onRenameList: (newName: string) => Promise<void>;
@@ -38,8 +42,8 @@ export function TodoList({
   onAddTask,
   onToggleTask,
   onDeleteTask,
+  onArchiveTask,
   onArchiveCompleted,
-  onUpdateTask,
   onRenameList
 }: TodoListProps) {
   const { t } = useTranslation();
@@ -128,13 +132,13 @@ export function TodoList({
       <ScrollArea className="flex-grow">
         <div className="space-y-2">
           {incompleteTasks.map(task => (
-            <TaskItem key={task.id} task={task} onToggle={onToggleTask} onDelete={onDeleteTask} onUpdate={onUpdateTask} />
+            <TaskItem key={task.id} task={task} onToggleComplete={onToggleTask} onDeleteTask={onDeleteTask} onArchiveTask={onArchiveTask} />
           ))}
           {completedTasks.length > 0 && (
             <div className="mt-4">
               <h3 className="text-sm font-semibold text-muted-foreground mb-2">{t('todoList.completedTitle')} ({completedTasks.length})</h3>
               {completedTasks.map(task => (
-                <TaskItem key={task.id} task={task} onToggle={onToggleTask} onDelete={onDeleteTask} onUpdate={onUpdateTask} />
+                <TaskItem key={task.id} task={task} onToggleComplete={onToggleTask} onDeleteTask={onDeleteTask} onArchiveTask={onArchiveTask} />
               ))}
             </div>
           )}

@@ -1,7 +1,7 @@
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { useDroppable } from '@dnd-kit/core';
 import { Task } from '@/components/pomodoro/TaskItem';
-import { KanbanCard } from './KanbanCard';
+import { KanbanCard } from '@/components/project/KanbanCard';
 
 interface KanbanColumnProps {
   id: string;

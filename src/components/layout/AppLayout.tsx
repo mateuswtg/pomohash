@@ -1,15 +1,15 @@
 import { useState, useEffect } from 'react';
-import { Header } from './Header';
-import { Sidebar } from './Sidebar';
+import { Header } from '@/components/layout/Header';
+import { Sidebar } from '@/components/layout/Sidebar';
 import { Sheet, SheetContent } from '@/components/ui/sheet';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { TaskList } from '../pomodoro/TodoList';
-import { GridBackground } from './GridBackground';
+import { TaskList } from '@/components/pomodoro/TodoList';
+import { GridBackground } from '@/components/layout/GridBackground';
 import { usePomodoro } from '@/context/PomodoroContext';
-import { GlobalMusicPlayer } from './GlobalMusicPlayer';
+import { GlobalMusicPlayer } from '@/components/layout/GlobalMusicPlayer';
 import { useView } from '@/context/ViewContext';
-import { PomodoroTimer } from '../pomodoro/PomodoroTimer';
-import { FocusListSelector } from './FocusListSelector';
+import { PomodoroTimer } from '@/components/pomodoro/PomodoroTimer';
+import { FocusListSelector } from '@/components/layout/FocusListSelector';
 import { useTheme } from '@/context/ThemeProvider';
 import { hslToHex, parseHslString } from '@/lib/utils';
 

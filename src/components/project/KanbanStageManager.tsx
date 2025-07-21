@@ -8,7 +8,7 @@ import { TaskList } from '@/components/pomodoro/TodoList';
 import { KanbanStage } from '@/components/pomodoro/TaskItem';
 import { supabase } from '@/integrations/supabase/client';
 import { showError, showSuccess } from '@/utils/toast';
-import { SortableStageItem } from './SortableStageItem';
+import { SortableStageItem } from '@/components/project/SortableStageItem';
 import { Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 

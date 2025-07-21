@@ -5,7 +5,7 @@ import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { Badge } from '@/components/ui/badge';
 import { X, Tag, User, Check } from 'lucide-react';
-import { TaskList } from '../pomodoro/TodoList';
+import { TaskList } from '@/components/pomodoro/TodoList';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 
