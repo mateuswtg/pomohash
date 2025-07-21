@@ -41,7 +41,7 @@ const SignUp = () => {
       email: values.email,
       password: values.password,
       options: {
-        emailRedirectTo: window.location.origin,
+        emailRedirectTo: 'https://pomohash.com',
         data: {
           full_name: values.fullName,
           username: values.username,
@@ -62,7 +62,7 @@ const SignUp = () => {
         referral_source: values.referralSource,
       });
       showSuccess(t('signup.successMessage'));
-      navigate('/');
+      navigate('/confirm-email', { state: { email: values.email } });
     }
   };
 

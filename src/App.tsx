@@ -28,6 +28,7 @@ const UpdatePassword = lazy(() => import("./pages/UpdatePassword"));
 const Profile = lazy(() => import("./pages/Profile"));
 const SettingsPage = lazy(() => import("./pages/Settings"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+const ConfirmEmail = lazy(() => import("./pages/ConfirmEmail"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -87,6 +88,7 @@ const AppRoutes = () => {
           <Route path="/signup" element={<SignUp />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/update-password" element={<UpdatePassword />} />
+          <Route path="/confirm-email" element={<ConfirmEmail />} />
           
           {/* Routes with Layout */}
           <Route element={<AppWithLayout />}>
